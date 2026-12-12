@@ -83,11 +83,11 @@ body:has(.folio-home) .folio-colophon {border-color:var(--rim)}
   color:var(--ink);border:1px solid transparent;
   background:linear-gradient(124deg,var(--glint),transparent 44%),var(--wash);
   backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
-  box-shadow:inset 0 0 5px 2px var(--rim),inset 3px 5px 12px -4px #2d517852;transition:transform .22s ease,color .2s;
+  box-shadow:inset 0 0 var(--rim-blur,5px) var(--rim-spread,2px) var(--rim),inset 3px 5px 12px -4px #2d517852;transition:transform .22s ease,color .2s;
 }
 .folio-home :is(.folio-topic,.folio-entry,.folio-author,.wechat-group>button,.folio-actions>a,.folio-recs>button,.card-widget,.pagination,.hero-lens)::before {
   content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 2px 2px var(--rim),inset 1px 0 2px var(--rim),inset 0 -2px 3px #458ac235,
+  box-shadow:inset 0 var(--rim-top,2px) var(--rim-top,2px) var(--rim),inset 1px 0 var(--rim-top,2px) var(--rim),inset 0 -2px 3px #458ac235,
     inset -2px -2px 3px var(--glint),inset 0 0 13px var(--glint),var(--cast);
   background:radial-gradient(ellipse 280px 130px at var(--shine-x,16%) var(--shine-y,0%),var(--glint),transparent);
   opacity:.84;z-index:-1;
@@ -111,7 +111,10 @@ body:has(.folio-home) .folio-colophon {border-color:var(--rim)}
 }
 .folio-home .folio-actions a.folio-read {--glass-tint:#c4f6ff;--glint:#faffffaf;background:#ccf7ffdf;color:#092442!important}
 .folio-home .folio-topics {gap:16px;margin:20px auto 4px;background:none;border:0}
-.folio-home .folio-topic {border-radius:20px;padding:13px 22px;text-decoration:none;font-size:17px}
+.folio-home .folio-topic {
+  --rim-blur:2px;--rim-spread:.5px;--rim-top:1px;--rim-mask:1px;--rim-mask-active:1.5px;
+  border-radius:20px;padding:13px 22px;text-decoration:none;font-size:17px
+}
 .folio-home .folio-topic i {font-size:20px}
 .folio-home .topic-arrow {font-size:19px;transition:transform .2s}
 .folio-home .folio-list-head {border:0;align-items:center;padding:0 4px 12px}
@@ -197,7 +200,7 @@ body:has(.folio-home) .folio-colophon {border-color:var(--rim)}
 }
 .folio-home .folio-topic:not([data-glass-ready]),.folio-home .folio-entry:not([data-glass-ready]),
 .folio-home #aside-content .card-widget:not([data-glass-ready]) {
-  box-shadow:inset 0 0 3px 2px var(--rim),inset 3px 5px 13px -3px #2d517860,inset -3px -4px 10px #c8f7ff54;
+  box-shadow:inset 0 0 var(--rim-blur,3px) var(--rim-spread,2px) var(--rim),inset 3px 5px 13px -3px #2d517860,inset -3px -4px 10px #c8f7ff54;
 }
 .glass-group .glass-panel {overflow-y:auto;scrollbar-width:thin}
 .wechat-group .glass-panel.flip,.post #aside-content .sticky_layout .wechat-group .glass-panel.flip,
@@ -423,7 +426,7 @@ body:has(.folio-home) #greeting.shown {top:0}
 .folio-home :is(.folio-topic,.folio-entry,.folio-actions>a,.folio-recs>button,.card-widget,#category-bar,.hero-lens)::after {
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
   background:linear-gradient(var(--flare,135deg),#fff 0%,#ffffff22 25%,#69c2fb08 42%,#c6f5ffba 74%,#fff 87%,#fff3 100%);
-  padding:1.5px;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  padding:var(--rim-mask,1.5px);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   mask-composite:exclude;opacity:.65;transition:opacity .22s,padding .28s
 }
 .folio-home .folio-actions :is(.folio-read,.glass-toggle) {
@@ -454,11 +457,11 @@ body:has(.folio-home) #greeting.shown {top:0}
   .folio-home .folio-entry:hover .entry-thumb img {transform:scale(1.10);filter:brightness(.86) saturate(1.22)}
   .folio-home .folio-entry:hover .entry-thumb:after {opacity:1}
   .folio-home :is(.folio-entry,.folio-topic,.folio-recs>button,.folio-actions>a,.card-widget,#category-bar).lens-active:after,
-  .folio-home .folio-hero:hover .hero-lens:after {opacity:1;padding:3px}
+  .folio-home .folio-hero:hover .hero-lens:after {opacity:1;padding:var(--rim-mask-active,3px)}
   .folio-home :is(.folio-entry,.folio-topic,.folio-recs>button,.folio-actions>a,.card-widget).lens-active:before {
     background-image:radial-gradient(ellipse 66% 125% at var(--shine-x) var(--shine-y),#ffffffa6,transparent 75%),
       linear-gradient(var(--flare),#a9e9ff36,transparent 50%,#b0c4fe42);
-    box-shadow:inset 2px 3px 5px #fffd,inset -3px -4px 7px #6396d347,0 20px 36px -10px #203e834d;
+    box-shadow:inset var(--rim-top,2px) calc(var(--rim-top,2px) + 1px) var(--rim-blur,5px) #fffd,inset -3px -4px 7px #6396d347,0 20px 36px -10px #203e834d;
   }
   .folio-home :is(.folio-author,.folio-recs>button).lens-active:before {
     background-image:radial-gradient(ellipse 110% 110% at var(--shine-x) var(--shine-y),#6ed6ff55,transparent 85%),

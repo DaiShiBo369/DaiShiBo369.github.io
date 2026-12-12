@@ -14,7 +14,7 @@
     if (!gl) return;
     gl.getExtension('WEBGL_lose_context')?.loseContext();
     const script = document.createElement('script');
-    script.src = '/js/liquid-glass-engine.js?v=dawn-1';
+    script.src = '/js/liquid-glass-engine.js?v=topic-rim-1';
     document.head.appendChild(script);
   }
   document.addEventListener('folio:ready',()=>{
