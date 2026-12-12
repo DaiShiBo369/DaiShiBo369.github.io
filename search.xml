@@ -37,6 +37,39 @@
     
     
     <entry>
+      <title>我和首页那颗光球较上了劲</title>
+      <link href="/2026/12/12/2026-12-12-disboundary-astra/"/>
+      <url>/2026/12/12/2026-12-12-disboundary-astra/</url>
+      
+        <content type="html"><![CDATA[<p>今天改博客，我先让 Codex 把首页那排滚动的技术图标加回来。过了一会儿，我又让它把这排图标拿掉。</p><p>两次都是认真的。</p><p>第一版改完，鼠标移到卡片上，原来会弹出来的小窗没了。右边栏少了好些东西，首页那排晃晃悠悠的图标也没了。我当时的评价是，“在我看来还不如原本的呢。”</p><p>等图标真的回来了，我盯着首页看了一会儿。左边写着“解缚之境”，右边是戴着耳机的我，手心上方悬着一颗球。正中间，Photoshop、Docker、Git 排着队从我手边经过。</p><p>好像确实有点怪。</p><h2 id="那就让它们往球里流吧"><a href="#那就让它们往球里流吧" class="headerlink" title="那就让它们往球里流吧"></a>那就让它们往球里流吧</h2><p>我舍不得的是那一点动静。既然手里已经有颗球了，为什么不让几条流线从画面左下角绕过来，正好汇到球里？</p><p>这回轮到我干自己熟悉的事了。平时看 CFD，今天也看流场，只不过这次判断流速合不合适，靠的是我坐在电脑前看着舒不舒服。</p><p>一开始粒子太明显，像一把撒出去的亮点。把点拉成线，线又淡得看不出在动。好不容易看清了，又流得太快。最后让一轮流动从 <strong>3.6 秒</strong>放慢到 <strong>7.2 秒</strong>，亮带的头尾慢慢淡下去，汇到球面时，球跟着亮一下。</p><p>然后我一挪鼠标，球走了，光圈还留在原地。</p><p>原来球是图片，光圈画在另一块画布上。静止时两边对得挺好，一动就露馅。把它们放进同一层，流线每一帧去找球心，终于对齐了。可这时又冒出一个问题，人物往左，球也往左，人物往右，球也往右。看起来像是手上插了根透明的棍子。</p><p>现在你可以去<a href="/">首页</a>试一个动作。把鼠标移到头图右上角，然后停住。</p><p><strong>人停了，球还在飘。</strong></p><p>我今天改得最满意的，可能就是鼠标停下来以后的这几秒。</p><h2 id="趁着-Astra-上线，试了试怎么跟-AI-讲“差一点”"><a href="#趁着-Astra-上线，试了试怎么跟-AI-讲“差一点”" class="headerlink" title="趁着 Astra 上线，试了试怎么跟 AI 讲“差一点”"></a>趁着 Astra 上线，试了试怎么跟 AI 讲“差一点”</h2><p>12 月 11 日，OpenAI 在<a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra">发布说明</a>里宣布 GPT-6.3 Astra 开始在 ChatGPT、Codex 和 API 中推出。介绍里有一项我挺感兴趣，模型可以直接看视频，追踪连续画面里的动作。</p><p>拿今天这颗球来说，截一张图给你看，你大概会觉得它挺正常。得把鼠标从左划到右，再突然停下来，才能看出球到底是飘在空中，还是粘在手上。要是能把这几秒录下来，圈出我觉得别扭的那一瞬间，估计能省掉好几轮“再慢一点”。</p><p>我今天实际用得最多的还是预览、截图、在页面上点一下，然后把不满意的地方直接说出来。有一条反馈尤其具体，只有四个字。</p><blockquote><p>人物扁了。</p></blockquote><h2 id="顺手给自己安排了几个去处"><a href="#顺手给自己安排了几个去处" class="headerlink" title="顺手给自己安排了几个去处"></a>顺手给自己安排了几个去处</h2><p><a href="/categories/%E5%AD%A6%E4%B9%A0%E7%A7%91%E7%A0%94/">学习科研</a>里的我还在实验室看圆柱绕流。<a href="/categories/%E6%80%9D%E8%80%83%E6%83%B3%E6%B3%95/">思考想法</a>里的我坐在云海上面的树下，看书页折成纸鹤飞向月亮。至于<a href="/categories/%E7%94%9F%E6%B4%BB%E6%97%A5%E5%B8%B8/">生活日常</a>，这张我一开始就想好了。</p><p><img src="/img/folio/category-life-1800.webp" alt="星光大桥下，戴着耳机的我坐在河边弹吉他"></p><p>戴上耳机，去星光大桥下的河边弹会儿吉他。</p><p>想听歌可以去<a href="/music/">音乐馆</a>。想看我写了些什么乐评，顶部的「项目」里多了一个入口，叫<a href="/soundnote/">声纹 Soundnote</a>。点进首页头图也有了固定去处，直接到<a href="/about/">关于我</a>。想往下翻文章，点「阅读文章」就好。</p><h2 id="以后每张封面，我都得出个镜"><a href="#以后每张封面，我都得出个镜" class="headerlink" title="以后每张封面，我都得出个镜"></a>以后每张封面，我都得出个镜</h2><p>翻到 8 月的文章列表，我才发现，一篇讲 GeoPT 的网络改造，一篇讲动态边界数据集筛选，两张封面上写的居然都是“从 libuipc 到 Neo-Hookean”。光看图，连我自己都分不清哪篇是哪篇。</p><p>所以今天给自己定了条规矩。以后每一版封面都要有 Disboundary，Q 版也好，正式版也好，<strong>得让画里的我干点跟这篇文章有关的事。</strong></p><p>写数据集筛选，就让我蹲在一排流场切片前，挑出边界真的在动的那几张。写乐评，就让我从唱片架里抽出那张专辑。至于今天这篇，封面上那个小家伙已经爬上键盘，伸手去拨那几根线了。</p><p>最后，首页那句话也换了。</p><p><strong>百转千回，一笑了之。</strong></p><p>从删掉图标，到加回图标，再到删掉图标。今天用这句话，倒是很合适。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 学习科研 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 开发日志 </tag>
+            
+            <tag> Hexo </tag>
+            
+            <tag> UI </tag>
+            
+            <tag> Codex </tag>
+            
+            <tag> GPT-6.3 Astra </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>动态边界 CFD 公开数据集筛选笔记</title>
       <link href="/2026/08/26/2026-08-26-dynamic-boundary-cfd-public-dataset-scan/"/>
       <url>/2026/08/26/2026-08-26-dynamic-boundary-cfd-public-dataset-scan/</url>
@@ -53,13 +86,13 @@
       
         <tags>
             
-            <tag> GeoPT </tag>
-            
             <tag> CFD </tag>
             
-            <tag> Transolver </tag>
-            
             <tag> 数据集 </tag>
+            
+            <tag> GeoPT </tag>
+            
+            <tag> Transolver </tag>
             
             <tag> 动态边界CFD </tag>
             
@@ -86,13 +119,13 @@
       
         <tags>
             
-            <tag> GeoPT </tag>
-            
             <tag> CFD </tag>
             
-            <tag> OpenFOAM </tag>
+            <tag> GeoPT </tag>
             
             <tag> Transolver </tag>
+            
+            <tag> OpenFOAM </tag>
             
             <tag> 机器人 </tag>
             
@@ -235,9 +268,9 @@
       
         <tags>
             
-            <tag> C++ </tag>
-            
             <tag> Qt </tag>
+            
+            <tag> C++ </tag>
             
             <tag> GUI </tag>
             

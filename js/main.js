@@ -712,14 +712,10 @@ document.addEventListener("DOMContentLoaded", function () {
       anzhiyu.addEventListenerPjax($cardToc, "click", tocItemClickFn);
 
       autoScrollToc = item => {
-        const activePosition = item.getBoundingClientRect().top;
-        const sidebarScrollTop = $cardToc.scrollTop;
-        if (activePosition > document.documentElement.clientHeight - 100) {
-          $cardToc.scrollTop = sidebarScrollTop + 150;
-        }
-        if (activePosition < 100) {
-          $cardToc.scrollTop = sidebarScrollTop - 150;
-        }
+        const bounds = $cardToc.getBoundingClientRect();
+        const active = item.getBoundingClientRect();
+        if (active.top < bounds.top) $cardToc.scrollTop += active.top - bounds.top;
+        else if (active.bottom > bounds.bottom) $cardToc.scrollTop += active.bottom - bounds.bottom;
       };
     }
 
