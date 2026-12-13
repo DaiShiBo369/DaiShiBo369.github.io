@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="362" viewBox="0 0 920 362" role="img" aria-labelledby="title desc">
+<title id="title">同样的三个句柄，两个点的位移</title>
+<desc id="desc">鱼头不动，鱼身上移一厘米，鱼尾上移三厘米。Q 点的鱼尾权重为零点二，上移一点四厘米。P 点的鱼尾权重为零点七，上移二点四厘米。</desc>
+<rect width="920" height="362" rx="22" fill="#f3f7fb"/>
+<g font-family="Microsoft YaHei, PingFang SC, system-ui,sans-serif" text-anchor="middle" fill="#192d4d" font-size="23">
+<g stroke="#acbccf" stroke-width="2" stroke-dasharray="7 7"><path d="M80 269 H836"/></g>
+<g stroke="#577592" stroke-width="3"><path d="M360 269V205 M810 269V77"/></g>
+<g stroke="#bf4b27" stroke-width="3" fill="none"><path d="M450 269V179.4m-7 12 7-12 7 12M675 269V115.4m-7 12 7-12 7 12"/></g>
+<path d="M80 269 L360 205 L810 77" stroke="#197771" stroke-width="6" stroke-linejoin="round" fill="none"/>
+<g fill="#fff" stroke="#197771" stroke-width="5"><circle cx="80" cy="269" r="10"/><circle cx="360" cy="205" r="10"/><circle cx="810" cy="77" r="10"/></g>
+<g fill="#ce5024" stroke="#fff" stroke-width="3"><circle cx="450" cy="179.4" r="9"/><circle cx="675" cy="115.4" r="9"/></g>
+<g font-weight="700" fill="#b73f1e">
+<text x="450" y="148">Q</text><text x="675" y="84">P</text>
+<text x="466" y="236" text-anchor="start">1.4 cm</text><text x="691" y="202" text-anchor="start">2.4 cm</text></g>
+<g font-weight="600" fill="#116964"><text x="80" y="228">0 cm</text><text x="335" y="174">1 cm</text><text x="810" y="44">3 cm</text></g>
+<text x="80" y="313">鱼头</text><text x="360" y="313">鱼身</text><text x="810" y="313">鱼尾</text>
+<g font-size="21" fill="#4f6278"><text x="450" y="313">Q</text><text x="675" y="313">P</text>
+<path d="M54 53h70" stroke="#acbccf" stroke-dasharray="7 7" stroke-width="3"/><text x="138" y="60" text-anchor="start">初始位置</text>
+<path d="M54 93h70" stroke="#197771" stroke-width="5"/><text x="138" y="100" text-anchor="start">抬起后的位置</text></g>
+</g></svg>

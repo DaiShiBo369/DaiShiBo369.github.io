@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮 | Disboundia-解缚之境</title><meta name="keywords" content="物理仿真,蒙皮,PhysSkin"><meta name="author" content="Disboundary"><meta name="copyright" content="Disboundary"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮"><meta name="application-name" content="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮"><meta property="og:url" content="https://disboundary.top/2026/12/13/skinning/index.html"><meta property="og:site_name" content="Disboundia-解缚之境"><meta property="og:description" content="鱼身上移 1 cm，鱼尾上移 3 cm，中间的点会去哪儿？用两次加权、一次旋转和一次松手，弄清楚蒙皮权重、仿射句柄和子空间仿真之间的关系。"><meta property="og:locale" content="zh-CN"><meta property="og:image" content="https://disboundary.top/img/covers/skinning.webp"><meta property="article:author" content="Disboundary"><meta property="article:tag" content="学习,阅读,科研,生活,思考"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://disboundary.top/img/covers/skinning.webp"><meta name="description" content="鱼身上移 1 cm，鱼尾上移 3 cm，中间的点会去哪儿？用两次加权、一次旋转和一次松手，弄清楚蒙皮权重、仿射句柄和子空间仿真之间的关系。"><link rel="shortcut icon" href="/img/folio/mark.webp"><link rel="canonical" href="https://disboundary.top/2026/12/13/skinning/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="google-site-verification" content="xxx"/><meta name="baidu-site-verification" content="code-xxx"/><meta name="msvalidate.01" content="xxx"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/vendor/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/@fancyapps/ui@6.1.6/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: undefined,
+  postHeadAiDescription: undefined,
+  diytitle: {"enable":true,"leaveTitle":"ヾ(￣▽￣)Bye~Bye~","backTitle":"♪(^∇^*)欢迎！"},
+  LA51: undefined,
+  greetingBox: {"enable":true,"default":"晚上好👋","list":[{"greeting":"晚安😴","startTime":0,"endTime":5},{"greeting":"早上好鸭👋, 祝你一天好心情！","startTime":6,"endTime":9},{"greeting":"上午好👋, 状态很好，鼓励一下～","startTime":10,"endTime":10},{"greeting":"11点多啦, 在坚持一下就吃饭啦～","startTime":11,"endTime":11},{"greeting":"午安👋, 宝贝","startTime":12,"endTime":14},{"greeting":"🌈充实的一天辛苦啦！","startTime":14,"endTime":18},{"greeting":"19点喽, 奖励一顿丰盛的大餐吧🍔。","startTime":19,"endTime":19},{"greeting":"晚上好👋, 在属于自己的时间好好放松😌~","startTime":20,"endTime":24}]},
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: {"source":1},
+  friends_vue_info: undefined,
+  navMusic: true,
+  mainTone: undefined,
+  authorStatus: {"skills":["🤖️ 数码科技爱好者","🔍 分享与热心帮助","🏃 脚踏实地行动派","🧱 团队小组发动机","🤖️ 数码科技学习者","📖 文史哲爱好者","🧑‍🎓 前物竞信奥选手","✍️ 业余写作者","👋 分享与热心帮助","摄影爱好者 📸","音乐发烧友 🎵","入门吉他手 🎸","苦练乒乓 🏓","试图健身 💢"]},
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: Disboundary","link":"链接: ","source":"来源: Disboundia-解缚之境","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery@2.2.0/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery@2.2.0/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  shortcutKey: undefined,
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: 'Disboundia-解缚之境',
+  title: '鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮',
+  postAI: '',
+  pageFillDescription: '先在鱼身上选两个点, 一个句柄怎么会有 12 个参数？, 线性混合蒙皮（Linear Blend SkinningLBS）, 从一条鱼到一个矩阵, 现在把手松开, 求得很准鱼就一定动得对吗？, 如果只想让鱼的表面动起来呢？, 相关资料鱼身抬高鱼尾抬高鱼身和鱼尾之间的一个点抬高多少我第一反应是得看它更靠近哪边可要是把这个问题交给计算机光说一句靠近鱼尾显然不够到底跟着鱼尾动几成最近看和怎么结合看到作者提到用个蒙皮句柄表示一组降阶基我给自己翻译了一下句柄是骨骼蒙皮是皮肤骨骼一动皮肤上的点就跟着动拿这条鱼算一遍才发现这句话里有几个地方值得细抠先在鱼身上选两个点假设鱼头鱼身鱼尾各放一个句柄先只让它们上下平移我在鱼身靠近鱼尾的地方取一个点再往鱼身方向挪一点取另一个点给它们各分一组权重句柄向上移动对的权重对的权重鱼头鱼身鱼尾于是向上移动了只移动了这张图里有两组数和是我这一次做的动作和描述的是点和两个句柄的关系下回我让鱼尾往下摆改的是前一组数后一组数还可以接着用这里的句柄是我能操控的一组变量它可以对应一根骨骼也可以只是我在鱼尾放的一个虚拟控制器图形学里说的蒙皮指的就是把句柄的运动传给这些点的过程表格最后两列叫蒙皮权重把和换成任意位置都可以去查一个权重知道第个句柄对这里有多大影响这样就有了蒙皮权重场一个句柄怎么会有个参数刚才三个句柄各用一个数就够了放到三维往三个方向平移应该也是个数剩下的个是哪来的假设我捏住鱼尾根部把尾巴转一个角度离我手近的点几乎没动尾巴尖已经扫出去很远了如果所有点都加上同一个平移量显然没法描述这个动作所以要把点原来的位置也带进去一个三维仿射变换可以写成可以表示旋转缩放剪切等管平移比如绕点旋转展开就有这下就能看出来转轴的位置藏在哪了里用的是仿射句柄一般的矩阵有个数再加上平移的个数一共个如果只允许刚体运动旋转矩阵要满足正交等约束刚体只有个自由度线性混合蒙皮我把每个句柄单独作用在同一个点上再把算出来的位置加权平均在常见的归一化权重下这里有个很容易忽略的地方加权的是同一个点经过各个变换后的位置如果直接把三个句柄的中心坐标加权刚才鱼尾绕根部转的例子又解释不通了还有一个小问题取平面上的点两个句柄一个让它逆时针转另一个顺时针转权重各占一半结果是什么单独转的时候点到原点的距离一直是一平均点跑到原点去了这就是为什么关节扭转时线性混合蒙皮有时会把模型拧瘪双四元数蒙皮就是处理刚性变换混合时常用的一种办法从一条鱼到一个矩阵我把一条网格鱼的个顶点的三维位移全部摞起来要用个数可如果每个点的初始位置和蒙皮权重都已经知道下一帧还需要告诉我哪些数只要告诉我句柄怎么动了就行为了方便做仿真直接写位移令表示第个句柄的增量仿射变换静止时取零把初始位置补一个记作就有具体到上面的归一化蒙皮公式的前三列是最后一列是直接组合位移还有个方便的地方所有句柄的增量都为零时每个点自然就在原位用作降阶基的权重也就不一定要像百分比那样非负加起来等于把所有句柄的参数排成一列把所有点的位移也排成一列写成矩阵乘法就是原来里面放的就是初始位置和权重组合出来的系数比如只让鱼尾句柄沿方向平移个单位其他参数全部置零整条鱼上每个点怎么动摞起来恰好就是的一列所以个仿射句柄对应个随时间变化的数这里说的是求解的变量个数和网络有多少个可训练参数是两回事蒙皮这个名字让我很自然地想到了表面再看一眼上面的式子一定要取在表面吗只要能查到权重鱼肚子里面的点一样可以算这也是连续的蒙皮场能拿来做弹性体仿真的原因现在把手松开前面算的时候我已经给了一个已知条件鱼身上移鱼尾上移松手以后下一帧鱼尾抬多高什么时候弹回来这时候刚才的已知条件恰恰成了要求的量运动学关心给定句柄的运动以后每个点怎么动动力学还要考虑质量弹性外力和上一帧的运动状态求出下一步的运动从静态几何预测蒙皮场按作者分享的组合思路再训练一个风格的小网络在子空间里根据能量梯度等信息迭代更新最后要看鱼怎么动算一次就行这里有两项开销也得分开只求下一步的句柄参数可以一直在低维空间里做迭代要把这条鱼画出来还得把位移算回每个要画的顶点上鱼身上的点越多这一步就越值得单独计时求得很准鱼就一定动得对吗复现里有两组数放在一起看很有意思拿鱼体的基础网格抬起两端再松开算步比较所有顶点的三维位移误差用整个过程的比较的两条轨迹子空间迭代次和同一子空间求到收敛的结果比约同一个子空间收敛解和全空间收敛解比约第一行把基固定住了问的是方程解得怎么样第二行换了一个问题限制这条鱼只能按这组基去动和原来能相差多远这两件事完全可以同时发生想一个极端的例子整条鱼只许上下平移我可以把平移量求得非常准但算多少次也不会出现鱼尾相对鱼身的弯曲这里用的是我复现时从公开权重扩展出来的个句柄和作者的原生句柄模型有区别上面两行只反映这次自己的实验如果只想让鱼的表面动起来呢我试着把这条鱼交给几种常见的形变方法最方便的记法是看自己手里已经有什么我手里有什么可以怎么做几个已经做好的姿态把各个姿态相对初始形状的位移按比例叠加包住鱼的一层粗网格笼式形变移动外面少量顶点带动里面的细网格一格一格的控制点自由形变用样条等函数插值空间中的位移几个指定了位移的散点径向基函数插值把位移延拓到其他位置分散在鱼身上的局部坐标系形变图混合邻近节点的局部变换再约束相邻节点的运动彼此协调只钉住鱼头想把鱼尾拖到某个位置尽可能刚性形变满足拖动约束的同时让每一小块尽量接近刚体运动不同时间拍到的鱼在数据和几何约束下学一个形变场输入位置时间查询位移如果还关心物理就得先想清楚物体本身只看得见鱼的表面不能据此把它当成一层薄壳壳模型利用的是厚度很小这一条件边界元法则是在适合的方程和边界条件下把内部的影响写进边界积分里这和给表面选一套控制点又是两个问题回头看蒙皮和模态分析都可以写成模态分析从系统的振动特性里找基从已有轨迹里提取主要变化蒙皮从句柄和权重场构造基式子很像允许这条鱼怎么动差别就出在这些上我现在记蒙皮就记鱼尾上的两个问题我把鱼尾抬起来旁边的点跟多少我把手松开鱼尾自己又往哪儿走相关资料论文和项目演示可以对照看连续蒙皮场怎样用在弹性体上官方实现和作者分享的组合思路文中的小网络是按分享的思路独立复现的',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-13 23:24:22',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/folio.css"><link rel="stylesheet" href="/css/folio-glass.css?v=topic-rim-1"><link rel="stylesheet" href="/css/folio-layers.css?v=layers-5"><link rel="stylesheet" href="/css/folio-dawn.css?v=illustration-1"><meta name="generator" content="Hexo 8.1.1"></head><body data-type="anzhiyu"><a class="folio-skip" href="#content-inner">跳到正文</a><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="folio-lens" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .023" numOctaves="1" seed="6" result="normals"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="normals" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs></svg><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="/img/folio/mark.webp"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
+  endLoading: () => {
+    document.getElementById('loading-box').classList.add("loaded");
+  },
+  initLoading: () => {
+    document.getElementById('loading-box').classList.remove("loaded")
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => preloader.endLoading(), { once: true });
+} else {
+  preloader.endLoading();
+}
+setTimeout(() => preloader.endLoading(), 2000);
+
+if (true) {
+  document.addEventListener('pjax:send', () => { preloader.initLoading() })
+  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+}</script><div class="post" id="body-wrap"><header class="post-bg illustrated-post" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><div class="back-home-button"><button class="folio-launch" type="button" aria-label="网页和项目" aria-expanded="false" aria-controls="site-links"><i class="anzhiyufont anzhiyu-icon-grip-vertical" aria-hidden="true"></i></button><div class="back-menu-list-groups" id="site-links" hidden="hidden"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://daishibo.top/" title="学术主页"><img class="back-menu-item-icon nolazyload" src="/img/folio/avatar.webp" alt="" width="26" height="26"/><span class="back-menu-item-text">学术主页</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://wyti.top/" title="WYTI 未央专业选择测试"><img class="back-menu-item-icon nolazyload" src="/img/folio/wyti.svg" alt="" width="26" height="26"/><span class="back-menu-item-text">WYTI 未央专业选择测试</span></a><a class="back-menu-item" href="/star-ring-defense/" title="星环防线"><img class="back-menu-item-icon nolazyload" src="/img/covers/cover-star-ring-defense.svg" alt="" width="26" height="26"/><span class="back-menu-item-text">星环防线</span></a><a class="back-menu-item" href="/soundnote/" title="声纹 Soundnote"><img class="back-menu-item-icon nolazyload" src="/img/folio/soundnote.svg" alt="" width="26" height="26"/><span class="back-menu-item-text">声纹 Soundnote</span></a><a class="back-menu-item" target="_blank" rel="noopener" href="https://made-gpt.github.io/DynaSolver-ProjectPage/" title="DynaSolver 论文项目页"><img class="back-menu-item-icon nolazyload" src="/img/folio/avatar.webp" alt="" width="26" height="26"/><span class="back-menu-item-text">DynaSolver 论文项目页</span></a></div></div></div></div><a id="site-name" href="/" accesskey="h"><div class="title folio-brand"><img class="nolazyload" src="/img/folio/mark.webp" width="32" height="32" alt=""/><span>解缚之境</span></div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 项目</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://made-gpt.github.io/DynaSolver-ProjectPage/"><i class="anzhiyufont anzhiyu-icon-book faa-tada" style="font-size: 0.9em;"></i><span> DynaSolver 论文</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/star-ring-defense/"><i class="anzhiyufont anzhiyu-icon-dice-d20 faa-tada" style="font-size: 0.9em;"></i><span> 星环防线</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/soundnote/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 声纹 Soundnote</span></a></li><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://wyti.top/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> WYTI</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/music/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-circle-info faa-tada" style="font-size: 0.9em;"></i><span> 关于作者</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 闲言碎语</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button only-home" id="travellings_button" title="随机前往一个开往项目网站"><a class="site-page" onclick="anzhiyu.totraveling()" title="随机前往一个开往项目网站" href="javascript:void(0);" rel="external nofollow" data-pjax-state="external"><i class="anzhiyufont anzhiyu-icon-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索🔍" accesskey="s"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span> 搜索</span></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png" target="_blank"><img class="post-qr-code-img" alt="微信" src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png" target="_blank"><img class="post-qr-code-img" alt="支付宝" src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> 最新评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/3D-Motion/" style="font-size: 1.05rem;">3D Motion<sup>1</sup></a><a href="/tags/ABD/" style="font-size: 1.05rem;">ABD<sup>2</sup></a><a href="/tags/C/" style="font-size: 1.05rem;">C++<sup>3</sup></a><a href="/tags/CFD/" style="font-size: 1.05rem;">CFD<sup>2</sup></a><a href="/tags/CMake/" style="font-size: 1.05rem;">CMake<sup>1</sup></a><a href="/tags/Deep-Learning/" style="font-size: 1.05rem;">Deep Learning<sup>1</sup></a><a href="/tags/FEM/" style="font-size: 1.05rem;">FEM<sup>2</sup></a><a href="/tags/GUI/" style="font-size: 1.05rem;">GUI<sup>1</sup></a><a href="/tags/GeoPT/" style="font-size: 1.05rem;">GeoPT<sup>2</sup></a><a href="/tags/GitHub-Pages/" style="font-size: 1.05rem;">GitHub Pages<sup>1</sup></a><a href="/tags/Hexo/" style="font-size: 1.05rem;">Hexo<sup>7</sup></a><a href="/tags/IPC/" style="font-size: 1.05rem;">IPC<sup>3</sup></a><a href="/tags/Jupyter-Notebook/" style="font-size: 1.05rem;">Jupyter Notebook<sup>1</sup></a><a href="/tags/JupyterLite/" style="font-size: 1.05rem;">JupyterLite<sup>1</sup></a><a href="/tags/LaTeX/" style="font-size: 1.05rem;">LaTeX<sup>1</sup></a><a href="/tags/Machine-Learning/" style="font-size: 1.05rem;">Machine Learning<sup>1</sup></a><a href="/tags/Markdown/" style="font-size: 1.05rem;">Markdown<sup>1</sup></a><a href="/tags/MathJax/" style="font-size: 1.05rem;">MathJax<sup>1</sup></a><a href="/tags/MolmoMotion/" style="font-size: 1.05rem;">MolmoMotion<sup>1</sup></a><a href="/tags/NLP/" style="font-size: 1.05rem;">NLP<sup>1</sup></a><a href="/tags/Neo-Hookean/" style="font-size: 1.05rem;">Neo-Hookean<sup>2</sup></a><a href="/tags/Neural-IPC/" style="font-size: 1.05rem;">Neural IPC<sup>2</sup></a><a href="/tags/OOP/" style="font-size: 1.05rem;">OOP<sup>2</sup></a><a href="/tags/Pyodide/" style="font-size: 1.05rem;">Pyodide<sup>1</sup></a><a href="/tags/Python/" style="font-size: 1.05rem;">Python<sup>1</sup></a><a href="/tags/Qt/" style="font-size: 1.05rem;">Qt<sup>1</sup></a><a href="/tags/SVG/" style="font-size: 1.05rem;">SVG<sup>1</sup></a><a href="/tags/Transformer/" style="font-size: 1.05rem;">Transformer<sup>1</sup></a><a href="/tags/UI/" style="font-size: 1.05rem;">UI<sup>3</sup></a><a href="/tags/WebAssembly/" style="font-size: 1.05rem;">WebAssembly<sup>1</sup></a><a href="/tags/AnZhiYu/" style="font-size: 1.05rem;">anzhiyu<sup>5</sup></a><a href="/tags/libuipc/" style="font-size: 1.05rem;">libuipc<sup>2</sup></a><a href="/tags/%E4%B8%8D%E8%92%9C%E5%AD%90/" style="font-size: 1.05rem;">不蒜子<sup>1</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">前端开发<sup>1</sup></a><a href="/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/" style="font-size: 1.05rem;">可视化<sup>1</sup></a><a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" style="font-size: 1.05rem;">开发日志<sup>7</sup></a><a href="/tags/%E6%9C%AC%E5%9C%B0%E6%90%9C%E7%B4%A2/" style="font-size: 1.05rem;">本地搜索<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/" style="font-size: 1.05rem;">物理仿真<sup>2</sup></a><a href="/tags/%E8%B6%85%E5%BC%B9%E6%80%A7%E6%9D%90%E6%96%99/" style="font-size: 1.05rem;">超弹性材料<sup>2</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90/" style="font-size: 1.05rem;">音乐<sup>1</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/08/"><span class="card-archive-list-date">八月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/07/"><span class="card-archive-list-date">七月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">7</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">六月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">6</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">四月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/01/"><span class="card-archive-list-date">一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/11/"><span class="card-archive-list-date">十一月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div><div class="console-btn-item" id="consoleMusic" onclick="anzhiyu.musicToggle()" title="音乐开关"><a class="music-switch"><i class="anzhiyufont anzhiyu-icon-music"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/" itemprop="url">计算机图形学</a></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>物理仿真</span></a><a class="article-meta__tags" href="/tags/%E8%92%99%E7%9A%AE/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>蒙皮</span></a><a class="article-meta__tags" href="/tags/PhysSkin/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>PhysSkin</span></a></span></div></div><h1 class="post-title" itemprop="name headline">鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-12-13T15:18:00.000Z" title="发表于 2026-12-13 23:18:00">2026-12-13</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-12-13T15:24:22.310Z" title="更新于 2026-12-13 23:24:22">2026-12-13</time></span></div><div class="meta-secondline"><span class="post-meta-separator"></span><span class="post-meta-pv-cv" id="busuanzi_container_page_pv" data-flag-title="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮"><i class="anzhiyufont anzhiyu-icon-fw-eye post-meta-icon"></i><span class="post-meta-label" title="阅读量">阅读量:</span><span id="busuanzi_value_page_pv"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-spin"></i></span></span></div></div></div><div id="post-top-cover"><img class="nolazyload" id="post-top-bg" src="/img/covers/skinning.webp"></div></header><main id="blog-container"><div class="layout" id="content-inner" tabindex="-1"><div id="post"><article class="post-content" id="article-container" itemscope itemtype="https://disboundary.top/2026/12/13/skinning/"><header><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/" itemprop="url">计算机图形学</a><a href="/tags/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/" tabindex="-1" itemprop="url">物理仿真</a><a href="/tags/%E8%92%99%E7%9A%AE/" tabindex="-1" itemprop="url">蒙皮</a><a href="/tags/PhysSkin/" tabindex="-1" itemprop="url">PhysSkin</a><h1 id="CrawlerTitle" itemprop="name headline">鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">Disboundary</span><time itemprop="dateCreated datePublished" datetime="2026-12-13T15:18:00.000Z" title="发表于 2026-12-13 23:18:00">2026-12-13</time><time itemprop="dateCreated datePublished" datetime="2026-12-13T15:24:22.310Z" title="更新于 2026-12-13 23:24:22">2026-12-13</time></header><p>鱼身抬高 1 cm，鱼尾抬高 3 cm，鱼身和鱼尾之间的一个点抬高多少？</p>
+<p>我第一反应是，得看它更靠近哪边。可要是把这个问题交给计算机，光说一句「靠近鱼尾」显然不够。到底跟着鱼尾动几成？</p>
+<p>最近看 PhysSkin 和 NeDO 怎么结合，看到作者提到用 <strong>32 个蒙皮句柄（skinning handles）</strong> 表示一组降阶基。我给自己翻译了一下，句柄是骨骼，蒙皮是皮肤，骨骼一动，皮肤上的点就跟着动。拿这条鱼算一遍，才发现这句话里有几个地方值得细抠。</p>
+<h2 id="先在鱼身上选两个点"><a href="#先在鱼身上选两个点" class="headerlink" title="先在鱼身上选两个点"></a>先在鱼身上选两个点</h2><p>假设鱼头、鱼身、鱼尾各放一个句柄（Handle），先只让它们上下平移。我在鱼身靠近鱼尾的地方取一个点 <span class="mathjax-inline"><script type="math/tex">P</script></span>，再往鱼身方向挪一点，取另一个点 <span class="mathjax-inline"><script type="math/tex">Q</script></span>。给它们各分一组权重。</p>
+<table>
+<thead>
+<tr>
+<th>句柄</th>
+<th align="right">向上移动</th>
+<th align="right">对 P 的权重</th>
+<th align="right">对 Q 的权重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>鱼头</td>
+<td align="right">0 cm</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>鱼身</td>
+<td align="right">1 cm</td>
+<td align="right">0.3</td>
+<td align="right">0.8</td>
+</tr>
+<tr>
+<td>鱼尾</td>
+<td align="right">3 cm</td>
+<td align="right">0.7</td>
+<td align="right">0.2</td>
+</tr>
+</tbody></table>
+<p>于是，<span class="mathjax-inline"><script type="math/tex">P</script></span> 向上移动了 <span class="mathjax-inline"><script type="math/tex">0.3\times 1+0.7\times 3=2.4</script></span> cm，<span class="mathjax-inline"><script type="math/tex">Q</script></span> 只移动了 <span class="mathjax-inline"><script type="math/tex">0.8\times 1+0.2\times 3=1.4</script></span> cm。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/skinning-weights.svg" alt="三个句柄只动一次，鱼身上的两个点分别上移 1.4 cm 和 2.4 cm"></p>
+<p>这张图里有两组数。<strong>1 cm 和 3 cm</strong> 是我这一次做的动作。<strong>0.3 和 0.7</strong> 描述的是点 <span class="mathjax-inline"><script type="math/tex">P</script></span> 和两个句柄的关系。下回我让鱼尾往下摆，改的是前一组数，后一组数还可以接着用。</p>
+<p>这里的句柄（Handle）是我能操控的一组变量。它可以对应一根骨骼，也可以只是我在鱼尾放的一个虚拟控制器。图形学里说的<strong>蒙皮（Skinning）</strong>，指的就是把句柄的运动传给这些点的过程。</p>
+<p>表格最后两列叫蒙皮权重。把 <span class="mathjax-inline"><script type="math/tex">P</script></span> 和 <span class="mathjax-inline"><script type="math/tex">Q</script></span> 换成任意位置 <span class="mathjax-inline"><script type="math/tex">X</script></span>，都可以去查一个权重 <span class="mathjax-inline"><script type="math/tex">w_j(X)</script></span>，知道第 <span class="mathjax-inline"><script type="math/tex">j</script></span> 个句柄对这里有多大影响。这样就有了蒙皮权重场。</p>
+<h2 id="一个句柄怎么会有-12-个参数？"><a href="#一个句柄怎么会有-12-个参数？" class="headerlink" title="一个句柄怎么会有 12 个参数？"></a>一个句柄怎么会有 12 个参数？</h2><p>刚才三个句柄各用一个数就够了。放到三维，往三个方向平移，应该也是 3 个数。剩下的 9 个是哪来的？</p>
+<p>假设我捏住鱼尾根部，把尾巴转一个角度。离我手近的点几乎没动，尾巴尖已经扫出去很远了。如果所有点都加上同一个平移量，显然没法描述这个动作。</p>
+<p>所以要把点原来的位置也带进去。一个三维仿射变换可以写成</p>
+<div class="mathjax-display"><script type="math/tex; mode=display">X'=AX+b,\qquad A\in\mathbb R^{3\times3},\quad b\in\mathbb R^3</script></div>
+<p><span class="mathjax-inline"><script type="math/tex">A</script></span> 可以表示旋转、缩放、剪切等，<span class="mathjax-inline"><script type="math/tex">b</script></span> 管平移。比如绕点 <span class="mathjax-inline"><script type="math/tex">c</script></span> 旋转，展开就有</p>
+<div class="mathjax-display"><script type="math/tex; mode=display">X'=R(X-c)+c=RX+(I-R)c</script></div>
+<p>这下就能看出来转轴的位置藏在哪了。</p>
+<p>PhysSkin 里用的是仿射句柄。一般的 <span class="mathjax-inline"><script type="math/tex">3\times 3</script></span> 矩阵有 9 个数，再加上平移的 3 个数，一共 <strong>12 个</strong>。如果只允许刚体运动，旋转矩阵要满足正交等约束，刚体只有 6 个自由度。</p>
+<h3 id="线性混合蒙皮（Linear-Blend-Skinning，LBS）"><a href="#线性混合蒙皮（Linear-Blend-Skinning，LBS）" class="headerlink" title="线性混合蒙皮（Linear Blend Skinning，LBS）"></a>线性混合蒙皮（Linear Blend Skinning，LBS）</h3><p>我把每个句柄单独作用在同一个点上，再把算出来的位置加权平均。在常见的归一化权重下，</p>
+<div class="mathjax-display"><script type="math/tex; mode=display">x(X,t)=\sum_{j=1}^{m} w_j(X)\big[A_j(t)X+b_j(t)\big],\qquad \sum_j w_j(X)=1</script></div>
+<p>这里有个很容易忽略的地方。<strong>加权的是同一个点经过各个变换后的位置。</strong> 如果直接把三个句柄的中心坐标加权，刚才鱼尾绕根部转的例子又解释不通了。</p>
+<p>还有一个小问题。取平面上的点 <span class="mathjax-inline"><script type="math/tex">(1,0)</script></span>，两个句柄一个让它逆时针转 <span class="mathjax-inline"><script type="math/tex">90^\circ</script></span>，另一个顺时针转 <span class="mathjax-inline"><script type="math/tex">90^\circ</script></span>。权重各占一半，结果是什么？</p>
+<div class="mathjax-display"><script type="math/tex; mode=display">\tfrac12(0,1)+\tfrac12(0,-1)=(0,0)</script></div>
+<p>单独转的时候，点到原点的距离一直是 1。一平均，点跑到原点去了。这就是为什么关节扭转时，线性混合蒙皮有时会把模型拧瘪。双四元数蒙皮（DQS）就是处理刚性变换混合时常用的一种办法。</p>
+<h2 id="从一条鱼到一个矩阵"><a href="#从一条鱼到一个矩阵" class="headerlink" title="从一条鱼到一个矩阵"></a>从一条鱼到一个矩阵</h2><p>我把一条网格鱼的 <span class="mathjax-inline"><script type="math/tex">N</script></span> 个顶点的三维位移全部摞起来，要用 <span class="mathjax-inline"><script type="math/tex">3N</script></span> 个数。可如果每个点的初始位置和蒙皮权重都已经知道，下一帧还需要告诉我哪些数？</p>
+<p>只要告诉我句柄怎么动了就行。</p>
+<p>为了方便做仿真，直接写位移。令 <span class="mathjax-inline"><script type="math/tex">T_j</script></span> 表示第 <span class="mathjax-inline"><script type="math/tex">j</script></span> 个句柄的<strong>增量</strong>仿射变换，静止时取零。把初始位置补一个 1，记作 <span class="mathjax-inline"><script type="math/tex">\bar X=(X_1,X_2,X_3,1)^\top</script></span>，就有</p>
+<div class="mathjax-display"><script type="math/tex; mode=display">u(X,t)=\sum_{j=1}^{m}w_j(X)T_j(t)\bar X</script></div>
+<p>具体到上面的归一化蒙皮公式，<span class="mathjax-inline"><script type="math/tex">T_j</script></span> 的前三列是 <span class="mathjax-inline"><script type="math/tex">A_j-I</script></span>，最后一列是 <span class="mathjax-inline"><script type="math/tex">b_j</script></span>。直接组合位移还有个方便的地方，所有句柄的增量都为零时，每个点自然就在原位。用作降阶基的权重也就不一定要像百分比那样非负、加起来等于 1。</p>
+<p>把所有句柄的参数排成一列 <span class="mathjax-inline"><script type="math/tex">q(t)</script></span>，把所有点的位移也排成一列，写成矩阵乘法就是</p>
+<div class="mathjax-display"><script type="math/tex; mode=display">\underbrace{u(t)}_{3N\times 1}=
+\underbrace{B}_{3N\times 12m}
+\underbrace{q(t)}_{12m\times 1}</script></div>
+<p>原来 <span class="mathjax-inline"><script type="math/tex">B</script></span> 里面放的就是初始位置和权重组合出来的系数。比如只让鱼尾句柄沿 <span class="mathjax-inline"><script type="math/tex">y</script></span> 方向平移 1 个单位，其他参数全部置零，整条鱼上每个点怎么动，摞起来恰好就是 <span class="mathjax-inline"><script type="math/tex">B</script></span> 的一列。</p>
+<p>所以 <strong>32 个仿射句柄对应 384 个随时间变化的数</strong>。这里说的是求解的变量个数，和网络有多少个可训练参数是两回事。</p>
+<p>蒙皮这个名字让我很自然地想到了表面。再看一眼上面的式子，<span class="mathjax-inline"><script type="math/tex">X</script></span> 一定要取在表面吗？只要能查到权重，鱼肚子里面的点一样可以算。这也是连续的蒙皮场能拿来做弹性体仿真的原因。</p>
+<h2 id="现在把手松开"><a href="#现在把手松开" class="headerlink" title="现在把手松开"></a>现在把手松开</h2><p>前面算 2.4 cm 的时候，我已经给了一个已知条件。鱼身上移 1 cm，鱼尾上移 3 cm。</p>
+<p>松手以后，下一帧鱼尾抬多高？什么时候弹回来？这时候刚才的已知条件恰恰成了要求的量。</p>
+<ul>
+<li><strong>运动学</strong>关心给定句柄的运动以后，每个点怎么动。</li>
+<li><strong>动力学</strong>还要考虑质量、弹性、外力和上一帧的运动状态，求出下一步的运动。</li>
+</ul>
+<p>PhysSkin 从静态几何预测蒙皮场。按作者分享的组合思路，再训练一个 NeDO 风格的小网络，在子空间里根据能量梯度等信息迭代更新 <span class="mathjax-inline"><script type="math/tex">q</script></span>。最后要看鱼怎么动，算一次 <span class="mathjax-inline"><script type="math/tex">Bq</script></span> 就行。</p>
+<p>这里有两项开销也得分开。只求下一步的句柄参数，可以一直在低维空间里做迭代。要把这条鱼画出来，还得把位移算回每个要画的顶点上。鱼身上的点越多，这一步就越值得单独计时。</p>
+<h3 id="求得很准，鱼就一定动得对吗？"><a href="#求得很准，鱼就一定动得对吗？" class="headerlink" title="求得很准，鱼就一定动得对吗？"></a>求得很准，鱼就一定动得对吗？</h3><p>复现里有两组数放在一起看很有意思。拿鱼体的基础网格，抬起两端再松开，算 <strong>120 步</strong>，比较所有顶点的三维位移，误差用整个过程的 RMSE。</p>
+<table>
+<thead>
+<tr>
+<th>比较的两条轨迹</th>
+<th align="right">RMSE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>子空间 MLP 迭代 6 次，和同一子空间求到收敛的结果比</td>
+<td align="right">约 0.00013 mm</td>
+</tr>
+<tr>
+<td>同一个子空间收敛解，和全空间收敛解比</td>
+<td align="right">约 7.86 mm</td>
+</tr>
+</tbody></table>
+<p>第一行把基固定住了，问的是方程解得怎么样。第二行换了一个问题，限制这条鱼只能按这组基去动，和原来能相差多远？</p>
+<p>这两件事完全可以同时发生。想一个极端的例子，整条鱼只许上下平移。我可以把平移量求得非常准，但算多少次也不会出现鱼尾相对鱼身的弯曲。</p>
+<p>这里用的是我复现时从公开权重扩展出来的 32 个句柄，和作者的原生 32 句柄模型有区别。上面两行只反映这次自己的实验。</p>
+<h2 id="如果只想让鱼的表面动起来呢？"><a href="#如果只想让鱼的表面动起来呢？" class="headerlink" title="如果只想让鱼的表面动起来呢？"></a>如果只想让鱼的表面动起来呢？</h2><p>我试着把这条鱼交给几种常见的形变方法。最方便的记法是看自己手里已经有什么。</p>
+<table>
+<thead>
+<tr>
+<th>我手里有什么</th>
+<th>可以怎么做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>几个已经做好的姿态</td>
+<td>Blend Shapes，把各个姿态相对初始形状的位移按比例叠加</td>
+</tr>
+<tr>
+<td>包住鱼的一层粗网格</td>
+<td>笼式形变（Cage），移动外面少量顶点，带动里面的细网格</td>
+</tr>
+<tr>
+<td>一格一格的控制点</td>
+<td>自由形变（FFD），用样条等函数插值空间中的位移</td>
+</tr>
+<tr>
+<td>几个指定了位移的散点</td>
+<td>径向基函数（RBF）插值，把位移延拓到其他位置</td>
+</tr>
+<tr>
+<td>分散在鱼身上的局部坐标系</td>
+<td>形变图（Deformation Graph），混合邻近节点的局部变换，再约束相邻节点的运动彼此协调</td>
+</tr>
+<tr>
+<td>只钉住鱼头，想把鱼尾拖到某个位置</td>
+<td>尽可能刚性形变（ARAP），满足拖动约束的同时，让每一小块尽量接近刚体运动</td>
+</tr>
+<tr>
+<td>不同时间拍到的鱼</td>
+<td>在数据和几何约束下学一个形变场 <span class="mathjax-inline"><script type="math/tex">u_\theta(X,t)</script></span>，输入位置、时间，查询位移</td>
+</tr>
+</tbody></table>
+<p>如果还关心物理，就得先想清楚物体本身。只看得见鱼的表面，不能据此把它当成一层薄壳。壳模型利用的是厚度很小这一条件。边界元法（BEM）则是在适合的方程和边界条件下，把内部的影响写进边界积分里。这和给表面选一套控制点又是两个问题。</p>
+<p>回头看，蒙皮和模态分析、POD 都可以写成 <span class="mathjax-inline"><script type="math/tex">u(X,t)\approx\sum_k\phi_k(X)q_k(t)</script></span>。模态分析从系统的振动特性里找基，POD 从已有轨迹里提取主要变化，蒙皮从句柄和权重场构造基。式子很像，允许这条鱼怎么动，差别就出在这些 <span class="mathjax-inline"><script type="math/tex">\phi_k</script></span> 上。</p>
+<p>我现在记蒙皮，就记鱼尾上的两个问题。<strong>我把鱼尾抬起来，旁边的点跟多少？我把手松开，鱼尾自己又往哪儿走？</strong></p>
+<h2 id="相关资料"><a href="#相关资料" class="headerlink" title="相关资料"></a>相关资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.23194">PhysSkin 论文</a> 和 <a target="_blank" rel="noopener" href="https://zju3dv.github.io/PhysSkin/">项目演示</a>，可以对照看连续蒙皮场怎样用在弹性体上。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/zhojyu/nedo">NeDO 官方实现</a> 和 <a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/explore/6b1aaf92000000000a03cc41">作者分享的组合思路</a>。文中的小网络是按分享的思路独立复现的。</li>
+</ul>
+<style id="skinning-typography">
+#article-container:has(#skinning-typography) .mathjax-inline mjx-container {font-size: 96% !important;vertical-align: baseline !important}
+#article-container:has(#skinning-typography) .mathjax-display mjx-container {font-size: 107% !important}
+#article-container:has(#skinning-typography) table :is(td,th):first-child {min-width: 4.5em}
+@media (max-width: 550px) {
+  #article-container:has(#skinning-typography) table :is(th,td) {font-size: .89em;padding: .45em}
+}
+</style>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/folio/avatar.webp" title="头像" alt="头像"><img class="post-copyright__author_img_front" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/folio/avatar.webp" title="头像" alt="头像"></a><div class="post-copyright__author_name">Disboundary</div><div class="post-copyright__author_desc">Disboundary's Blog</div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://disboundary.top/2026/12/13/skinning/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://disboundary.top/2026/12/13/skinning/')">鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"></div><div class="shareRight"><div class="share-link mobile"><div class="share-qrcode"><div class="share-button" title="使用手机访问这篇文章"><i class="anzhiyufont anzhiyu-icon-qrcode"></i></div><div class="share-main"><div class="share-main-all"><div id="qrcode" title="https://disboundary.top/2026/12/13/skinning/"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮&amp;url=https://disboundary.top/2026/12/13/skinning/&amp;pic=/img/covers/skinning.webp" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://disboundary.top" target="_blank">Disboundia-解缚之境</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>物理仿真<span class="tagsPageCount">2</span></a><a class="post-meta__box__tags" href="/tags/%E8%92%99%E7%9A%AE/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>蒙皮<span class="tagsPageCount">1</span></a><a class="post-meta__box__tags" href="/tags/PhysSkin/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>PhysSkin<span class="tagsPageCount">1</span></a></div></div></div><div class="post_share"><div class="social-share" data-image="/img/covers/dram.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"/><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer="defer"></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/2026/12/13/dram/"><img class="prev-cover" src="/img/covers/dram.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">DRAM 是怎么读出一个字节的？从一颗电容到一整条内存</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>喜欢这篇文章的人也看了</span></div><div class="relatedPosts-list"><div><a href="/2026/07/01/2026-07-01-ipc-molmomotion-visualization/" title="IPC 与 MolmoMotion 论文成果可视化"><img class="cover" src="/img/covers/ip/ipc-molmomotion.webp" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-07-01</div><div class="title">IPC 与 MolmoMotion 论文成果可视化</div></div></a></div></div></div><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="anzhiyufont anzhiyu-icon-comments"></i><span> 评论</span></div><a class="folio-discussions" href="https://github.com/DaiShiBo369/DaiShiBo369.github.io/discussions" target="_blank" rel="noopener">在 GitHub 查看讨论 ↗</a></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div><div class="comment-barrage"></div></div><div class="aside-content" id="aside-content"><section class="card-widget card-info folio-author" aria-label="作者介绍"><div class="card-content"><button id="author-info__sayhi" type="button" onclick="anzhiyu.changeSayHelloText()" aria-label="换一句问候">你好</button><div class="author-info-avatar"><img class="avatar-img nolazyload" src="/img/folio/avatar.webp" width="118" height="118" alt="Disboundary"/><span class="author-status" aria-hidden="true">👋</span></div><div class="author-info__description">Disboundary的个人博客，记录<strong>学习</strong>、<strong>阅读</strong>、<strong>科研</strong>、<strong>生活</strong>、<strong>思考</strong>的点滴。希望陪伴你一同进步。</div><div class="author-info__bottom-group"><a class="author-info__bottom-group-left" href="/about/"><span class="author-info__name">Disboundary</span><small class="author-info__desc">关于作者 ↗</small></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/DaiShiBo369" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><img class="nolazyload" src="/img/folio/icons/github.svg" alt="" width="18" height="18"/></a><a class="social-icon" href="https://x.com/Disboundary" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><img class="nolazyload" src="/img/folio/icons/x.svg" alt="" width="18" height="18"/></a><a class="social-icon" href="https://www.linkedin.com/in/dai-shibo-4527043b0/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img class="nolazyload" src="/img/folio/icons/linkedin.svg" alt="" width="18" height="18"/></a><a class="social-icon" href="https://www.xiaohongshu.com/user/profile/63ae4a160000000026011eb0" title="小红书" aria-label="小红书" target="_blank" rel="noopener noreferrer"><img class="nolazyload" src="/img/folio/icons/xiaohongshu.svg" alt="" width="18" height="18"/></a></div></div></div></section><div class="card-widget card-announcement"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bullhorn anzhiyu-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来看我的博客鸭~</div></div><div class="sticky_layout"><div class="glass-group wechat-group"><button class="glass-toggle" type="button" data-glass-trigger="hover" aria-expanded="false" aria-controls="folio-qr"><span>微信公众号</span><span>扫码关注 ↗</span></button><div class="glass-panel liquid-panel" id="folio-qr" hidden="hidden"><a href="/wechat/"><img class="nolazyload" src="/img/wechat-public-qr.jpg" width="185" height="185" alt="微信公众号二维码"/><span>打开公众号页面 ↗</span></a></div></div><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%9C%A8%E9%B1%BC%E8%BA%AB%E4%B8%8A%E9%80%89%E4%B8%A4%E4%B8%AA%E7%82%B9"><span class="toc-number">1.</span> <span class="toc-text">先在鱼身上选两个点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%A5%E6%9F%84%E6%80%8E%E4%B9%88%E4%BC%9A%E6%9C%89-12-%E4%B8%AA%E5%8F%82%E6%95%B0%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">一个句柄怎么会有 12 个参数？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BA%BF%E6%80%A7%E6%B7%B7%E5%90%88%E8%92%99%E7%9A%AE%EF%BC%88Linear-Blend-Skinning%EF%BC%8CLBS%EF%BC%89"><span class="toc-number">2.1.</span> <span class="toc-text">线性混合蒙皮（Linear Blend Skinning，LBS）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E4%B8%80%E6%9D%A1%E9%B1%BC%E5%88%B0%E4%B8%80%E4%B8%AA%E7%9F%A9%E9%98%B5"><span class="toc-number">3.</span> <span class="toc-text">从一条鱼到一个矩阵</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%B0%E5%9C%A8%E6%8A%8A%E6%89%8B%E6%9D%BE%E5%BC%80"><span class="toc-number">4.</span> <span class="toc-text">现在把手松开</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B1%82%E5%BE%97%E5%BE%88%E5%87%86%EF%BC%8C%E9%B1%BC%E5%B0%B1%E4%B8%80%E5%AE%9A%E5%8A%A8%E5%BE%97%E5%AF%B9%E5%90%97%EF%BC%9F"><span class="toc-number">4.1.</span> <span class="toc-text">求得很准，鱼就一定动得对吗？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E5%8F%AA%E6%83%B3%E8%AE%A9%E9%B1%BC%E7%9A%84%E8%A1%A8%E9%9D%A2%E5%8A%A8%E8%B5%B7%E6%9D%A5%E5%91%A2%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">如果只想让鱼的表面动起来呢？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99"><span class="toc-number">6.</span> <span class="toc-text">相关资料</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/13/skinning/" title="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/covers/skinning.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮"/></a><div class="content"><a class="title" href="/2026/12/13/skinning/" title="鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮">鱼尾抬高 3 cm，旁边的点跟多少？从句柄到蒙皮</a><time datetime="2026-12-13T15:18:00.000Z" title="发表于 2026-12-13 23:18:00">2026-12-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/13/dram/" title="DRAM 是怎么读出一个字节的？从一颗电容到一整条内存"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/covers/dram.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DRAM 是怎么读出一个字节的？从一颗电容到一整条内存"/></a><div class="content"><a class="title" href="/2026/12/13/dram/" title="DRAM 是怎么读出一个字节的？从一颗电容到一整条内存">DRAM 是怎么读出一个字节的？从一颗电容到一整条内存</a><time datetime="2026-12-13T09:30:00.000Z" title="发表于 2026-12-13 17:30:00">2026-12-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/2026-12-12-blog-refit-report/" title="解缚之境改版手记｜从液态玻璃到一颗会呼吸的光球"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/covers/cover-blog-refit-2026-12-12.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="解缚之境改版手记｜从液态玻璃到一颗会呼吸的光球"/></a><div class="content"><a class="title" href="/2026/12/12/2026-12-12-blog-refit-report/" title="解缚之境改版手记｜从液态玻璃到一颗会呼吸的光球">解缚之境改版手记｜从液态玻璃到一颗会呼吸的光球</a><time datetime="2026-12-12T14:05:00.000Z" title="发表于 2026-12-12 22:05:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/2026-12-12-disboundary-astra/" title="我和首页那颗光球较上了劲"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/covers/cover-dev-2026-12-12.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="我和首页那颗光球较上了劲"/></a><div class="content"><a class="title" href="/2026/12/12/2026-12-12-disboundary-astra/" title="我和首页那颗光球较上了劲">我和首页那颗光球较上了劲</a><time datetime="2026-12-12T13:48:00.000Z" title="发表于 2026-12-12 21:48:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/2026-08-26-dynamic-boundary-cfd-public-dataset-scan/" title="动态边界 CFD 公开数据集筛选笔记"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/covers/ip/cfd-dataset-scan.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="动态边界 CFD 公开数据集筛选笔记"/></a><div class="content"><a class="title" href="/2026/08/26/2026-08-26-dynamic-boundary-cfd-public-dataset-scan/" title="动态边界 CFD 公开数据集筛选笔记">动态边界 CFD 公开数据集筛选笔记</a><time datetime="2026-08-26T01:30:00.000Z" title="发表于 2026-08-26 09:30:00">2026-08-26</time></div></div></div></div></div></div></div></main><footer id="footer"><div class="folio-colophon"><a href="/">解缚之境</a><nav aria-label="页脚导航"><a href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive" aria-hidden="true"></i> 文章归档</a><a href="/music/"><i class="anzhiyufont anzhiyu-icon-music" aria-hidden="true"></i> 音乐馆</a><a href="/comments/"><i class="anzhiyufont anzhiyu-icon-message" aria-hidden="true"></i> 留言板</a><a target="_blank" rel="noopener" href="https://daishibo.top/"><i class="anzhiyufont anzhiyu-icon-paper-plane" aria-hidden="true"></i> 学术主页 ↗</a></nav></div><div id="footer-wrap"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2026 By <a class="footer-bar-link" href="/" title="Disboundary" target="_blank">Disboundary</a></div></div><div id="footer-type-tips"></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/anzhiyu-c/hexo-theme-anzhiyu" title="主题">主题</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">24</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">60</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">4</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://daishibo.top/" title="学术主页"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/folio/avatar.webp" alt="学术主页"/><span class="back-menu-item-text">学术主页</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://wyti.top/" title="WYTI 未央专业选择测试"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/folio/wyti.svg" alt="WYTI 未央专业选择测试"/><span class="back-menu-item-text">WYTI 未央专业选择测试</span></a><a class="back-menu-item" href="/star-ring-defense/" title="星环防线"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/covers/cover-star-ring-defense.svg" alt="星环防线"/><span class="back-menu-item-text">星环防线</span></a><a class="back-menu-item" href="/soundnote/" title="声纹 Soundnote"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/folio/soundnote.svg" alt="声纹 Soundnote"/><span class="back-menu-item-text">声纹 Soundnote</span></a><a class="back-menu-item" target="_blank" rel="noopener" href="https://made-gpt.github.io/DynaSolver-ProjectPage/" title="DynaSolver 论文项目页"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/folio/avatar.webp" alt="DynaSolver 论文项目页"/><span class="back-menu-item-text">DynaSolver 论文项目页</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 项目</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://made-gpt.github.io/DynaSolver-ProjectPage/"><i class="anzhiyufont anzhiyu-icon-book faa-tada" style="font-size: 0.9em;"></i><span> DynaSolver 论文</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/star-ring-defense/"><i class="anzhiyufont anzhiyu-icon-dice-d20 faa-tada" style="font-size: 0.9em;"></i><span> 星环防线</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/soundnote/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 声纹 Soundnote</span></a></li><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://wyti.top/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> WYTI</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/music/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-circle-info faa-tada" style="font-size: 0.9em;"></i><span> 关于作者</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 闲言碎语</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/3D-Motion/" style="font-size: 0.88rem;">3D Motion<sup>1</sup></a><a href="/tags/ABD/" style="font-size: 0.88rem;">ABD<sup>2</sup></a><a href="/tags/C/" style="font-size: 0.88rem;">C++<sup>3</sup></a><a href="/tags/CFD/" style="font-size: 0.88rem;">CFD<sup>2</sup></a><a href="/tags/CMake/" style="font-size: 0.88rem;">CMake<sup>1</sup></a><a href="/tags/Deep-Learning/" style="font-size: 0.88rem;">Deep Learning<sup>1</sup></a><a href="/tags/FEM/" style="font-size: 0.88rem;">FEM<sup>2</sup></a><a href="/tags/GUI/" style="font-size: 0.88rem;">GUI<sup>1</sup></a><a href="/tags/GeoPT/" style="font-size: 0.88rem;">GeoPT<sup>2</sup></a><a href="/tags/GitHub-Pages/" style="font-size: 0.88rem;">GitHub Pages<sup>1</sup></a><a href="/tags/Hexo/" style="font-size: 0.88rem;">Hexo<sup>7</sup></a><a href="/tags/IPC/" style="font-size: 0.88rem;">IPC<sup>3</sup></a><a href="/tags/Jupyter-Notebook/" style="font-size: 0.88rem;">Jupyter Notebook<sup>1</sup></a><a href="/tags/JupyterLite/" style="font-size: 0.88rem;">JupyterLite<sup>1</sup></a><a href="/tags/LaTeX/" style="font-size: 0.88rem;">LaTeX<sup>1</sup></a><a href="/tags/Machine-Learning/" style="font-size: 0.88rem;">Machine Learning<sup>1</sup></a><a href="/tags/Markdown/" style="font-size: 0.88rem;">Markdown<sup>1</sup></a><a href="/tags/MathJax/" style="font-size: 0.88rem;">MathJax<sup>1</sup></a><a href="/tags/MolmoMotion/" style="font-size: 0.88rem;">MolmoMotion<sup>1</sup></a><a href="/tags/NLP/" style="font-size: 0.88rem;">NLP<sup>1</sup></a><a href="/tags/Neo-Hookean/" style="font-size: 0.88rem;">Neo-Hookean<sup>2</sup></a><a href="/tags/Neural-IPC/" style="font-size: 0.88rem;">Neural IPC<sup>2</sup></a><a href="/tags/OOP/" style="font-size: 0.88rem;">OOP<sup>2</sup></a><a href="/tags/Pyodide/" style="font-size: 0.88rem;">Pyodide<sup>1</sup></a><a href="/tags/Python/" style="font-size: 0.88rem;">Python<sup>1</sup></a><a href="/tags/Qt/" style="font-size: 0.88rem;">Qt<sup>1</sup></a><a href="/tags/SVG/" style="font-size: 0.88rem;">SVG<sup>1</sup></a><a href="/tags/Transformer/" style="font-size: 0.88rem;">Transformer<sup>1</sup></a><a href="/tags/UI/" style="font-size: 0.88rem;">UI<sup>3</sup></a><a href="/tags/WebAssembly/" style="font-size: 0.88rem;">WebAssembly<sup>1</sup></a><a href="/tags/AnZhiYu/" style="font-size: 0.88rem;">anzhiyu<sup>5</sup></a><a href="/tags/libuipc/" style="font-size: 0.88rem;">libuipc<sup>2</sup></a><a href="/tags/%E4%B8%8D%E8%92%9C%E5%AD%90/" style="font-size: 0.88rem;">不蒜子<sup>1</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">前端开发<sup>1</sup></a><a href="/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/" style="font-size: 0.88rem;">可视化<sup>1</sup></a><a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" style="font-size: 0.88rem;">开发日志<sup>7</sup></a><a href="/tags/%E6%9C%AC%E5%9C%B0%E6%90%9C%E7%B4%A2/" style="font-size: 0.88rem;">本地搜索<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/" style="font-size: 0.88rem;">物理仿真<sup>2</sup></a><a href="/tags/%E8%B6%85%E5%BC%B9%E6%80%A7%E6%9D%90%E6%96%99/" style="font-size: 0.88rem;">超弹性材料<sup>2</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90/" style="font-size: 0.88rem;">音乐<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="anzhiyufont anzhiyu-icon-comments"></i></a><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="nav-music"><a id="nav-music-hoverTips" onclick="anzhiyu.musicToggle()" accesskey="m">播放音乐</a><div id="console-music-bg"></div><meting-js id="9738585151" server="tencent" type="playlist" mutex="true" preload="none" theme="var(--anzhiyu-main)" data-lrctype="0" order="random" volume="0.7"></meting-js></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="anzhiyufont anzhiyu-icon-xmark"></i></button></nav><div class="is-center" id="loading-database"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-pulse-icon"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/9738585151&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="/vendor/@fancyapps/ui@6.1.6/dist/fancybox/fancybox.umd.js"></script><script src="/vendor/instant.page@5.2.0/instantpage.js" type="module"></script><script src="/vendor/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="/vendor/node-snackbar@0.1.16/dist/snackbar.min.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("2026/01/15 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `欢迎使用安知鱼!`,
+    `生活明朗, 万物可爱`,
+    `
+        
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+        
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2026 By 安知鱼 V1.7.1",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 Disboundary 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      tags: 'ams'
+    },
+    svg: {
+      fontCache: 'global',
+      scale: 2.5
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+  
+  const mathJaxSources = [
+    '/js/mathjax/tex-mml-svg.js',
+    'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-svg.js',
+    'https://unpkg.com/mathjax@4/tex-mml-svg.js'
+  ]
+  const loadMathJax = index => {
+    if (index >= mathJaxSources.length) {
+      console.error('MathJax failed to load from all configured CDNs.')
+      return
+    }
+
+    const script = document.createElement('script')
+    script.src = mathJaxSources[index]
+    script.id = 'MathJax-script'
+    script.async = true
+    script.onload = () => {
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise()
+    }
+    script.onerror = () => {
+      script.remove()
+      loadMathJax(index + 1)
+    }
+    document.head.appendChild(script)
+  }
+  loadMathJax(0)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'DaiShiBo369/DaiShiBo369.github.io',
+      'data-repo-id': 'R_kgDOQQ2hUw',
+      'data-category-id': 'DIC_kwDOQQ2hU84DLBtf',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },{"data-lang":"zh-CN","data-mapping":"pathname","data-category":"Announcements","data-input-position":"bottom","data-strict":"0","data-reactions-enabled":"1","data-emit-metadata":"0","data-loading":"lazy"})
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  anzhiyu.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) anzhiyu.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script><input type="hidden" name="page-type" id="page-type" value="post"></div><script>var visitorMail = "";
+</script><script async data-pjax src="/vendor/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="/vendor/qrcodejs@1.0.0/qrcode.min.js"></script><link rel="stylesheet" href="/vendor/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><script defer src="/js/folio-glass.js?v=reader-2"></script><script defer src="/js/folio-flow.js?v=layers-5"></script><script defer src="/js/folio-dawn.js?v=topic-rim-1"></script><link rel="stylesheet" href="/vendor/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/vendor/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="/vendor/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="/vendor/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"]):not([href="/soundnote/"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script><script async data-pjax src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><script charset="UTF-8" src="/vendor/anzhiyu-theme-static@1.1.5/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
