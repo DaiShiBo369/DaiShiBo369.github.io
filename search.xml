@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>DRAM 是怎么读出一个字节的？从一颗电容到一整条内存</title>
+      <link href="/2026/12/13/dram/"/>
+      <url>/2026/12/13/dram/</url>
+      
+        <content type="html"><![CDATA[<p>假设我写了一行代码，读出数组里的一个字节。一路查到最后一级缓存都没命中，得去主存取数据。内存条上焊了这么多颗芯片，究竟是哪一颗把这个字节交给 CPU？</p><p>我把问题拆成两半。先把电路放大，看一个 bit 怎么存、怎么读。再把视角拉回整根内存条，看为什么只要一个字节，却可能有 <strong>8 颗芯片</strong>一起工作。</p><h2 id="一颗电容怎么记住-1-bit"><a href="#一颗电容怎么记住-1-bit" class="headerlink" title="一颗电容怎么记住 1 bit"></a>一颗电容怎么记住 1 bit</h2><p>DRAM 的全称是 Dynamic Random Access Memory，动态随机存取存储器。典型的 <strong>1T1C</strong> 存储单元里，一个晶体管当开关，一个电容暂存电荷。电容会漏电，哪怕一直没人读它，也得定期刷新。“动态”就体现在这里。</p><h3 id="写-1，为什么反而要把位线拉低？"><a href="#写-1，为什么反而要把位线拉低？" class="headerlink" title="写 1，为什么反而要把位线拉低？"></a>写 1，为什么反而要把位线拉低？</h3><p><img src="/img/dram/cell.png" alt="字线控制开关，位线通过晶体管连接存储电容"></p><p>看这张图，我会先找电容 <span class="mathjax-inline"><script type="math/tex">C_{\mathrm{s}}</script></span> 的下极板。它接在电源 <span class="mathjax-inline"><script type="math/tex">V_{\mathrm{DD}}</script></span> 上。上极板连着晶体管，晶体管另一侧是位线 BL。字线 WL 控制这个开关。</p><p>图里约定电容两端有较大电压差表示 <strong>1</strong>。这样一来，写入时该把位线拉高还是拉低，就能直接从图里读出来了。</p><ul><li><strong>写 1</strong>。拉高 WL，让晶体管导通。BL 拉低，上极板接近零电位，下极板仍在高电位，电容充电。</li><li><strong>写 0</strong>。同样让晶体管导通，把 BL 拉高。上下极板电位接近，电容两端的电压差趋近于零。</li><li><strong>保持</strong>。拉低 WL，晶体管截止。接下来位线怎么变，都不会再通过这个开关直接改写电容。</li></ul><p>换一张电路图，固定极板的电位和逻辑编码都可能变。记住这两个条件，比背“高电平写几”管用。</p><h3 id="读一次，为什么还得写回去？"><a href="#读一次，为什么还得写回去？" class="headerlink" title="读一次，为什么还得写回去？"></a>读一次，为什么还得写回去？</h3><p>读之前，先把位线预充到大约 <span class="mathjax-inline"><script type="math/tex">V_{\mathrm{DD}}/2</script></span>。这时接通晶体管，存储节点和位线会共享电荷。</p><p>沿用上图的约定，存的是 <strong>1</strong>，上极板电位低，位线就往下掉一点。存的是 <strong>0</strong>，位线就往上抬一点。感应放大器把这点微小差异放大，趁字线还开着，把存储节点也拉回相应的电平。</p><p>这就是<strong>破坏性读出</strong>。读的动作扰动了原来的电荷分布，读完并不一定变成零。</p><p>我把三个容易混的动作按用途分开记。<strong>恢复</strong>补回这次读出扰动的电荷，<strong>预充电</strong>让位线回到下一次开行的起点，<strong>刷新</strong>则用周期性的感应和恢复来对付漏电。</p><p>教材里常把刷新分成集中和分散两种安排。前者集中留出一段时间逐行刷新，后者把刷新工作摊到各个时间段。两种安排都得保证需要刷新的行在规定时间内轮到。</p><h2 id="一根内存条上，谁在一起工作？"><a href="#一根内存条上，谁在一起工作？" class="headerlink" title="一根内存条上，谁在一起工作？"></a>一根内存条上，谁在一起工作？</h2><p><img src="/img/dram/rank.png" alt="从内存控制器到行列的层次，八颗芯片并行工作"></p><h3 id="Channel、DIMM-和-Rank"><a href="#Channel、DIMM-和-Rank" class="headerlink" title="Channel、DIMM 和 Rank"></a>Channel、DIMM 和 Rank</h3><p>从 CPU 里的内存控制器出发，命令、地址和数据沿着内存通道（Channel）传输。多条独立通道可以并行传输，提高总带宽。主板上插的那块内存模组叫 DIMM，上面可以有一个或多个 Rank。</p><p>判断哪些芯片属于同一个 Rank，关键看它们<strong>是否被一起选中、一起响应命令</strong>。有些内存条正反面各放一个 Rank，光数正反面却推不出 Rank 数。</p><p>以一条 <strong>64 位、无 ECC</strong> 的通道为例。一个 Rank 里有 8 颗 ×8 芯片。这里的 ×8 说的是每颗芯片对外有 8 位数据线，跟它能存多少数据是两回事。</p><div class="mathjax-display"><script type="math/tex; mode=display">8 \times 8\,\mathrm{bit}=64\,\mathrm{bit}=8\,\mathrm{B}</script></div><p>按顺序给数据线编号，第一颗负责第 0 到 7 位，第二颗负责第 8 到 15 位，最后一颗负责第 56 到 63 位。它们收到相同的命令和地址，各自送出一段数据，<strong>每次传输就拼出了 8 字节</strong>。</p><h3 id="Chip-里面为什么还要分-Bank？"><a href="#Chip-里面为什么还要分-Bank？" class="headerlink" title="Chip 里面为什么还要分 Bank？"></a>Chip 里面为什么还要分 Bank？</h3><p>一颗芯片内部有多个 Bank。可以把每个 Bank 想成一张有很多行、很多列的表。Bank 0 等待开行时，控制器可以安排 Bank 1 做别的事。它们仍然共享芯片的数据接口，最后要排好谁先把数据送出去。</p><h3 id="都读两次，为什么换一行就慢了？"><a href="#都读两次，为什么换一行就慢了？" class="headerlink" title="都读两次，为什么换一行就慢了？"></a>都读两次，为什么换一行就慢了？</h3><p>打开一行时，这一行的单元一起接上各自的位线。前面提到的那些感应放大器同时工作，放大并保持整行的数据。它们合在一起，就构成了我们常说的<strong>行缓冲器（Row Buffer）</strong>。</p><p><img src="/img/dram/row.png" alt="同一个 Bank 中，行命中和行冲突需要的命令"></p><p>假设我刚读完第 0 行第 85 列，控制器让这一行保持打开。接下来仍然访问同一个 Bank。</p><ul><li>读第 0 行第 1 列，直接选列就行。这叫<strong>行命中</strong>。</li><li>读第 1 行第 0 列，得先关闭旧行并预充电，再打开新行，最后才能选列。这叫<strong>行冲突</strong>。</li></ul><p>如果一开始就没有行打开，直接开目标行再选列即可。教材里讲的快速分页模式也利用了同一个特点，保持行地址不变，连续换列，省掉重复选行的时间。</p><h2 id="地址怎么送进芯片？"><a href="#地址怎么送进芯片？" class="headerlink" title="地址怎么送进芯片？"></a>地址怎么送进芯片？</h2><h3 id="三类总线和片选信号"><a href="#三类总线和片选信号" class="headerlink" title="三类总线和片选信号"></a>三类总线和片选信号</h3><p>先用传统异步 DRAM 的接口看这个问题。地址线传“访问哪里”，数据线 DQ 双向传送数据，控制线告诉芯片什么时候接收地址、什么时候读写。</p><p>多颗芯片共用总线时，控制器用片选信号指定谁响应。信号名前的斜杠表示<strong>低电平有效</strong>。例如 <code>/CS0 = 0</code> 选中第 0 组，<code>/CS0 = 1</code> 则取消选中。</p><table><thead><tr><th>信号</th><th>在这个模型里的作用</th></tr></thead><tbody><tr><td><code>/CS</code></td><td>选中目标芯片或芯片组</td></tr><tr><td><code>/RAS</code></td><td>锁存行地址</td></tr><tr><td><code>/CAS</code></td><td>锁存列地址</td></tr><tr><td><code>/WE</code></td><td>写使能，拉低允许写入</td></tr><tr><td><code>/OE</code></td><td>输出使能，读时允许芯片驱动数据线</td></tr></tbody></table><p>读时关闭写使能、允许输出，数据从芯片送回控制器。写时禁止芯片输出，由控制器驱动数据线，在写使能有效时把数据送进去。</p><h3 id="20-位地址，为什么-10-根线就够了？"><a href="#20-位地址，为什么-10-根线就够了？" class="headerlink" title="20 位地址，为什么 10 根线就够了？"></a>20 位地址，为什么 10 根线就够了？</h3><p>假设一颗芯片有 <span class="mathjax-inline"><script type="math/tex">1024\times1024</script></span> 个位置。因为 <span class="mathjax-inline"><script type="math/tex">1024=2^{10}</script></span>，选行和选列各要 10 位。一起送要 20 根地址线，分两次送就能共用 <strong>10 根</strong>。</p><p>比如要读第 5 行第 8 列。第一次送 <code>0000000101</code>，让 <code>/RAS</code> 有效，芯片记住行号 5。第二次在同一组线上送 <code>0000001000</code>，让 <code>/CAS</code> 有效，芯片记住列号 8。</p><p>这里最容易弄混的是，<strong>行号和列号走地址线，告诉芯片何时记下它们的信号走控制线。</strong></p><h3 id="再加一颗芯片，地址多出来的那一位去哪了？"><a href="#再加一颗芯片，地址多出来的那一位去哪了？" class="headerlink" title="再加一颗芯片，地址多出来的那一位去哪了？"></a>再加一颗芯片，地址多出来的那一位去哪了？</h3><p>换一个扩充容量的例子。用两颗各有 1 Mi 个位置、每个位置 8 位的芯片，拼成 <strong>2 MiB</strong> 主存。按字节编址，总共需要 21 位地址。</p><p><img src="/img/dram/address.png" alt="21 位字节地址中最高位译码片选，其余分行列两次发送"></p><p>在这套映射里，<span class="mathjax-inline"><script type="math/tex">A_{20}=0</script></span> 时选中 Chip 0，<span class="mathjax-inline"><script type="math/tex">A_{20}=1</script></span> 时选中 Chip 1。剩下的 20 位照旧分两次送入。这里两颗芯片轮流响应，增加的是容量。前面的 8 颗芯片一起响应，增加的是位宽。</p><h2 id="回到开头，那个字节怎么回到-CPU？"><a href="#回到开头，那个字节怎么回到-CPU？" class="headerlink" title="回到开头，那个字节怎么回到 CPU？"></a>回到开头，那个字节怎么回到 CPU？</h2><p>现在换回前面的 64 位通道。假设控制器把这个请求映射到 Rank 0、Bank 2、第 5 行第 8 列，目标 Bank 起初没有打开的行。现代 DDR 用编码命令完成开行、读写和预充电，下面跟着一次读取走。</p><p><img src="/img/dram/read.png" alt="一次读取从缓存未命中到突发传输和缓存填充"></p><p>控制器选好通道和 Rank，发出 <strong>ACT</strong>。8 颗芯片各自打开 Bank 2 的第 5 行。等行数据稳定，控制器发出 <strong>READ</strong>，指定起始列 8。各颗芯片从自己的行缓冲器里取数，同时把各自的 8 位送上数据线。</p><p>如果换成写入，开行之后发 <strong>WRITE</strong>，数据传输方向反过来。后续要换行时，再用 <strong>PRE</strong> 关闭当前行并预充电。</p><p>最后算一笔账。假设缓存行大小为 <strong>64 字节</strong>，一次突发传输连续送 8 拍，每拍 8 字节，正好填满一条缓存行。</p><div class="mathjax-display"><script type="math/tex; mode=display">8\,\mathrm{B}\times 8=64\,\mathrm{B}</script></div><p>所以，开头那个字节确实可以来自其中一颗芯片的一拍输出。可为了拿到它，芯片内部先打开了<strong>一整行</strong>，内存总线上传回了<strong>一条缓存行</strong>，最后那条加载指令只取走了<strong>一个字节</strong>。这三个大小放在一起，才看得清一次读取究竟做了多少事。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 学习科研 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 计算机组成原理 </tag>
+            
+            <tag> DRAM </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>解缚之境改版手记｜从液态玻璃到一颗会呼吸的光球</title>
       <link href="/2026/12/12/2026-12-12-blog-refit-report/"/>
       <url>/2026/12/12/2026-12-12-blog-refit-report/</url>
@@ -268,9 +295,9 @@
       
         <tags>
             
-            <tag> Qt </tag>
-            
             <tag> C++ </tag>
+            
+            <tag> Qt </tag>
             
             <tag> GUI </tag>
             
@@ -427,9 +454,9 @@
       
         <tags>
             
-            <tag> libuipc </tag>
-            
             <tag> IPC </tag>
+            
+            <tag> libuipc </tag>
             
             <tag> FEM </tag>
             
@@ -464,9 +491,9 @@
       
         <tags>
             
-            <tag> libuipc </tag>
-            
             <tag> IPC </tag>
+            
+            <tag> libuipc </tag>
             
             <tag> FEM </tag>
             
