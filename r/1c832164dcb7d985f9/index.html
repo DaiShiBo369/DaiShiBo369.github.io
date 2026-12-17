@@ -81,11 +81,15 @@ details{max-width:970px}summary{font-weight:bold;color:var(--ink);cursor:pointer
 
 @media(max-width:365px){.tabs b{display:none}.tabs button{font-size:12px}#pair,#toMovie{padding:7px 6px}.filmInfo .flex{gap:3px}.filmInfo button{padding:7px 6px}}
 
+ .compareLink,.seriesLink{font-weight:600;color:#00655b;text-decoration:none}.compareLink{padding:10px 14px;background:#fff;border-radius:7px;font-size:14px}.seriesLink{text-decoration:underline;text-underline-offset:3px}.compareLink:hover{background:#f0faf5}.compareLink:focus-visible,.seriesLink:focus-visible{outline:3px solid #cc7d28}
+@media(max-width:1050px){.tabs{width:100%;justify-content:space-between}.tabs button,.compareLink{padding:10px 7px}}
+@media(max-width:815px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs #topo{grid-column:auto}.compareLink,.tabs button,.tabs #videos{padding:9px 0;text-align:center;font-size:13px;white-space:nowrap}.tabs b{display:none}}
+@media(max-width:370px){.tabs button,.tabs #videos,.compareLink{font-size:12px}}
 </style></head><body><main>
 <header><div><div class="kicker">CONPHYS V3　/　GPWM　/　NFE 2</div><h1>布料长程回放</h1></div>
-<div class="tabs"><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button><button id="gpwm"><b>03</b>GPWM 对照</button><button id="xpbd"><b>04</b>XPBD 开关</button><button id="videos">▶ 视频库 · 18</button></div></header>
+<div class="tabs"><a class="compareLink" href="baselines.html">四组基线 ↗</a><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button><button id="gpwm"><b>03</b>GPWM 对照</button><button id="xpbd"><b>04</b>XPBD 开关</button><button id="videos">▶ 视频库 · 18</button></div></header>
 <section id="movies" hidden aria-label="实验视频库">
-<div class="row vintro"><p>16 条四栏同步回放，另有 2 段上衣与短裤专题。GPWM 使用本地复现权重，已适配夹爪位姿。</p><label><input type="checkbox" id="autonext" checked>连续播放</label></div>
+<div class="row vintro"><p><a class="seriesLink" href="baselines.html">F1 / F5 / F6-soft / F7 结构与视频 ↗</a>　16 条四栏同步回放，另有 2 段上衣与短裤专题。GPWM 使用本地复现权重，已适配夹爪位姿。</p><label><input type="checkbox" id="autonext" checked>连续播放</label></div>
 <div class="movieGrid">
 <div class="feature">
 <div class="screen"><video id="movie" playsinline controls preload="metadata" aria-label="布料回放视频"></video></div>
@@ -478,6 +482,11 @@ function markTabs(g){
  for(const n of tabs){$(n).classList.toggle('on',g===n);$(n).setAttribute('aria-pressed',String(g===n))}
 }
 function updateUrl(){
+ const compareLinks=document.querySelectorAll('.seriesLink,.compareLink');
+ for(const link of compareLinks){
+   const name=group==='videos'?(clips[now].k?.name||'shirt_000122_C03'):desired;
+   link.href='baselines.html?scene='+encodeURIComponent(name)
+ }
  const args=new URLSearchParams();args.set('tab',group);
  if(group==='videos')args.set('clip',clips[now].id);
  else{args.set('scene',desired);if(pairNames[group])args.set('model',chosen[group])}
