@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' blob:; connect-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>交互回放 · Disboundary</title>
+<style>html,body{margin:0;color:#172e32;background:#f5f6f2;font:16px/1.65 'Microsoft YaHei UI',sans-serif}main{margin:29vh auto;width:min(480px,84%)}p{font-size:15px;color:#48646b}small{letter-spacing:3px;color:#257267;font:bold 13px Consolas,monospace}h1{font-size:27px;margin:.3em 0 .6em}button{font:inherit;color:white;background:#17695c;border:none;border-radius:7px;padding:6px 19px;cursor:pointer}iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:#f5f6f2}</style></head><body>
+<main><small>DISBOUNDARY　/　REPLAY</small><h1>交互回放</h1><p id="msg">正在加载…</p><button hidden id="again" onclick="location.reload()">重试</button></main>
+<script>
+'use strict';
+async function start(){
+ const hash=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(hash)){document.getElementById('msg').textContent='请用分享者提供的完整链接打开，保留 # 和后面的所有字符。';return}
+ if(!window.crypto?.subtle||!window.DecompressionStream){document.getElementById('msg').textContent='请复制链接，使用新版 Chrome、Edge 或 Safari 打开。';return}
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(hash.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ async function read(name){
+  for(let i=0;i<2;i++){
+   try{
+    const res=await fetch('./'+name+(i?'?retry=1':''),{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(55000)});
+    if(!res.ok)throw Error();
+    const a=new Uint8Array(await res.arrayBuffer());
+    return await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,a.subarray(12))
+   }catch(e){if(i)throw e;await new Promise(done=>setTimeout(done,500))}
+  }
+ }
+ const src=await new Response(new Blob([await read('app.bin')]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.title='交互回放';
+ window.addEventListener('message',async ev=>{
+  if(ev.source!==frame.contentWindow||!ev.data||!/^e[0-9]{2}[lt]\.bin$/.test(ev.data.file))return;
+  const {token,file}=ev.data;
+  try{const bytes=await read(file);frame.contentWindow.postMessage({token,bytes},'*',[bytes])}
+  catch{frame.contentWindow.postMessage({token},'*')}
+ });
+ frame.srcdoc=src;document.body.replaceChildren(frame);
+}
+start().catch(()=>{document.getElementById('msg').textContent='加载失败，请检查网络和完整链接。';document.getElementById('again').hidden=false});
+</script></body></html>
