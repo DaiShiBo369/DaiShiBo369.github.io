@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
 <title>布料长程回放 · ConPhys V3</title>
 <style>
@@ -54,10 +54,49 @@ details{max-width:970px}summary{font-weight:bold;color:var(--ink);cursor:pointer
 .mb{display:none}.head span.mid{font:inherit}@media(max-width:720px){.mb{display:block}.head span.mid{display:none}.head .sub{line-height:1.45}.head i{font-size:10px}}
 .track{height:2px;background:#e5ece8}#meter{height:2px;width:0;background:var(--teal);transition:width .18s}#progress{font-size:12px;color:var(--teal);padding-right:6px}
 @media(max-width:720px){#progress{padding-right:2px;font-size:11px}}
+
+.tabs button{padding:10px 14px}
+.tabs #videos{color:var(--teal);background:#f9fbfa}
+.tabs #videos.on{background:var(--teal);color:white}
+#pairs{gap:7px}.introbar{margin:12px 0}.introbar #desc,.vintro p{margin:0;flex:1 1 420px}
+#pair,#toMovie{font-size:14px;padding:7px 12px;color:var(--teal)}
+.vintro{margin:14px 0}.movieGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,28%);gap:22px;align-items:start}
+.feature,.library{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.screen{background:#132832;aspect-ratio:16/9}.screen video{width:100%;height:100%;display:block}
+.filmInfo{padding:16px 20px 19px}#movieDur,#total{font:13px/1.5 var(--mo);color:var(--sl)}
+#movieStatus{color:#9a3a20}#movieStatus:empty{display:none}
+.filmInfo a{font-size:14px;color:var(--teal);text-underline-offset:4px;margin-left:4px}
+#clip3d{background:var(--teal);color:white;border-color:transparent}
+.library>.row{padding:15px 17px 10px}.library h2{font-size:18px;margin:0}
+#library{overflow:auto;max-height:clamp(510px,44vw,692px);scrollbar-width:thin}
+#library h3{color:var(--sl);font-size:12px;margin:0;background:#f1f5f3;padding:7px 17px;letter-spacing:1px}
+#library button{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;width:100%;padding:10px 16px;border:0;border-radius:0;font-weight:500}
+#library button:focus-visible{outline-offset:-3px}
+#library button b,#library button small{font:13px/1.4 var(--mo);color:var(--sl)}
+#library button small{margin-left:auto}#library button.on{background:#e2f3ed;box-shadow:inset 4px 0 var(--teal);font-weight:bold}
+#library button.on,#library button.on b,#library button.on small{color:#005948}
+@media(max-width:970px){.movieGrid{grid-template-columns:1fr;gap:12px}#library{max-height:none}.tabs{flex:1 1 100%;justify-content:space-between}.tabs button{flex:1;padding:9px 4px;white-space:nowrap}.vintro{margin:10px 0}.introbar #desc,.vintro p{font-size:13px}.filmInfo{padding:12px}.filmInfo button,.filmInfo a{font-size:13px;padding:7px 9px}}
+@media(max-width:720px){.tabs{display:flex;gap:2px}.tabs button{font-size:13px}.tabs b{display:none}.tabs #videos{padding:9px 7px}.introbar{margin:8px 0}.vintro p{flex:1 1 200px}.filmInfo p{font-size:13px}.filmInfo .row{gap:6px}.filmInfo .flex{gap:6px}.filmInfo a{padding:5px 2px}.filmInfo h2{font-size:16px;margin:0}#pairs{width:100%;justify-content:space-between}#pair{flex:1;font-size:13px}.feature{border-radius:8px}#library button{font-size:14px}}
+@media(max-width:505px){.tabs{display:grid;grid-template-columns:1.45fr 1fr 1.1fr}.tabs #topo{grid-column:span 2}.tabs #videos{grid-column:auto}.tabs button{padding:7px 2px}.tabs b{display:inline;margin-right:5px;font-size:11px}#clip3d{flex:1 1 auto}}
+
+@media(max-width:365px){.tabs b{display:none}.tabs button{font-size:12px}#pair,#toMovie{padding:7px 6px}.filmInfo .flex{gap:3px}.filmInfo button{padding:7px 6px}}
+
 </style></head><body><main>
-<header><div><div class="kicker">CONPHYS V3　/　XPBD + SDF　/　NFE 2</div><h1>布料长程回放</h1></div>
-<div class="tabs"><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button></div></header>
-<p id="desc"></p>
+<header><div><div class="kicker">CONPHYS V3　/　GPWM　/　NFE 2</div><h1>布料长程回放</h1></div>
+<div class="tabs"><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button><button id="gpwm"><b>03</b>GPWM 对照</button><button id="xpbd"><b>04</b>XPBD 开关</button><button id="videos">▶ 视频库 · 18</button></div></header>
+<section id="movies" hidden aria-label="实验视频库">
+<div class="row vintro"><p>16 条四栏同步回放，另有 2 段上衣与短裤专题。GPWM 使用本地复现权重，已适配夹爪位姿。</p><label><input type="checkbox" id="autonext" checked>连续播放</label></div>
+<div class="movieGrid">
+<div class="feature">
+<div class="screen"><video id="movie" playsinline controls preload="metadata" aria-label="布料回放视频"></video></div>
+<div class="filmInfo"><div class="row"><h2 id="movieTitle"></h2><span id="movieDur"></span></div>
+<p id="movieCap"></p><p id="movieStatus" role="status"></p>
+<div class="row"><div class="flex"><button id="backClip">上一条</button><button id="nextClip">下一条</button><a id="openClip" target="_blank" rel="noopener noreferrer">打开原片 ↗</a></div><button id="clip3d">同帧 3D 回放 →</button></div></div>
+</div>
+<aside class="library"><div class="row"><h2>回放列表</h2><span id="total">18 条视频</span></div>
+<nav id="library" aria-label="选择视频"></nav></aside>
+</div></section>
+<div id="simulation"><div class="row introbar"><p id="desc"></p><div class="flex" id="pairs"><select id="pair" aria-label="选择对比模型"></select><button id="toMovie">查看视频 ↗</button></div></div>
 <div class="bar"><div class="left"><select id="scene" aria-label="选择轨迹"></select><span id="meta"></span></div>
 <div class="flex"><select id="mode" aria-label="显示模式"><option value="0">网格表面</option><option value="1">逐点误差</option><option value="2">粒子</option></select>
 <label id="edgeLabel"><input id="edges" type="checkbox" checked>穿模边</label><label id="objLabel"><input id="solid" type="checkbox" checked>物体</label><label id="kinLabel"><input id="kin" type="checkbox">夹爪</label></div></div>
@@ -71,9 +110,10 @@ details{max-width:970px}summary{font-weight:bold;color:var(--ink);cursor:pointer
 <div class="lower"><div class="plotbox"><div class="row"><select id="measure" aria-label="图表指标"></select><div id="legend" class="flex"></div></div>
 <canvas id="graph" aria-label="逐帧指标，点击可跳转到对应帧"></canvas><div class="micro" id="chartHelp"></div></div>
 <section id="summary" class="summary"></section></div>
+</div>
 <footer><div class="row"><details><summary>对照设置与读图说明</summary>
-<p>每个窗口输入 4 帧，预测 16 帧。所有回放均使用 EMA、NFE 2、XPBD + SDF、采样种子 0。三列使用相同的帧和相机，每个模型显示自己预测的物体。每个网格的坐标以 0.1 mm 精度存储，数值指标从量化前的坐标计算。</p>
-<p>拓扑组回放来自 CPU FP32 同条件重放。右侧汇总来自独立的 GPU 评测。拉伸组回放来自 GPU BF16 的普通续训与 F8-B，首帧从历史之后计数。汇总对三个推理种子取均值。后段 L2 和边长 MAE 对 16 条布料轨迹从第 61 帧起等权统计。</p>
+<p>每个窗口输入 4 帧，预测 16 帧。回放使用 EMA、NFE 2、采样种子 0。标为“关”的一栏使用原始输出，标为“开”及其余回放使用 XPBD + SDF。三列使用相同的帧和相机，每个模型显示自己预测的物体。每个网格的坐标以 0.1 mm 精度存储，数值指标从量化前的坐标计算。</p>
+<p>GPWM 是做过夹爪位姿适配的本地复现版，开启投影时使用与 V3、F1 相同的 XPBD + SDF。GPWM、XPBD 组的回放和汇总均来自 CPU FP32。拓扑组回放来自 CPU FP32，右侧汇总来自独立的 GPU 评测。拉伸组回放来自 GPU BF16 的普通续训与 F8-B，首帧从历史之后计数。汇总对三个推理种子取均值。后段 L2 和边长 MAE 对 16 条布料轨迹从第 61 帧起等权统计。</p>
 <p>穿模统计覆盖 4 条杯子和 2 条枕头轨迹。以每帧预测物体的闭合三角网格求交，布料边在实体内累计长于 0.1 mm 即记为穿模。红线显示整条涉事边，可透过物体看到。穿入总长仅累加边在实体内的部分。未计地面、自碰撞和两帧之间的扫掠。</p>
 </details><span>V3、XPBD + SDF · Qianrui　 /　F1、F8-B · 戴士博</span></div></footer>
 </main><script>
@@ -197,7 +237,7 @@ function help(){
 }
 function selectGroup(g){
  stop();group=g;
- for(let id of ['topo','loss']){$(id).classList.toggle('on',g===id);$(id).setAttribute('aria-pressed',g===id)}
+ prepareGroup(g);
  const a=details[g],s=a.stats;
  $('desc').textContent=a.intro;
  $('summary').innerHTML='<h2>'+a.cap+'</h2><div class="results"><div>'+s[0]+'<b>'+s[1]+'</b></div><div>'+s[2]+'<b>'+s[3]+'</b></div></div><p>'+a.note+'</p><div class="micro">'+a.basis+'</div>';
@@ -224,7 +264,7 @@ function payload(file,signal){
   let err;
   for(let n=0;n<2;n++){
    try{
-    const r=await fetch('t/'+file+'.bin?v=2'+(n?'&again=1':''),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    const r=await fetch((file.startsWith('x/')?'':'t/')+file+'.bin?v=2'+(n?'&again=1':''),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
     if(!r.ok)throw Error('HTTP '+r.status);
     return await unzip(await r.arrayBuffer());
    }catch(e){err=e;if(signal?.aborted)throw e}
@@ -286,7 +326,7 @@ function pump(data,at){
   if(data.busy.size>=(waiting&&!data.busy.has(head)?3:(data.done.size===0?1:2)))break;
   if(data.done.has(i)||data.busy.has(i)||data.bad.has(i))continue;
   data.busy.add(i);
-  payload(data.prefix+'-'+i,signal).then(buffer=>{
+  trackPacket(data,i,signal).then(buffer=>{
    if(signal.aborted||data!==ds)return;
    patch(data,buffer,i*data.chunk,Math.min(data.chunk,data.frames-i*data.chunk));
    data.done.add(i);
@@ -299,7 +339,7 @@ function pump(data,at){
     if(waiting&&Math.floor(target/data.chunk)===i){stop();$('progress').textContent='这一段未能载入'}
    }
   }).finally(()=>{
-   data.busy.delete(i);
+   if(!signal.aborted)data.busy.delete(i);
    if(signal.aborted||ds!==data)return;
    showProgress();pump(data,waiting?target:pos);
   });
@@ -311,8 +351,8 @@ async function decode(k,at,signal){
  const first=Math.floor(at/k.chunk);
  const chunkKey=k.prefix+'-'+first;
  const started=k.prefix===startId&&at===63;
- const packet=started?unzip(un64(introFrame)):payload(chunkKey,signal);
- const [meta,bytes]=await Promise.all([k.prefix===startId?unzip(un64(introMeta)):payload(k.prefix+'-m',signal),packet]);
+ const packet=started?unzip(un64(introFrame)):trackPacket(k,first,signal);
+ const [meta,bytes]=await Promise.all([k.prefix===startId?unzip(un64(introMeta)):trackPacket(k,'m',signal),packet]);
  const sc=JSON.parse(new TextDecoder().decode(meta)), t=sc.frames,n=sc.count;
  function allocate(n){return Array.from({length:3},()=>new Int16Array(t*3*n))}
  let tri=new Uint16Array(un64(sc.tri).buffer),obj=null;
@@ -340,7 +380,7 @@ async function load(){
  active?.abort();active=new AbortController();waiting=false;target=null;
  $('progress').textContent='';$('againPart').hidden=true;$('meter').hidden=true;
  delete world.dataset.loaded;delete world.dataset.episode;
- const k=items.find(x=>x.stack===group&&x.name===desired);
+ const k=items.find(x=>x.stack===group&&x.name===desired);updateUrl();
  $('notice').hidden=false;$('loading').textContent='正在读取 '+k.label+' · '+(k.bytes/1e6).toFixed(1)+' MB';$('retry').hidden=true;
  $('headers').innerHTML=['真值',...details[group].names].map((s,i)=>'<div class="head" id="x'+i+'"><div class="line"><div class="tit">'+s+'</div><div>'+(i?'<i>L2 </i>':'')+'<span id="v'+i+'">—</span><i>'+(i?' mm':' s')+'</i></div></div><div class="sub" id="sub'+i+'">　</div></div>').join('');
  $('meta').textContent=k.count.toLocaleString('en-US')+' 顶点  ·  '+(group==='loss'?'GPU BF16':'CPU FP32')+'  ·  seed 0';
@@ -417,7 +457,7 @@ $('measure').onchange=chart;
 $('up').onclick=()=>setCamera(0,Math.PI/2,zoom);$('side').onclick=()=>setCamera(0,.035,zoom);
 $('plus').onclick=()=>setCamera(yaw,pitch,Math.min(5,zoom*1.23));$('minus').onclick=()=>setCamera(yaw,pitch,Math.max(.45,zoom/1.23));$('reset').onclick=reset;
 $('scene').onchange=e=>{desired=e.target.value;initial=desired==='clothsweep_038'?64:Math.round(items.find(k=>k.name===desired).frames*.62);load()};
-for(let g of ['loss','topo'])$(g).onclick=()=>{if(g!==group){initial=pos+1;selectGroup(g)}};
+
 $('retry').onclick=load;
 let prev=null;
 world.onpointerdown=e=>{prev=[e.clientX,e.clientY];world.setPointerCapture(e.pointerId)};
@@ -429,5 +469,136 @@ $('graph').onpointerdown=e=>{$('graph').setPointerCapture(e.pointerId);seek(e)};
 $('graph').onpointermove=e=>{if($('graph').hasPointerCapture(e.pointerId))seek(e)};
 window.onkeydown=e=>{if(!ds||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='ArrowLeft')jump(pos);else if(e.key==='ArrowRight')jump(pos+2)};
 window.addEventListener('resize',()=>{if(ds){render();chart()}});
-selectGroup(group);
+const baseN=items.length,extended={"e16t":{"nObj":1573,"hasOff":false,"extraBytes":778377},"e15t":{"nObj":1573,"hasOff":false,"extraBytes":739957},"e14t":{"nObj":496,"hasOff":false,"extraBytes":701772},"e13t":{"nObj":496,"hasOff":false,"extraBytes":655611},"e12t":{"nObj":0,"hasOff":false,"extraBytes":314545},"e11t":{"nObj":0,"hasOff":false,"extraBytes":322765},"e10t":{"nObj":496,"hasOff":false,"extraBytes":231625},"e09t":{"nObj":496,"hasOff":false,"extraBytes":219536},"e08t":{"nObj":0,"hasOff":true,"extraBytes":5337509},"e07t":{"nObj":0,"hasOff":false,"extraBytes":1316584},"e06t":{"nObj":0,"hasOff":false,"extraBytes":1272685},"e05t":{"nObj":0,"hasOff":false,"extraBytes":1237796},"e04t":{"nObj":0,"hasOff":false,"extraBytes":4036231},"e03t":{"nObj":0,"hasOff":false,"extraBytes":4001985},"e02t":{"nObj":0,"hasOff":false,"extraBytes":3782001},"e01t":{"nObj":0,"hasOff":true,"extraBytes":15836129}},groupStats={"gpwm":{"A":{"l2":"39.10 → 38.25","edge":"0.967 → 0.986"},"F1":{"l2":"38.88 → 38.25","edge":"0.758 → 0.986"}},"xpbd":{"A":{"l2":"41.25 → 39.89","edge":"6.436 → 1.040"},"F1":{"l2":"41.03 → 34.26","edge":"3.242 → 0.853"},"GPWM":{"l2":"40.37 → 37.31","edge":"9.080 → 1.327"}}};
+const tabs=['topo','loss','gpwm','xpbd','videos'],qs=new URLSearchParams(location.search);
+const baseItems=items.filter(k=>k.stack==='topo').sort((a,b)=>a.order-b.order);
+const pairNames={gpwm:{A:['V3 原版','GPWM'],F1:['F1 拓扑','GPWM']},xpbd:{GPWM:['GPWM 关','GPWM 开'],A:['V3 关','V3 开'],F1:['F1 关','F1 开']}};
+let chosen={gpwm:'A',xpbd:'GPWM'};
+function markTabs(g){
+ for(const n of tabs){$(n).classList.toggle('on',g===n);$(n).setAttribute('aria-pressed',String(g===n))}
+}
+function updateUrl(){
+ const args=new URLSearchParams();args.set('tab',group);
+ if(group==='videos')args.set('clip',clips[now].id);
+ else{args.set('scene',desired);if(pairNames[group])args.set('model',chosen[group])}
+ try{history.replaceState(null,'',location.pathname+'?'+args)}catch{}
+}
+function prepareGroup(g){
+ markTabs(g);
+ $('simulation').hidden=false;$('movies').hidden=true;
+ if(movie.hasAttribute('src')){movie.pause();movie.removeAttribute('src');movie.load()}
+ $('pairs').hidden=g==='loss';$('pair').hidden=!pairNames[g];
+ $('toMovie').textContent=g==='xpbd'?'播放专题':'播放四栏视频';
+ items.splice(baseN);
+ if(!pairNames[g])return;
+ const pick=chosen[g],xp=g==='xpbd',names=pairNames[g][pick],scores=groupStats[g][pick];
+ $('pair').replaceChildren();
+ for(const [v,labels] of Object.entries(pairNames[g])){
+  $('pair').add(new Option(xp?labels[0].split(' ')[0]+' · 关 / 开':labels.join('  ×  '),v));
+ }
+ $('pair').value=pick;
+ details[g]={names,intro:xp?'左侧为真值，中间是模型原始输出，右侧开启 XPBD + SDF。仅上衣和短裤各 1 条保留两套网格。':'16 条轨迹均开启 XPBD + SDF。GPWM 为本地复现，已适配夹爪位姿。可切换 V3 或 F1 与其同帧对照。',
+ cap:xp?'开关对照 · 2 条轨迹':'同条件对照 · 16 条轨迹',
+ stats:['后段逐点 L2 · mm',scores.l2,'后段边长 MAE · mm',scores.edge],
+ note:names.join(' → ')+'。从第 61 个预测帧起，先在每条轨迹内取平均，再对轨迹等权。'+(xp?'这两条均为衣物折叠，不能代表杯子或枕头接触。':'上衣 4 条，短裤 4 条，ClothSweep 8 条。'),
+ basis:'80k EMA · CPU FP32 · NFE 2 · seed 0'};
+ for(const k of baseItems){
+  const more=extended[k.prefix];
+  if(xp&&!more.hasOff)continue;
+  items.push({...k,...more,stack:g,compare:g,model:pick,bytes:k.bytes+more.extraBytes,file:k.file+'-'+g+'-'+pick})
+ }
+}
+async function trackPacket(k,part,signal){
+ const f=k.prefix+'-'+part;
+ if(!k.compare)return payload(f,signal);
+ const [orig,extra]=await Promise.all([payload(f,signal),payload('x/'+f,signal)]);
+ const xp=k.compare==='xpbd',arm=k.model;
+ // Original tracks: GT, V3, F1. Supplement: GPWM, then V3/F1/GPWM raw on the two paired runs.
+ const choose=(a,b)=>xp?[b[{A:1,F1:2,GPWM:3}[arm]],arm==='GPWM'?b[0]:a[arm==='A'?0:1]]:[a[arm==='A'?0:1],b[0]];
+ if(part==='m'){
+  const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes)),m=parse(orig);
+  m.models=choose(m.models,parse(extra));
+  return new TextEncoder().encode(JSON.stringify(m)).buffer;
+ }
+ const frames=Math.min(k.chunk,k.frames-part*k.chunk),size=frames*k.count*6,obj=frames*k.nObj*6;
+ const b=new Uint8Array(orig),x=new Uint8Array(extra);
+ if(b.byteLength!==3*(size+obj)||x.byteLength!==(k.hasOff?4:1)*size+obj)throw Error('模型与轨迹不匹配');
+ const seg=(ar,i,n,start=0)=>ar.subarray(start+n*i,start+n*(i+1));
+ const cloth=[seg(b,0,size),...choose([seg(b,1,size),seg(b,2,size)],[0,1,2,3].map(i=>seg(x,i,size)))];
+ if(obj)cloth.push(seg(b,0,obj,3*size),seg(b,arm==='A'?1:2,obj,3*size),x.subarray(size));
+ const out=new Uint8Array(b.byteLength);let at=0;
+ for(const buf of cloth){out.set(buf,at);at+=buf.length}
+ return out.buffer
+}
+const movie=$('movie'),pad2=n=>String(n).padStart(2,'0'),dur=s=>Math.floor(Math.round(s)/60)+':'+pad2(Math.round(s)%60);
+const clips=[
+ {id:'xp-gpwm',src:'xp-gpwm.mp4',title:'GPWM 原始输出 × XPBD',secs:35,cap:'上衣、短裤各一条。左栏为 GPWM 原始输出，右栏开启 XPBD + SDF。两边使用相同权重和相机。'},
+ {id:'xp-af',src:'xp-af.webm',title:'V3 × F1 · XPBD 开启',secs:485/15,cap:'真值、V3、F1 同步回放。视频显示开启 XPBD 的网格，关闭时的误差一并列出。可在 3D 中分别比较开关前后的网格。'},
+ ...baseItems.map(k=>({id:'c'+pad2(k.order),src:'c'+pad2(k.order)+'.mp4',k,title:k.label+' · '+k.name.replace('clothsweep_','').replace(/^(shirt|shorts)_/,''),secs:k.frames*k.dt,cap:'从左到右为真值、V3、F1、GPWM。三组预测均开启 XPBD + SDF。'+k.frames+' 帧，'+Math.round(1/k.dt)+' 帧/秒。'}))
+];
+let now=0;
+const buttons=clips.map((c,i)=>{
+ const category={0:'XPBD 专题 · 2',2:'上衣 · 4',6:'短裤 · 4',10:'ClothSweep · 8'}[i];
+ if(category){const h=document.createElement('h3');h.textContent=category;$('library').append(h)}
+ const b=document.createElement('button');
+ b.innerHTML='<b>'+pad2(i+1)+'</b><span>'+c.title+'</span><small>'+dur(c.secs)+'</small>';
+ b.onclick=()=>{
+  playClip(i,true);
+  if(matchMedia('(max-width:970px)').matches&&movie.getBoundingClientRect().top<0)movie.scrollIntoView({block:'start'})
+ };
+ $('library').append(b);return b
+});
+function playClip(index,play=false,at=0){
+ now=(index+clips.length)%clips.length;
+ const c=clips[now],url='v/'+c.src;
+ for(const [i,b] of buttons.entries()){b.classList.toggle('on',now===i);b.setAttribute('aria-pressed',String(now===i))}
+ const list=$('library'),picked=buttons[now],dy=picked.getBoundingClientRect().top-list.getBoundingClientRect().top;
+ if(dy<0||dy+picked.offsetHeight>list.clientHeight)list.scrollTop+=dy-list.clientHeight/2;
+ $('movieTitle').textContent=c.title;$('movieDur').textContent=dur(c.secs)+'  ·  '+(c.k?'1080p':'SIM1');
+ $('movieCap').textContent=c.cap;$('openClip').href=url;$('movieStatus').textContent='';
+ movie.src=url;movie.setAttribute('aria-label',c.title);
+ if(at>0)movie.currentTime=at;
+ if(play)movie.play().catch(e=>{if(e.name==='NotAllowedError')$('movieStatus').textContent='请点播放器内的播放按钮继续。'});
+ updateUrl();
+}
+function showVideos(index,at=0,play=false){
+ stop();version++;active?.abort();active=null;waiting=false;ds=null;group='videos';markTabs(group);
+ $('simulation').hidden=true;$('movies').hidden=false;
+ playClip(index,play,at)
+}
+movie.onended=()=>{if($('autonext').checked&&now<clips.length-1)playClip(now+1,true)};
+movie.onerror=()=>{if(group==='videos'&&movie.hasAttribute('src'))$('movieStatus').textContent='当前浏览器无法播放这条视频，可打开原片或查看 3D 回放。'};
+$('nextClip').onclick=()=>playClip(now+1,true);$('backClip').onclick=()=>playClip(now-1,true);
+function atVideo(){
+ const c=clips[now],hold=now===0?10:0,t=Math.floor(movie.currentTime*15+.0001),cut=baseItems[0].frames+2*hold;
+ const k=c.k||baseItems[t<cut?0:7];
+ return {k,frame:norm(1+(c.k?Math.floor(movie.currentTime/k.dt+.0001):t-(t<cut?0:cut)-hold),1,k.frames)}
+}
+$('clip3d').onclick=()=>{
+ const {k,frame}=atVideo();desired=k.name;initial=frame;
+ if(now<2)chosen.xpbd=now===0?'GPWM':'F1';
+ selectGroup(now<2?'xpbd':'gpwm');window.scrollTo(0,0)
+};
+$('toMovie').onclick=()=>{
+ const k=baseItems.find(k=>k.name===desired),xp=group==='xpbd',i=xp?(chosen.xpbd==='GPWM'?0:1):k.order+1;
+ const hold=i===0?10:0,extra=xp?hold+(k.order===8?baseItems[0].frames+2*hold:0):0;
+ showVideos(i,((ds?pos:initial-1)+extra)*k.dt,true);
+};
+$('pair').onchange=e=>{chosen[group]=e.target.value;initial=ds?pos+1:initial;selectGroup(group)};
+for(const g of tabs)$(g).onclick=()=>{
+ if(group===g)return;
+ if(g==='videos'){showVideos(now);return}
+ if(group==='videos'){const {k,frame}=atVideo();desired=k.name;initial=frame}
+ else initial=ds?pos+1:initial;
+ selectGroup(g);
+};
+function initView(){
+ let g=qs.get('tab');
+ if(g==='videos'){showVideos(Math.max(0,clips.findIndex(c=>c.id===qs.get('clip'))));return}
+ if(!tabs.includes(g))g='loss';
+ if(pairNames[g]&&Object.hasOwn(pairNames[g],qs.get('model')))chosen[g]=qs.get('model');
+ if(baseItems.some(k=>k.name===qs.get('scene')))desired=qs.get('scene');
+ selectGroup(g);
+}
+initView();
 </script></body></html>
