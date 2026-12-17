@@ -55,7 +55,7 @@ details{max-width:970px}summary{font-weight:bold;color:var(--ink);cursor:pointer
 .track{height:2px;background:#e5ece8}#meter{height:2px;width:0;background:var(--teal);transition:width .18s}#progress{font-size:12px;color:var(--teal);padding-right:6px}
 @media(max-width:720px){#progress{padding-right:2px;font-size:11px}}
 
-.tabs button{padding:10px 14px}
+.tabs button{padding:10px 14px;transition:background-color .15s,color .15s}
 .tabs #videos{color:var(--teal);background:#f9fbfa}
 .tabs #videos.on{background:var(--teal);color:white}
 #pairs{gap:7px}.introbar{margin:12px 0}.introbar #desc,.vintro p{margin:0;flex:1 1 420px}
@@ -550,7 +550,7 @@ const buttons=clips.map((c,i)=>{
 });
 function playClip(index,play=false,at=0){
  now=(index+clips.length)%clips.length;
- const c=clips[now],url='v/'+c.src;
+ const c=clips[now],url='v/'+c.src+'?v=3';
  for(const [i,b] of buttons.entries()){b.classList.toggle('on',now===i);b.setAttribute('aria-pressed',String(now===i))}
  const list=$('library'),picked=buttons[now],dy=picked.getBoundingClientRect().top-list.getBoundingClientRect().top;
  if(dy<0||dy+picked.offsetHeight>list.clientHeight)list.scrollTop+=dy-list.clientHeight/2;
