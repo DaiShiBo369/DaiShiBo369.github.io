@@ -297,7 +297,7 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 document.documentElement.style.setProperty('--stage','url("'+art.stage+'")');
 document.documentElement.style.setProperty('--grain','url("'+art.grain+'")');
 const esc = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeImage = value=>/^soundnote-covers\/[0-9]{3}\.(png|jpg|webp)$/.test(value||"")?value:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value||'')?value:'';
+const safeImage = value=>/^soundnote-covers\/[0-9]{3}\.(png|jpg|webp)(?:\?v=[a-f0-9]{7})?$/.test(value||"")?value:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value||'')?value:'';
 const snapshots=new Map();
 function readList(key){
  try{
