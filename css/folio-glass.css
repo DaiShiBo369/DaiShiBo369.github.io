@@ -123,7 +123,6 @@ body:has(.folio-home) .folio-colophon {border-color:var(--rim)}
 .folio-home .folio-list-head a {font-weight:600}
 
 .folio-home .entry-thumb {border-radius:15px;box-shadow:0 4px 13px #0d2c512a}
-.folio-home .entry-thumb img {transition:transform .28s ease}
 .folio-home .entry-byline a {border-color:#7f9fbd9c}
 .folio-home .folio-entry:has(.glass-panel:not([hidden])),.wechat-group:has(.glass-panel:not([hidden])) {z-index:10}
 .folio-home .folio-author {
@@ -140,7 +139,7 @@ body:has(.folio-home) .folio-colophon {border-color:var(--rim)}
   .folio-topic:hover .topic-arrow {transform:translate(3px,-3px)}
   
   
-  .folio-home .folio-entry:hover h3 a {color:var(--accent)}
+  .folio-home .entry-slot:hover>.folio-entry h3 a {color:var(--accent)}
   .folio-home .wechat-group>button:hover {transform:translateY(-2px)}
 }
 
@@ -254,7 +253,7 @@ body:has(.folio-home) .folio-colophon {border-color:var(--rim)}
   .folio-home #home_top.folio-hero:has(.glass-panel:not([hidden])) {z-index:8}
 }
 @media (prefers-reduced-motion:reduce) {
-  .folio-home .folio-topic:hover,.folio-home .folio-entry:hover {transform:none}
+  .folio-home .folio-topic:hover,.folio-home .entry-slot:hover>.folio-entry {transform:none}
 }
 
 body:has(.folio-home) #greetingBox {top:auto;bottom:20px;left:50%;transform:translateX(-50%);width:auto}
@@ -293,8 +292,8 @@ body:has(.folio-home) #greeting.shown {top:0}
 .folio-recs .glass-panel .featured-link {display:flex;gap:12px;align-items:center;font-size:14px}
 .featured-link img {object-fit:cover;border-radius:7px;flex:none}
 .folio-home .folio-topics {display:flex;gap:16px}
-.folio-home .folio-topic {flex:1 1 0;min-width:0;min-height:75px;transition:flex-grow .52s cubic-bezier(.2,.85,.26,1),transform .35s,color .2s}
-.folio-home .folio-topic .topic-emblem {position:absolute;right:48px;font-size:52px;line-height:1;opacity:.14;transform:rotate(16deg);filter:blur(1.5px);transition:transform .54s cubic-bezier(.22,.89,.26,1.45),filter .32s,opacity .35s}
+.folio-home .folio-topic {flex:1 1 0;min-width:0;min-height:75px;transition:flex-grow .18s cubic-bezier(.2,.85,.26,1),translate .09s ease-out,transform .09s ease-out,color .12s}
+.folio-home .folio-topic .topic-emblem {position:absolute;right:48px;font-size:52px;line-height:1;opacity:.14;transform:rotate(16deg);filter:blur(1.5px);transition:transform .19s cubic-bezier(.22,.89,.26,1.35),filter .12s,opacity .12s}
 .folio-topic:nth-child(1) {--glass-tint:#94dbff;--category:#187bcd}
 .folio-topic:nth-child(2) {--glass-tint:#8ff2d8;--category:#067760}
 .folio-topic:nth-child(3) {--glass-tint:#d3acff;--category:#7744ba}
@@ -308,12 +307,14 @@ body:has(.folio-home) #greeting.shown {top:0}
 .folio-home #category-bar #catalog-bar {margin:0;width:100%;gap:5px}
 .folio-home #category-bar .catalog-more {margin-left:auto}
 .folio-home #category-bar .catalog-list-item a:hover {background:var(--accent);color:var(--panel)}
+.folio-home .entry-slot {display:grid;min-width:0;border-radius:23px}
 .folio-home .folio-entry {
   display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px;margin:0;min-width:0;
-  border-radius:23px;transition:transform .46s cubic-bezier(.18,.9,.26,1.18),box-shadow .35s;
+  border-radius:23px;transition:translate .16s linear,transform .055s linear,box-shadow .12s;
 }
 .folio-home .folio-entry .entry-thumb {aspect-ratio:2.08;overflow:hidden;box-shadow:none;border-radius:16px}
-.folio-home .entry-thumb img {transition:transform .55s cubic-bezier(.22,.86,.32,1),filter .38s}
+/* Only the photo zooms. Reversing midway keeps the same speed. */
+.folio-home .entry-thumb img {transition:transform .24s linear,filter .15s linear}
 .folio-home .entry-text {padding:12px 14px 13px;display:flex;flex-direction:column;flex:1}
 .folio-home .entry-byline {gap:10px;flex-wrap:nowrap;font-size:13px}
 .folio-home .entry-byline>a {padding:0;border:0;white-space:nowrap}
@@ -427,19 +428,25 @@ body:has(.folio-home) #greeting.shown {top:0}
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
   background:linear-gradient(var(--flare,135deg),#fff 0%,#ffffff22 25%,#69c2fb08 42%,#c6f5ffba 74%,#fff 87%,#fff3 100%);
   padding:var(--rim-mask,1.5px);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  mask-composite:exclude;opacity:.65;transition:opacity .22s,padding .28s
+  mask-composite:exclude;opacity:.65;transition:opacity .07s,padding .09s
 }
 .folio-home .folio-actions :is(.folio-read,.glass-toggle) {
-  transition:transform .48s cubic-bezier(.18,.93,.24,1.54),background .23s;
+  transition:transform .085s ease-out,background .1s;
 }
 .folio-home .folio-entry .entry-thumb {position:relative}
 .folio-home .folio-entry .entry-thumb:after {
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .28s;
-  background:radial-gradient(ellipse 64% 104% at var(--shine-x,30%) var(--shine-y,5%),#e3fbff57,transparent 85%)
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:none;
+  background:radial-gradient(ellipse 64% 104% at var(--cover-x,30%) var(--cover-y,5%),#e3fbff57,transparent 85%)
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  /* Tilt and pull follow input. Lift uses a separate, short transition. */
+  .folio-home :is(.folio-topic,.folio-actions>a,.folio-recs>button).lens-active {
+    transition-property:flex-grow,translate,color;
+    transition-duration:.18s,.11s,.1s;
+    transition-timing-function:cubic-bezier(.2,.85,.26,1),ease-out,ease;
+  }
   .folio-home .folio-topic:is(:hover,:focus-visible) {
-    flex-grow:1.58;transform:perspective(950px) translateY(-5px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    flex-grow:1.58;translate:0 -5px;transform:perspective(950px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
     z-index:4;
   }
   .folio-home .folio-topic:hover .topic-emblem {transform:scale(.78) rotate(-8deg) translateX(-10px);opacity:.91;filter:none}
@@ -448,19 +455,19 @@ body:has(.folio-home) #greeting.shown {top:0}
     transform:translate(var(--pull-x,0px),calc(-4px + var(--pull-y,0px))) scale(1.075,1.12);
   }
   .folio-home .folio-actions :is(.folio-read,.glass-toggle):active {transform:scale(.95,.91)}
-  .folio-home .folio-entry:hover {
-    transform:perspective(1100px) translateY(-7px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(1.018);
+  .folio-home .entry-slot:hover>.folio-entry {
+    transform:perspective(1150px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
     z-index:3;
   }
-  .folio-home .folio-entry:has(.entry-preview:hover) {transform:translateY(-5px);z-index:14}
+  .folio-home .folio-entry:has(.entry-preview:hover) {transform:none;z-index:14}
   .folio-home .folio-recs:has(.glass-panel:not([hidden])) .glass-toggle {transform:scale(1.06,1.1)}
-  .folio-home .folio-entry:hover .entry-thumb img {transform:scale(1.10);filter:brightness(.86) saturate(1.22)}
-  .folio-home .folio-entry:hover .entry-thumb:after {opacity:1}
+  .folio-home .entry-slot:hover>.folio-entry .entry-thumb img {transform:scale(1.08);filter:brightness(.86) saturate(1.22)}
+  .folio-home .folio-entry.lens-active .entry-thumb:hover:after {opacity:1}
   .folio-home :is(.folio-entry,.folio-topic,.folio-recs>button,.folio-actions>a,.card-widget,#category-bar).lens-active:after,
   .folio-home .folio-hero:hover .hero-lens:after {opacity:1;padding:var(--rim-mask-active,3px)}
   .folio-home :is(.folio-entry,.folio-topic,.folio-recs>button,.folio-actions>a,.card-widget).lens-active:before {
     background-image:radial-gradient(ellipse 66% 125% at var(--shine-x) var(--shine-y),#ffffffa6,transparent 75%),
-      linear-gradient(var(--flare),#a9e9ff36,transparent 50%,#b0c4fe42);
+      linear-gradient(var(--flare,135deg),#a9e9ff36,transparent 50%,#b0c4fe42);
     box-shadow:inset var(--rim-top,2px) calc(var(--rim-top,2px) + 1px) var(--rim-blur,5px) #fffd,inset -3px -4px 7px #6396d347,0 20px 36px -10px #203e834d;
   }
   .folio-home :is(.folio-author,.folio-recs>button).lens-active:before {
@@ -469,7 +476,7 @@ body:has(.folio-home) #greeting.shown {top:0}
     background-size:100%;animation:none
   }
   [data-theme=dark] .folio-home :is(.folio-entry,.folio-topic,.card-widget).lens-active:before {opacity:.32}
-  .glass-group .glass-panel {animation:unfold .36s cubic-bezier(.19,.92,.28,1.21);transform-origin:top left}
+  .glass-group .glass-panel {animation:unfold .14s cubic-bezier(.19,.92,.28,1.21);transform-origin:top left}
   .entry-preview .glass-panel:not(.flip) {transform-origin:bottom right}
   .entry-preview .glass-panel.flip {transform-origin:top right}
   @keyframes unfold {from{opacity:.12;transform:scale(.86,.66)}to{opacity:1;transform:none}}
@@ -524,7 +531,7 @@ body:has(.folio-home) #greeting.shown {top:0}
   padding:5px;isolation:isolate;box-sizing:border-box;border-radius:24px;
   background-color:var(--shell)!important;color:var(--text);text-align:left;
   box-shadow:0 18px 44px -12px #08203d50,0 4px 13px #192f551f,inset 0 1px 2px #fff9!important;
-  animation:reader-open .22s cubic-bezier(.19,.84,.34,1.1);overscroll-behavior:contain;
+  animation:reader-open .12s cubic-bezier(.19,.84,.34,1.1);overscroll-behavior:contain;
 }
 .folio-home .entry-preview .reader-panel.flip {bottom:auto;top:calc(100% + 8px);--rise:-8px}
 .folio-home .entry-preview .reader-panel[data-glass-ready] {background:transparent!important}
@@ -587,3 +594,48 @@ body:has(.folio-home) #greeting.shown {top:0}
   body:has(.reader-panel:not([hidden])) :is(#folio-pet,#rightside,#nav-music) {visibility:hidden!important}
 }
 @media(prefers-reduced-motion:reduce){.folio-home .entry-preview .reader-panel {animation:none}}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #nav .menus_items .menus_item .menus_item_child {transition:opacity .055s ease-out,transform .085s ease-out}
+  #nav .menus_items .menus_item:hover .menus_item_child {transition-duration:.09s,.13s}
+  #aside-content>.folio-author.card-info :is(.author-info__description,.author-info-avatar) {
+    transition:transform .15s ease-out,opacity .1s ease-out!important;
+  }
+  .folio-home .folio-topic:not(:hover) {transition-duration:.115s,.085s,.085s,.09s}
+  .folio-home .folio-topic:not(:hover) .topic-emblem {transition-duration:.1s}
+  .folio-home .entry-preview:has([aria-expanded=true]):after {
+    inset:auto -2px 100% -22px;height:12px;z-index:1;
+  }
+  .folio-home .entry-preview:has(.reader-panel.flip:not([hidden])):after {top:100%;bottom:auto}
+  .folio-home .folio-recs:has([aria-expanded=true]):after {
+    content:"";position:absolute;top:calc(100% - 5px);left:0;width:100%;height:8px;pointer-events:auto;
+  }
+  .folio-home .folio-recs:has(.glass-panel.flip:not([hidden])):after {top:auto;bottom:calc(100% - 5px)}
+  #folio-pet {transition:none!important}
+}
+
+/* Refract only the narrow edge, leaving moving text and images sharp. */
+@supports (backdrop-filter:url("#folio-lens")) {
+  @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .folio-home :is(.folio-topic,.folio-entry,.folio-actions>a,.folio-recs>button).lens-active:not([data-glass-host])::after {
+      backdrop-filter:url("#folio-lens") saturate(1.18);
+    }
+  }
+}
+
+/* Only the wave is clipped. The reader popover can extend past the card. */
+.folio-home .entry-wave {
+  position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:inherit;
+  box-shadow:inset 0 0 0 2px #f4ffffb3,inset 0 0 24px #8beaff70;
+  animation:entry-glint .56s ease-out both;
+}
+.folio-home .entry-wave:before {
+  content:"";position:absolute;left:var(--drop-x);top:var(--drop-y);width:150%;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(closest-side,transparent 38%,#b3faff26 52%,#f4ffff80 55%,#447dce30 57%,transparent 63%,#d8ffff42 75%,#fff9 78%,#5588ca33 79%,transparent 86%);
+  animation:entry-ripple .54s cubic-bezier(.16,.55,.34,1) both;
+}
+@keyframes entry-ripple {
+  from {transform:translate(-50%,-50%) scale(.06,.045)}
+  to {transform:translate(-50%,-50%) scale(1.35,1.1)}
+}
+@keyframes entry-glint {0%,18% {opacity:1}to {opacity:0}}

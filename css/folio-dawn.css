@@ -10,7 +10,7 @@
   content:""; position:fixed; inset:26vh -8vw 10vh; z-index:-1; pointer-events:none;
   background:url(/img/folio/tide.svg) center / 100% 100% no-repeat;
   mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
-  animation:sea-drift 15s steps(130,end) infinite alternate;
+  animation:sea-drift 15s ease-in-out infinite alternate;
 }
 [data-theme=dark] #blog-container.folio-home:before {opacity:.19}
 @keyframes sea-drift {
@@ -27,7 +27,7 @@ body:has(.folio-home) #page-header #nav {backdrop-filter:none!important;-webkit-
 #home_top #random-banner.stack-window {cursor:default;overflow:hidden}
 #home_top #random-banner.stack-window:hover .tags-group-wrapper,.offstage .tags-group-wrapper {animation-play-state:paused!important}
 #home_top .folio-motto {min-height:1.7em}
-.folio-motto .typing:after {display:inline-block;content:"";height:1em;border-right:2px solid #90f1ff;vertical-align:-.12em;margin-left:.16em;animation:caret .48s steps(2) infinite}
+.folio-motto .typing:after {display:inline-block;content:"";height:1em;border-right:2px solid #90f1ff;vertical-align:-.12em;margin-left:.16em;box-shadow:0 0 7px #60eaff;animation:caret .78s steps(2) infinite}
 @keyframes caret {to {opacity:0}}
 #home_top .folio-art img {pointer-events:none}
 #home_top .folio-flow {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:-2;pointer-events:none}
@@ -99,11 +99,15 @@ body:has(.folio-home) #page-header #nav {backdrop-filter:none!important;-webkit-
 /* One link per row, with the full project name and an explicit open state. */
 #nav .folio-launch {display:grid;place-items:center;color:inherit;cursor:pointer;font-size:19px;width:100%;height:100%;padding:0;border:none;background:none}
 #nav .back-home-button:has([aria-expanded=true]) {background:var(--accent);color:var(--panel)!important}
+/* The pointer can cross the visible gap without a delayed close. */
+#nav .back-home-button:has(#site-links:not([hidden]))::after {
+  content:"";position:absolute;left:0;top:100%;width:calc(100% + 22px);height:12px;
+}
 #nav #site-links[hidden] {display:none!important}
 #nav #site-links:not([hidden]) {
   display:flex;opacity:1;pointer-events:auto;top:calc(100% + 10px);left:0;
   transform:none;z-index:30;width:min(304px,calc(100vw - 54px));padding:10px;
-  max-height:calc(100dvh - 76px);overflow:auto;border-radius:18px;animation:glass-in .18s ease-out;
+  max-height:calc(100dvh - 76px);overflow:auto;border-radius:18px;animation:glass-in .11s ease-out;
   background-color:color-mix(in srgb,var(--panel) 98%,transparent)!important;
 }
 #nav #site-links .back-menu-list-title {margin:5px 12px 2px;color:var(--quiet);font-size:12px;line-height:1.7}
@@ -170,9 +174,9 @@ body:has(#about-page) {--paper:#ecf2fc;--desk:#1d3055;--ink:#192e4e;--quiet:#435
 #about-page .hello-about {height:clamp(100px,11vw,155px);margin:16px auto;background:#14335a;border:0;border-radius:22px}
 #about-page .hello-about :is(.content,.shapes) {height:100%}
 #about-page .hello-about .shapes {background:linear-gradient(125deg,#167294,#4a428e)}
-#about-page .hello-about .shape-1 {transition:transform .48s ease-out;background:#4d77dc}
-#about-page .hello-about .shape-2 {transition:transform .27s ease-out;background:#32aecd}
-#about-page .hello-about .shape-3 {transition:transform .12s ease-out;background:#9d64d2}
+#about-page .hello-about .shape-1 {transition:transform .14s ease-out;background:#4d77dc}
+#about-page .hello-about .shape-2 {transition:transform .085s ease-out;background:#32aecd}
+#about-page .hello-about .shape-3 {transition:transform .035s ease-out;background:#9d64d2}
 #about-page .hello-about .content {background:var(--panel)}
 #about-page .hello-about h1 {font:italic 700 clamp(52px,9vw,124px)/1 Georgia,serif;color:#000}
 [data-theme=dark] #about-page .hello-about .content {background:none;mix-blend-mode:normal}
@@ -318,3 +322,15 @@ body:has(#about-page) {--paper:#ecf2fc;--desk:#1d3055;--ink:#192e4e;--quiet:#435
   #category .category-scene h1 {font-size:clamp(20px,6.3vw,32px);letter-spacing:.04em}
   #category .category-scene h1 span {font-size:clamp(12px,3.1vw,16px)}
 }
+
+#giscus-wrap .giscus-status {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--quiet);
+  font-size:14px;line-height:1.65;padding:12px 0;
+}
+#giscus-wrap .giscus-status[hidden],#giscus-wrap button[hidden] {display:none}
+#giscus-wrap .giscus-status button {
+  font:inherit;color:var(--accent);border:1px solid currentColor;border-radius:20px;
+  padding:2px 12px;background:transparent;cursor:pointer;
+}
+#giscus-wrap .giscus-status button:hover {color:var(--ink)}
+#aside-content .webinfo .webinfo-item .item-count.folio-count-note {font-size:12px;line-height:25px;font-weight:500;color:var(--quiet)}

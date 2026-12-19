@@ -2,9 +2,8 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  let active, opener, leaveTimer;
+  let active, opener;
   function close(returnFocus = false) {
-    clearTimeout(leaveTimer);
     if (!active) return;
     const trigger = opener;
     active.hidden = true;
@@ -51,72 +50,149 @@
   });
   document.addEventListener('pointerover', e => {
     const group = e.target.closest('.glass-group');
-    if (group && active && group.contains(active)) clearTimeout(leaveTimer);
     if (!mouse.matches || (group?.matches('.entry-preview') && e.pointerType !== 'mouse') || !group || group.contains(e.relatedTarget)) return;
     const trigger = group.querySelector('[data-glass-trigger="hover"]');
     if (trigger) open(trigger);
   });
   document.addEventListener('pointerout', e => {
     const group = e.target.closest('.glass-group');
-    if (!active || !mouse.matches || !group?.contains(active) || group.contains(e.relatedTarget) || group.contains(document.activeElement)) return;
-    if (!active.matches('.reader-panel')) return close();
-    // Allow a diagonal move from the small trigger into the wider sheet.
-    clearTimeout(leaveTimer);
-    leaveTimer = setTimeout(() => {
-      if (!group.matches(':hover,:focus-within')) close();
-    }, 170);
+    if (!active || e.pointerType!=='mouse' || !group?.contains(active) || group.contains(e.relatedTarget)) return;
+    if (group.matches(':focus-within') && document.activeElement?.matches(':focus-visible')) return;
+    close();
   });
+  window.addEventListener('blur',()=>close());
+  document.addEventListener('pointercancel',()=>close());
   document.addEventListener('focusin', e => {
     if (active && !opener.closest('.glass-group').contains(e.target)) close();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) close(true); });
   document.addEventListener('pjax:send', () => close());
   window.addEventListener('resize', () => close());
-  // Coalesce pointer events into a single update per frame.
-  const surfaces = '.folio-entry,.folio-topic,.folio-author,.folio-home .card-widget,.folio-actions>a,.glass-toggle,.folio-hero,.liquid-panel,.menus_item_child,.back-menu-list-groups,.search-dialog,#rightMenu,#category-bar';
-  let lit, frame=0, sample;
+  // Independent scale animation keeps the pointer tilt and the photo zoom intact.
+  let wave, press;
+  function clearPress() {
+    press?.cancel();
+    wave?.remove();
+    wave=press=null;
+  }
+  function pulse(e) {
+    if(reduced.matches || e.target.closest('.entry-preview')) return;
+    const card=e.target.closest('.folio-home .folio-entry');
+    if(!card) return;
+    clearPress();
+    const b=card.getBoundingClientRect();
+    const x=e.type==='keydown' ? .5 : (e.clientX-b.left)/b.width;
+    const y=e.type==='keydown' ? .5 : (e.clientY-b.top)/b.height;
+    const layer=document.createElement('span');
+    layer.className='entry-wave';
+    layer.setAttribute('aria-hidden','true');
+    layer.style.setProperty('--drop-x',100*x+'%');
+    layer.style.setProperty('--drop-y',100*y+'%');
+    layer.addEventListener('animationend',event=>{if(!event.pseudoElement && wave===layer) clearPress();});
+    card.appendChild(layer);
+    wave=layer;
+    press=card.animate([
+      {scale:'1',offset:0},
+      {scale:'.975 .957',offset:.19},
+      {scale:'1.009 1.016',offset:.53},
+      {scale:'.998 .996',offset:.8},
+      {scale:'1',offset:1}
+    ],{duration:450,easing:'linear'});
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(e.isPrimary && e.button===0 && e.pointerType!=='touch') pulse(e);
+  },{passive:true});
+  document.addEventListener('pointerup',e=>{
+    if(e.isPrimary && e.pointerType==='touch') pulse(e);
+  },{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter' && !e.repeat && e.target.closest('a')) pulse(e);
+  });
+  document.addEventListener('pointercancel',clearPress);
+  window.addEventListener('blur',clearPress);
+  document.addEventListener('pjax:complete',clearPress);
+  reduced.addEventListener('change',clearPress);
+  // Read geometry once per frame. The pointer light is local to each surface,
+  // including the cover (which is shorter than its parent article).
+  const surfaces = '.folio-entry,.folio-topic,.folio-home .card-widget,.folio-actions>a,.folio-recs>.glass-toggle,.liquid-panel,.menus_item_child,.back-menu-list-groups,.search-dialog,#rightMenu,#category-bar';
+  let lit, frame=0, sample, thumb;
+  // A topic changes width even after the cursor has stopped.
+  const widths=new ResizeObserver(()=>{
+    if (sample?.el===lit && lit && !frame) frame=requestAnimationFrame(reflect);
+  });
   function release() {
-    if (!lit) return;
+    widths.disconnect();
+    if(!lit) return;
     lit.classList.remove('lens-active');
     for (const prop of ['--shine-x','--shine-y','--tilt-x','--tilt-y','--pull-x','--pull-y','--flare']) lit.style.removeProperty(prop);
-    lit = null;
+    if(thumb) {
+      thumb.style.removeProperty('--cover-x');
+      thumb.style.removeProperty('--cover-y');
+    }
+    lit=thumb=null;
   }
   function reflect() {
     frame=0;
-    const {target,clientX,clientY} = sample;
-    const el=target.closest(surfaces);
-    if (lit !== el) release();
-    if (!el?.isConnected || !mouse.matches || reduced.matches) return;
-    lit=el;
-    const b=el.getBoundingClientRect();
-    const axis=t=>Math.min(1,Math.max(-1,t*2-1));
-    const x=axis((clientX-b.left)/b.width), y=axis((clientY-b.top)/b.height);
-    const pose={
-      '--shine-x':(50+54*x)+'%', '--shine-y':(50+54*y)+'%',
-      '--tilt-x':(-4.5*y)+'deg', '--tilt-y':(5.5*x)+'deg',
-      '--pull-x':(x*5)+'px', '--pull-y':(y*3)+'px',
-      '--flare':(135+x*65-y*35)+'deg'
-    };
-    const keys = el.matches('.folio-hero,.folio-actions>a,.glass-toggle') ? ['--pull-x','--pull-y','--flare']
-      : el.matches('.folio-topic,.folio-entry') ? ['--shine-x','--shine-y','--tilt-x','--tilt-y','--flare']
-      : ['--shine-x','--shine-y'];
-    for (const key of keys) el.style.setProperty(key,pose[key]);
-    el.classList.add('lens-active');
+    if(!sample) return;
+    const {el,clientX,clientY}=sample;
+    const slot=el.matches('.folio-entry') ? el.parentElement : null;
+    if(!el.isConnected || !(slot || el).matches(':hover')) return clearMotion();
+    const cover=el.matches('.folio-entry') ? el.querySelector('.entry-thumb') : null;
+    const b=(slot || el).getBoundingClientRect(), c=cover?.getBoundingClientRect();
+    if(!b.width || !b.height) return clearMotion();
+    if(lit!==el) {
+      release();lit=el;thumb=cover;el.classList.add('lens-active');
+      if(el.matches('.folio-topic')) widths.observe(el);
+    }
+    const unit=t=>Math.min(1,Math.max(0,t));
+    const u=unit((clientX-b.left)/b.width),v=unit((clientY-b.top)/b.height);
+    const x=2*u-1,y=2*v-1;
+    const set=(key,value)=>el.style.setProperty(key,value);
+    set('--shine-x',(100*u).toFixed(2)+'%');
+    set('--shine-y',(100*v).toFixed(2)+'%');
+    if(el.matches('.folio-topic,.folio-entry')) {
+      set('--tilt-x',((slot ? -9 : -4.5)*y).toFixed(2)+'deg');
+      set('--tilt-y',((slot ? 11 : 5.5)*x).toFixed(2)+'deg');
+    }
+    if(el.matches('.folio-actions>a,.folio-recs>.glass-toggle')) {
+      set('--pull-x',(x*5).toFixed(2)+'px');
+      set('--pull-y',(y*3).toFixed(2)+'px');
+    }
+    if(el.matches('.folio-topic,.folio-entry,.folio-actions>a,.folio-recs>.glass-toggle,.card-widget,#category-bar'))
+      set('--flare',Math.round(135+x*65-y*35)+'deg');
+    if(c?.width && c.height) {
+      cover.style.setProperty('--cover-x',((clientX-c.left)/c.width*100).toFixed(2)+'%');
+      cover.style.setProperty('--cover-y',((clientY-c.top)/c.height*100).toFixed(2)+'%');
+    }
   }
   function clearMotion() {
-    if (frame) cancelAnimationFrame(frame);
-    frame=0;
+    cancelAnimationFrame(frame);
+    frame=0;sample=null;
     release();
   }
-  document.addEventListener('pointermove', e => {
-    if (e.pointerType!=='mouse' || !mouse.matches || reduced.matches) return;
-    sample=e;
-    if (!frame) frame=requestAnimationFrame(reflect);
-  }, {passive:true});
-  document.addEventListener('pointerout', e=>{
-    if (lit && !lit.contains(e.relatedTarget)) clearMotion();
+  function track(e) {
+    if(e.pointerType!=='mouse' || !mouse.matches || reduced.matches) return;
+    const el=e.target.closest(surfaces) || e.target.closest('.entry-slot')?.firstElementChild;
+    if(!el) {if(sample) clearMotion();return;}
+    sample={el,clientX:e.clientX,clientY:e.clientY};
+    if(!frame) frame=requestAnimationFrame(reflect);
+  }
+  document.addEventListener('pointermove',track,{passive:true});
+  document.addEventListener('pointerover',track,{passive:true});
+  document.addEventListener('transitionend',e=>{
+    if(sample && e.target===lit && ['translate','flex-grow','transform'].includes(e.propertyName) && !frame)
+      frame=requestAnimationFrame(reflect);
   });
+  document.addEventListener('pointerout',e=>{
+    if(!sample) return;
+    const {el}=sample;
+    const area=el.matches('.folio-entry') ? el.parentElement : el;
+    if(!area.contains(e.relatedTarget)) clearMotion();
+  });
+  document.addEventListener('folio:close',clearMotion);
+  document.addEventListener('pointercancel',clearMotion);
   window.addEventListener('blur',clearMotion);
+  window.addEventListener('scroll',clearMotion,{passive:true});
   document.addEventListener('pjax:send',clearMotion);
   reduced.addEventListener('change',clearMotion);
 })();

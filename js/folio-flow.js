@@ -1,20 +1,10 @@
-// The sphere floats independently of the pointer. Scale its travel with the artwork.
-function floatOrb(orb, time) {
-  const x = 3.2 * Math.sin(2 * Math.PI * time / 10.8)
-  const y = -5.3 * Math.sin(2 * Math.PI * time / 6.4)
-  orb.style.setProperty('--orb-drift', 'translate3d(' + x.toFixed(3) + '%, ' + y.toFixed(3) + '%, 0)')
-}
-
-// Read the new position in the same frame so the ribbons meet the moving sphere.
-function drawOrbFlow(ctx, orb, time, bend) {
-  floatOrb(orb, time)
-  const bounds = ctx.canvas.getBoundingClientRect()
-  const image = orb.getBoundingClientRect()
-  const w = bounds.width, h = bounds.height
-  if (!w || !h || !image.width) return
-  const x = image.left - bounds.left + image.width / 2
-  const y = image.top - bounds.top + image.height / 2
-  const radius = image.width * .4
+// The canvas and the CSS sphere use the very same center, in CSS pixels.
+function drawOrbFlow(ctx, orb, time, bend, geometry, glow) {
+  const {w,h,size} = geometry
+  const dx = geometry.still ? 0 : size * .032 * Math.sin(2 * Math.PI * time / 10.8)
+  const dy = geometry.still ? 0 : -size * .053 * Math.sin(2 * Math.PI * time / 6.4)
+  orb.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'
+  const x = geometry.x + dx, y = geometry.y + dy, radius = size * .4
   const narrow = w / h < 2.25
   const lines = narrow ? 9 : 15
   const k = Math.max(.78, h / 432)
@@ -26,9 +16,8 @@ function drawOrbFlow(ctx, orb, time, bend) {
   ctx.globalCompositeOperation = 'lighter'
 
   // Measure distance along the curve, so light moves forward even around bends.
-  const samples = 72
-  const px = new Float32Array(samples + 1), py = new Float32Array(samples + 1)
-  const length = new Float32Array(samples + 1)
+  const {px,py,length} = geometry
+  const samples = px.length - 1
   function curve(from, to, bx, by, cx, cy, ex, ey) {
     const ax = px[from], ay = py[from]
     for (let i = from + 1; i <= to; i++) {
@@ -135,30 +124,5 @@ function drawOrbFlow(ctx, orb, time, bend) {
   ctx.restore()
   // Only modulate intensity. The sphere and halo share one composited transform.
   const hit = (.5 + .5 * Math.cos(phase * 2 * Math.PI)) ** 4
-  orb.querySelector('.scene-glow').style.opacity = (.13 + .87 * hit).toFixed(3)
-}
-
-// Only update the artwork, leaving the buttons and glass hover controls alone.
-function bindHeroLayers(hero, enabled) {
-  const art = hero.querySelector('.orb-scene')
-  const axis = value => Math.max(-1, Math.min(1, 2 * value - 1))
-  function set(x, y) {
-    art.style.setProperty('--scene-x', x.toFixed(3) + 'px')
-    art.style.setProperty('--scene-y', y.toFixed(3) + 'px')
-  }
-  function move(event) {
-    if (!enabled() || event.pointerType !== 'mouse') return
-    const box = hero.getBoundingClientRect()
-    set(axis((event.clientX-box.left)/box.width), axis((event.clientY-box.top)/box.height))
-  }
-  const reset = () => set(0, 0)
-  hero.addEventListener('pointermove',move,{passive:true})
-  hero.addEventListener('pointerleave',reset)
-  window.addEventListener('blur',reset)
-  return () => {
-    reset()
-    hero.removeEventListener('pointermove',move)
-    hero.removeEventListener('pointerleave',reset)
-    window.removeEventListener('blur',reset)
-  }
+  glow.style.opacity = (.13 + .87 * hit).toFixed(3)
 }

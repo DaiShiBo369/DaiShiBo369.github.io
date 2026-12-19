@@ -14,7 +14,7 @@
 }
 .orb-scene img.scene-sky,.orb-scene img.scene-portrait,.orb-scene .scene-orb,.orb-scene img.scene-field {
   position:absolute;display:block;max-width:none;max-height:none;pointer-events:none;
-  transition:transform .42s cubic-bezier(.22,.75,.27,1);
+  transition:transform .095s ease-out;
 }
 .orb-scene img.scene-sky {
   inset:-1.5%;width:103%;height:103%;object-fit:cover;object-position:68% center;
@@ -30,7 +30,7 @@
 }
 .orb-scene .scene-orb {
   left:0;top:0;width:33%;aspect-ratio:1;
-  transform:var(--orb-drift,none);transition:none;
+  transform:none;transition:none;will-change:transform;
 }
 /* The 540px asset's visible disc is centered at (266,267). */
 .orb-scene .scene-orb img.scene-core {
@@ -40,6 +40,13 @@
 .orb-scene .scene-glow {
   position:absolute;inset:-8%;opacity:.13;
   background:radial-gradient(circle closest-side,#c2f8ff52,#52e1ff33 44%,#51e4ff69 62%,#aafdff94 69%,#4bd8ff4d 78%,transparent);
+}
+.orb-scene.tracking :is(img.scene-sky,img.scene-portrait,img.scene-field) {transition:none;will-change:transform}
+.folio-home .hero-lens {overflow:hidden}
+.hero-reflection {
+  position:absolute;left:-190px;top:-145px;width:380px;height:290px;opacity:0;
+  pointer-events:none;will-change:transform;
+  background:radial-gradient(ellipse,#b8f9ff30,rgba(135,218,255,.075) 42%,transparent 71%);
 }
 @container (max-width:760px) {
   .orb-scene .scene-group {left:82%;height:min(135%,92cqw);top:13%}
