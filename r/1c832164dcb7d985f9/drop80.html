@@ -26,7 +26,7 @@
 <section class="box pad"><div class="row"><h2>本条预测均值</h2><a id="clip" target="_blank" rel="noopener">▶ 投影开 · MP4 ↗</a></div><div class="compare"><span class="f1"><span id="tagA">F1</span><b id="meanA"></b></span><span class="f8"><span id="tagB">F8-B</span><b id="meanB"></b></span></div><p class="note">前 4 帧为真值输入。第 5–61 帧按粒子计算三维位置距离，再对粒子和时间取平均。</p></section>
 </div>
 <section id="hm" class="box" hidden>
-<div class="row"><h2>重力与接触 <span class="note">　F1 + XPBD → F1 + 混合积分</span></h2><a href="drop/h1.csv" download>逐条数据 CSV ↓</a></div>
+<div class="row"><h2>重力与接触 <span class="note">　F1 + XPBD → F1 + 混合积分</span></h2><a href="drop/h1.csv?v=d1" download>逐条数据 CSV ↓</a></div>
 <div class="stats"><div>16 条平均位置 L2 · mm<strong>30.97 → 28.25</strong></div><div>末帧悬空 · 共 26 个物体<strong>5 → 0</strong></div><div>038 边穿模 · 共 57 帧<strong>30 → 2</strong></div><div>平均推理耗时 · ms / 帧<strong>7.75 → 16.66</strong></div></div>
 <p>混合积分在 16 条中改善了 12 条。018 的弹性方块落地更准，038 的杯子仍偏转约 147°。6 条弹性方块的末段形变量从 8.78 增至 9.75 mm，落地改善并不保证形状恢复。</p>
 <details><summary>积分、噪声与测量口径</summary><p>两组使用相同的 F1 80k EMA。右侧可选 Qianrui 的混合积分 H1。物体自由飞行时按惯性与重力推进，接近接触时参考 F1 的位姿增量，缺乏支撑且近乎静止时切回物理推进。弹性形状由 F1 预测，另算地面摩擦及物体间 SDF 接触。H1 替换原投影流程，因此对照时锁定物理处理。</p><p>上方统计固定比较 XPBD 和 H1 原型。H1 每个窗口重置种子 0。选择「同噪声」可查看与原版共享连续噪声序列的复核，平均误差 28.27 mm，8 条改善。原版计时包含投影，混合积分计时包含 CPU 接触计算和数据传输。</p><p>参考末帧静止且有支撑的物体中，预测距最近地面或其他物体超过 10 mm 计为悬空。038 逐帧检测方块和杯子的网格边与对方三角面的双向相交。形变量为去平移、旋转后相对初始形状的粒子 RMS，平均最后 10 帧。</p></details>
