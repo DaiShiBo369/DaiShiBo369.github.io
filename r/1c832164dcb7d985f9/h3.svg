@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="478" viewBox="0 0 1120 478">
+<title>H3 预判碰撞的粒子编码</title>
+<defs><marker id="arr" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path fill="#507771" d="M0 0L6 3L0 6Z"/></marker>
+<style>text{font:16px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17353b}.title{font-weight:700;font-size:20px}.accent{font-weight:bold;fill:#087466}.note{font-size:15px;fill:#45676b}.arr{stroke:#507771;stroke-width:2;fill:none;marker-end:url(#arr)}.box{stroke:#ccdcd9;fill:#fff}</style></defs>
+<rect width="1120" height="478" rx="12" fill="#f5f8f6"/>
+<text x="26" y="36" class="title">01　从历史运动预判接触</text><text x="373" y="35" class="note">用最后两帧估计相对速度，向前看 4 帧。下图为两个粒子接近的示意。</text>
+<rect x="26" y="55" width="480" height="174" class="box" rx="10"/>
+<path d="M67 139H447" stroke="#b4cfc9" stroke-dasharray="5 5" stroke-width="2"/>
+<circle cx="77" cy="139" r="14" fill="#196aa7"/><circle cx="454" cy="139" r="14" fill="#bf5929"/>
+<path class="arr" d="M100 139H161M431 139H370"/>
+<g stroke-width="2" stroke-dasharray="3 2" fill="none"><circle cx="169" cy="139" r="14" stroke="#196aa7"/><circle cx="362" cy="139" r="14" stroke="#bf5929"/></g>
+<rect x="218" y="94" width="95" height="83" fill="#fff1df" rx="12"/>
+<circle cx="248" cy="139" r="14" fill="#196aa7"/><circle cx="283" cy="139" r="14" fill="#bf5929"/>
+<text x="44" y="87">弹性方块</text><text x="430" y="87">杯子</text><text x="233" y="115" style="fill:#ae541f">接近区</text>
+<text x="47" y="202" class="note">末帧</text><text x="143" y="202" class="note">+1 帧</text><text x="208" y="202" class="accent">预计 +2 帧接近</text><text x="344" y="202" class="note">+1 帧</text><text x="430" y="202" class="note">末帧</text>
+<path class="arr" d="M506 142H546"/>
+<rect x="548" y="55" width="546" height="174" rx="10" fill="#e0f2ec"/>
+<text x="570" y="86" class="title">将 15 个特征写进 F1 的空闲通道</text>
+<text x="570" y="122" class="accent">地面　3 维</text><text x="750" y="122">风险、相对到达时间、下降速度</text>
+<text x="570" y="157" class="accent">夹爪与障碍　6 维</text><text x="750" y="157">风险、时间、接近速度、三维方向</text>
+<text x="570" y="192" class="accent">其他物体　6 维</text><text x="750" y="192">同上，排除本物体粒子</text>
+<text x="26" y="273" class="title">02　原版 F1 预测位移</text><text x="373" y="272" class="note">提示集中在预计接近的时刻，保留原有的 9 维距离与方向编码。</text>
+<rect x="26" y="294" width="218" height="111" class="box" rx="10"/><text x="44" y="327" class="title">粒子输入 · 44 维</text><text x="44" y="357">20 维原始特征</text><text x="44" y="383" class="accent">+ 15 维预判 + 9 维邻近</text>
+<rect x="292" y="294" width="277" height="111" class="box" rx="10"/><text x="310" y="327" class="title">按物体建树与拓扑注意力</text><text x="310" y="357">16 点 / Patch · 原空间序</text><text x="310" y="383">12 层 Transformer</text>
+<rect x="617" y="294" width="216" height="111" class="box" rx="10"/><text x="635" y="327" class="title">直接预测位移</text><text x="635" y="357">4 帧历史 → 16 帧</text><text x="635" y="383">原版流匹配损失</text>
+<rect x="881" y="294" width="213" height="111" class="box" rx="10"/><text x="899" y="327" class="title">原版物理投影</text><text x="899" y="357">刚体对齐、地面</text><text x="899" y="383">XPBD、SDF 接触</text>
+<path class="arr" d="M244 350H291M569 350H616M833 350H880"/>
+<path class="arr" d="M997 405V445H137V406"/><rect x="325" y="428" width="476" height="31" fill="#f5f8f6"/><text x="357" y="451" class="note">用末 4 帧重新预判，滚动至下一窗口 · 不加显式重力</text></svg>
