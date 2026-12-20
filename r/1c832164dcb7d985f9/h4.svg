@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 565" width="1170" height="565" role="img" aria-labelledby="title desc">
+<title id="title">H4 · 弹性体参考构型和局部应变</title>
+<desc id="desc">初始结构对齐当前姿态，计算十二维几何条件，写入原版 F1 输入。只作用于弹性体，预测位移并用相同的 XPBD 投影。</desc>
+<defs>
+ <pattern id="grid" width="22" height="22" x="0" y="0" patternUnits="userSpaceOnUse"><path d="M0 0H22M0 0V22" stroke="#80a3ac" stroke-width="1.6"/><circle r="3" fill="#245a70"/></pattern>
+ <marker id="a" viewBox="0 0 12 12" markerWidth="7" markerHeight="7" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#5c7b81"/></marker>
+ <marker id="b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#cc591f"/></marker>
+</defs>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#16343d} .h{font-size:20px;font-weight:700}.sub{font-size:16px;fill:#476678}.k{font-size:15px;fill:#107360;font-weight:700;letter-spacing:1px}.flow{fill:none;stroke:#5c7b81;stroke-width:2.4;marker-end:url(#a)}.box{stroke:#b7cfca;fill:#fff}.a{font-size:17px;font-weight:700;fill:#c64d1e}</style>
+<rect width="1170" height="565" rx="18" fill="#f4f8f6"/>
+<text x="27" y="42" font-size="26" font-weight="700">H4　从当前形状，读出相对初态的形变</text>
+<text x="1140" y="40" class="k" text-anchor="end">CONPHYS V3　 /　 F1 + 12 维弹性体输入</text>
+<rect x="26" y="67" width="388" height="303" rx="13" class="box"/>
+<text x="47" y="99" class="h">01　按物体对齐初始姿态</text>
+<text x="47" y="126" class="sub">每帧消去整体平移和旋转，保留局部形变</text>
+<g transform="translate(65 165)"><rect width="110" height="110" fill="#e3f2f3"/><rect width="110" height="110" fill="url(#grid)" stroke="#427483" stroke-width="2"/></g>
+<path d="M193 220H229" class="flow"/>
+<g transform="translate(257 165)"><rect width="110" height="110" fill="#f9eee3" fill-opacity=".5" stroke-dasharray="6 4" stroke="#d36732" stroke-width="2"/>
+<g transform="translate(-10 25) scale(1.18 .56)"><rect width="110" height="110" fill="#d3eeeb"/><rect width="110" height="110" fill="url(#grid)" stroke="#187165" stroke-width="2"/></g>
+<path d="M13 24L19 2M55 24V2M97 24L91 2M13 88L19 108M55 88V108M97 88L91 108" stroke="#cc591f" stroke-width="2.5" marker-end="url(#b)"/></g>
+<text x="120" y="305" text-anchor="middle" class="sub">初始网格</text>
+<text x="312" y="305" text-anchor="middle" class="sub">受压状态</text>
+<text x="48" y="346" class="a">虚线为参考形状，箭头为复原方向</text>
+<path class="flow" d="M414 219H448"/>
+<rect x="456" y="67" width="349" height="303" rx="13" class="box"/>
+<text x="477" y="99" class="h">02　计算粒子特征</text>
+<path d="M478 193H780M478 272H780" stroke="#d8e4e1"/>
+<text x="478" y="142" class="h">对齐后的参考坐标</text><text x="777" y="142" text-anchor="end" class="k">3 维</text>
+<text x="478" y="171" class="sub">以物体中心为原点，按半径归一化</text>
+<text x="478" y="222" class="h">指向参考点的位移</text><text x="777" y="222" text-anchor="end" class="k">3 维</text>
+<text x="478" y="251" class="sub">对齐后的参考点 − 当前点</text>
+<text x="478" y="300" class="h">局部应变</text><text x="777" y="300" text-anchor="end" class="k">6 维</text>
+<text x="478" y="328" class="sub">沿初始邻接边拟合形变梯度</text>
+<text x="478" y="351" class="sub">保留 3 个正应变和 3 个剪切分量</text>
+<path class="flow" d="M805 219H839"/>
+<rect x="847" y="67" width="297" height="303" rx="13" class="box"/>
+<text x="867" y="99" class="h">03　写入原粒子输入</text>
+<text x="867" y="136" class="sub">输入宽度仍为 44 维</text>
+<g transform="translate(867 163)"><rect width="116" height="33" fill="#abc4d3"/><rect x="116" width="70" height="33" fill="#157867"/><rect x="186" width="17" height="33" fill="#e1e6e4"/><rect x="203" width="53" height="33" fill="#abc4d3"/>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="58" y="22">20</text><text x="151" y="22" style="fill:white">12</text><text x="194.5" y="22">3</text><text x="229" y="22">9</text></g></g>
+<text x="867" y="232" class="k">绿色 12 维原先填零</text>
+<text x="867" y="265" class="sub">仅写入弹性方块和枕头</text>
+<text x="867" y="293" class="sub">保留 9 维原有邻近信息</text>
+<text x="867" y="338" class="sub">新参数量　0</text>
+<path d="M996 370V386H426V399" class="flow"/>
+<rect x="26" y="407" width="1118" height="95" rx="13" fill="#143d45"/>
+<g text-anchor="middle" font-size="19" font-weight="700">
+<text x="154" y="445" style="fill:white">4 帧历史</text><text x="426" y="445" style="fill:white">F1 主干</text><text x="713" y="445" style="fill:white">预测 16 帧位移</text><text x="998" y="445" style="fill:white">XPBD 投影</text>
+<text x="154" y="475" style="fill:#c9e3df" font-size="16">逐帧计算形变特征</text><text x="426" y="475" style="fill:#c9e3df" font-size="16">原 BallTree 和布料拓扑分支</text><text x="713" y="475" style="fill:#c9e3df" font-size="16">沿用最后一帧的形变特征</text><text x="998" y="475" style="fill:#c9e3df" font-size="16">下一窗口重新计算</text></g>
+<path stroke="#9fd7cd" stroke-width="2" fill="none" d="M261 454H299l-8 -7m8 7l-8 7M553 454H591l-8 -7m8 7l-8 7M838 454H876l-8 -7m8 7l-8 7"/>
+<text x="28" y="541" class="sub">复原向量作为网络输入，模型学习如何回弹。投影与训练损失沿用原版 F1。</text>
+</svg>
