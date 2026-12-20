@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 464" width="1120" height="464" role="img" aria-labelledby="ttl desc">
+<title id="ttl">H2 将重力与惯性从 F1 的预测目标中扣除</title>
+<desc id="desc">先由历史位置算出最后一步位移，用实际帧间隔构造重力项。模型一次预测16个残差，依次还原位移和位置，投影后滚动。</desc>
+<defs>
+<marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#537a78" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#d36c33" d="M0 0L6 3L0 6Z"/></marker>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;fill:#15363c;font-size:16px}.b{font-weight:700;font-size:20px}.t{font-weight:700;fill:#097769}.o{fill:#b24d1b;font-weight:700}.s{fill:#49656b;font-size:15px}.math{font:italic 20px Georgia,serif}.line{stroke:#537a78;stroke-width:2;fill:none;marker-end:url(#arr)}.oLine{stroke:#d36c33;stroke-width:2;fill:none;marker-end:url(#a2)}.box{fill:white;stroke:#bbd2ce}
+</style></defs>
+<rect width="1120" height="464" fill="#f6f9f7" rx="12"/>
+<text x="26" y="36" class="t">01　训练目标</text>
+<text x="182" y="36" class="s">逐粒子分解每一步运动，沿用 F1 的逐轴尺度 s</text>
+<rect x="26" y="54" width="1068" height="68" rx="10" fill="#e1f2ee"/>
+<text x="47" y="95" class="b">实际位移 dₖ</text><text x="200" y="95" class="b">=</text>
+<text x="246" y="95" class="b">惯性 dₖ₋₁</text><text x="380" y="95" class="b">+</text>
+<text x="426" y="95" class="b">重力 g Δt²</text><text x="572" y="95" class="b">+</text>
+<rect x="619" y="64" width="268" height="48" rx="7" fill="#ffebd9"/>
+<text x="640" y="95" class="b o">网络修正 s ⊙ rₖ</text><text x="918" y="94" class="s">自由落体时 rₖ ≈ 0</text>
+<text x="26" y="162" class="t">02　推理与滚动</text><text x="182" y="162" class="s">保留 F1 主干和 XPBD。橙色标出学习目标，绿色为解析计算。</text>
+<rect x="26" y="192" width="198" height="160" rx="10" class="box"/>
+<rect x="270" y="192" width="254" height="160" rx="10" class="box"/>
+<rect x="592" y="192" width="250" height="160" rx="10" fill="#e1f2ee" stroke="#99c8bc"/>
+<rect x="889" y="192" width="205" height="160" rx="10" class="box"/>
+<path class="line" d="M224 271H269"/><path class="oLine" d="M524 271H591"/><path class="line" d="M842 271H888"/>
+<text x="44" y="225" class="b">4 帧历史</text>
+<g fill="#267f73"><circle cx="54" cy="252" r="6" opacity=".3"/><circle cx="94" cy="254" r="6" opacity=".55"/><circle cx="134" cy="262" r="6" opacity=".8"/><circle cx="174" cy="278" r="6"/></g>
+<text x="44" y="308" class="math">d₀ = x₀ − x₋₁</text><text x="44" y="334" class="s">按样本读取 Δt</text>
+<text x="289" y="225" class="b">F1 · 12 层 Transformer</text>
+<text x="289" y="256">按物体建树 · 16 点 / Patch</text>
+<text x="289" y="284">接触特征 · 布料拓扑注意力</text>
+<rect x="288" y="301" width="218" height="36" rx="6" fill="#ffebd9"/><text x="304" y="325" class="o">一次输出 16 帧残差</text>
+<text x="550" y="255" class="o">rₖ</text>
+<text x="611" y="225" class="b">两次累加</text>
+<text x="611" y="258" class="math">dₖ = dₖ₋₁ + g Δt² + s ⊙ rₖ</text>
+<text x="611" y="291" class="math">xₖ = xₖ₋₁ + dₖ</text>
+<text x="611" y="327" class="s">粗轨迹和最终输出均还原</text>
+<text x="908" y="225" class="b">F1 原版投影</text>
+<text x="908" y="260">刚体对齐 · 地面</text><text x="908" y="288">XPBD · SDF 接触</text>
+<text x="908" y="327" class="t">更新后 16 帧</text>
+<path class="line" d="M126 352V385H718V353" stroke-dasharray="5 4"/>
+<rect x="240" y="369" width="341" height="30" fill="#f6f9f7"/><text x="252" y="390" class="t">起始位移 d₀　·　重力 g = (0, −9.81, 0) m/s²</text>
+<path class="line" d="M988 352V431H52V353"/>
+<rect x="341" y="414" width="380" height="30" fill="#f6f9f7"/><text x="355" y="436" class="s">将投影后的末 4 帧作为下一窗口的历史输入</text>
+</svg>
