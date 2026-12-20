@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="595" viewBox="0 0 1190 595" role="img" aria-labelledby="t d">
+<title id="t">H5 · 本构 MoE</title>
+<desc id="d">原 F1 注意力共享。每层的时间和空间 FFN 保留共享路径，动态 patch 选择一条材料专家路径。两条输出求和后统一门控。</desc>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" viewBox="0 0 12 12" refX="9" refY="6" orient="auto"><path d="M1 1L11 6L1 11" fill="#506e79"/></marker>
+</defs>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#15343e}
+.t{font-size:19px;font-weight:700}.m{font-size:16px;fill:#45636c}.h{font-size:15px;fill:#0b7968;font-weight:700;letter-spacing:1.2px}
+.box{fill:white;stroke:#b6ccc9;stroke-width:1.3}.edge{stroke:#506e79;stroke-width:2.1;fill:none;marker-end:url(#a)}.wire{fill:none;stroke:#506e79;stroke-width:2}
+</style>
+<rect width="1190" height="595" rx="18" fill="#f4f8f6"/>
+<text x="25" y="42" font-size="26" font-weight="700">H5　共享时空注意力，按材料选择前馈专家</text>
+<text x="1160" y="40" text-anchor="end" class="h">CONPHYS V3　 /　 F1　 /　 80K</text>
+<rect x="25" y="66" rx="13" width="1140" height="133" class="box"/>
+<text x="45" y="92" class="h">01　模型主干</text>
+<rect x="45" y="107" width="184" height="68" rx="9" fill="#e8f0f5"/>
+<path class="edge" d="M229 141H264"/>
+<rect x="270" y="107" width="300" height="68" rx="9" fill="#e2f3ed" stroke="#8bc5b3"/>
+<path class="edge" d="M570 141H605"/>
+<rect x="611" y="107" width="293" height="68" rx="9" fill="#e2f3ed" stroke="#8bc5b3"/>
+<path class="edge" d="M904 141H938"/>
+<rect x="944" y="107" width="197" height="68" rx="9" fill="#e8f0f5"/>
+<g text-anchor="middle">
+<text class="t" x="137" y="133">按物体建树</text><text class="m" x="137" y="160">每个 patch 16 点</text>
+<text class="t" x="420" y="133">时间注意力</text><text class="m" x="420" y="160">时间 FFN ＋ 材料专家</text>
+<text class="t" x="757" y="133">空间注意力</text><text class="m" x="757" y="160">空间 FFN ＋ 材料专家</text>
+<text class="t" x="1042" y="133">F1 解码与投影</text><text class="m" x="1042" y="160">布料拓扑与 XPBD</text>
+<text class="h" x="587" y="92">中间两步组成一个块，重复 12 次</text></g>
+<rect x="25" y="216" width="1140" height="296" rx="13" class="box"/>
+<text x="45" y="248" class="h">02　每个前馈层的计算</text>
+<text x="1143" y="248" class="m" text-anchor="end">各层的时间与空间专家分别学习参数</text>
+<rect x="45" y="317" width="184" height="83" rx="9" fill="#e8f0f5"/>
+<path class="edge" d="M229 358H250V297H293"/>
+<path class="edge" d="M250 358V415H293"/>
+<rect x="300" y="269" width="534" height="58" rx="9" fill="#edf3fa" stroke="#b4cde4"/>
+<rect x="300" y="349" width="534" height="140" rx="9" fill="#f5fbf8" stroke="#85bda9" stroke-dasharray="5 4"/>
+<g text-anchor="middle">
+<text x="137" y="349" class="t">调制后的特征</text><text x="137" y="377" class="m">与原 FFN 同输入</text>
+<text x="567" y="305" class="t">共享 FFN　 ·　 所有 token　 ·　 384 → 1536 → 384</text>
+<text x="567" y="376" class="t">动态 patch 依据材料 ID 三选一</text>
+<rect x="316" y="391" width="155" height="49" rx="8" fill="#daeaf9"/>
+<rect x="486" y="391" width="155" height="49" rx="8" fill="#ccefe5"/>
+<rect x="656" y="391" width="162" height="49" rx="8" fill="#ffebd8"/>
+<text x="393" y="422" class="t">布料</text><text x="563" y="422" class="t">弹性体</text><text x="737" y="422" class="t">刚体及铰链</text>
+<text x="567" y="471" class="m">每个专家　384 → 64 → 384　 ·　 输出层零初始化</text></g>
+<path class="edge" d="M834 297H892V333"/>
+<path class="edge" d="M834 415H892V385"/>
+<circle cx="892" cy="359" r="21" fill="#17695f"/>
+<text x="892" y="367" text-anchor="middle" font-size="26" style="fill:white">+</text>
+<path class="edge" d="M913 359H946"/>
+<rect x="953" y="317" width="185" height="83" rx="9" fill="#e8f0f5"/>
+<text x="1046" y="349" class="t" text-anchor="middle">原有门控</text>
+<text x="1046" y="377" class="m" text-anchor="middle">加回残差主路径</text>
+<text class="m" x="26" y="546">夹爪、障碍物与寄存器 token 只走共享路径。材料专家不额外读取初始构型、真实接触力或未来位置。</text>
+<text class="h" x="26" y="576">24 组 × 3 位专家　 /　 新增 3,538,944 个参数　 /　 H5 总参数量 68,990,128</text>
+</svg>
