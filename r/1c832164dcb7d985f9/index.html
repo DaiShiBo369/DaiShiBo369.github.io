@@ -109,10 +109,39 @@ html.embed main>section.box:first-of-type{margin:0}
 }
 
 .hband .hmodels a.current strong,.hband .hmodels button[aria-pressed=true] strong{color:#fff}.hband .hmodels a.current:hover{color:#fff;background:#0d5b4d}
+
+.hband[hidden],#hside[hidden],#htable[hidden],#hfollowtag[hidden]{display:none!important}
+#hcontrols select{font-size:14px;color:#16443e;background:#fff}#hcontrols label{font-weight:600}#hshare{font-size:14px}
+.hgtonly #hstage{display:grid;grid-template-columns:1fr 1.14fr;align-items:stretch}
+.hgtonly #hstage>:not(#hcanvas):not(#hside){grid-column:1/-1}
+.hgtonly #hcanvas,#hside,.hgrid>div{min-width:0}
+.hgtonly #hcanvas{display:flex;flex-direction:column}
+.hgtonly #view{flex:1;min-height:275px}.hgtonly #headers{display:block}
+.hgtonly #world{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.hgtonly #headers>div:not(:first-child),.hgtonly #view:after,.hgtonly #view:before,.hgtonly .lower{display:none}
+.hgtonly #x0{display:flex;justify-content:space-between;align-items:center;gap:8px}.hgtonly #x0 .line{flex-direction:row;gap:12px;align-items:center}
+#hside,#htable{padding:18px 24px;font-size:14px;line-height:1.55;color:#324f55;background:#fff}
+#hside{border-left:1px solid #d8e4e2}#htable{margin-top:14px;border:1px solid #ccdbda;border-radius:12px}
+.hshead,.hsline,.hvals{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hshead{font-size:13px;flex-wrap:wrap;margin-bottom:10px}.hshead strong{color:#132e37;font-size:17px}
+.hsline{padding:4px 0;flex-wrap:nowrap}.hsline>b{font-size:14px;color:#17343a}
+.hvals{flex:none;text-align:right;font:bold 14px/1.5 Consolas,monospace;gap:5px}
+.hvals span{width:9ch;color:#1765a0}.hvals span+span{color:#b75124}
+.hbars{display:flex;gap:4px;flex-direction:column}.hbars div{height:5px;background:#f0f4f4;border-radius:6px}
+.hbars i{display:block;height:100%;background:#2474a7;border-radius:5px}.hbars div+div i{background:#d67240}
+.hslate{margin-top:18px;border-top:1px solid #d9e5e3;padding-top:10px}
+.hsnote{color:#526c73;font-size:13px;margin-top:9px}.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:12px}
+.hgrid>div>.hsline{padding:6px 10px}.hgrid>div>button.hsline{background:transparent;color:#20494a;border:none;border-top:1px solid #e4ebeb;border-radius:0;font-weight:500;font-size:13px;width:100%}
+.hgrid button.hsline:hover,.hgrid button.hsline[aria-pressed=true]{background:#e3f3ed;color:#13564d}
+.hgrid .hsline>span{flex:none;min-width:27%;text-align:left}.hgrid .hbars{flex:1}
+@media(max-width:940px){.hgrid{grid-template-columns:1fr}.hgtonly #hstage{grid-template-columns:1fr}.hgtonly #view{height:41vh;flex:none}#hside{border-top:1px solid #d8e4e2;border-left:0}#hside,#htable{padding:14px}}
+@media(max-width:700px){#hcontrols .hmodels{display:flex;justify-content:space-between}#hcontrols label{flex:1;font-size:12px}#hcontrols select{display:block;width:100%;max-width:43vw;font-size:12px}#hcontrols .hroutes>*{padding:5px;font-size:12px;min-height:32px}.hgrid{gap:16px}.hsline{gap:4px}.hvals{font-size:12px}.hgrid>div>.hsline{padding:6px 2px}.hgrid>div>button.hsline{font-size:11px}.hshead select{font-size:12px;padding:4px}}
+
+@media(max-width:700px){#hcontrols .hmodels label{flex-direction:column;align-items:stretch;gap:4px}#hcontrols .hmodels label select{width:100%;max-width:none}#hcontrols .hmodels{align-items:flex-start}.hgtonly #hside{grid-row:5}.hgtonly #hstage>.ruler{grid-row:4}.hgtonly #note{grid-row:2}.hgtonly #hstage>.track{grid-row:3}}
 </style></head><body><main>
 <header><div><div class="kicker">CONPHYS V3　/　GPWM　/　NFE 2</div><h1>布料长程回放<a class="dropLink" href="drop80.html">Drop80 ↗</a><a class="dropLink" href="hinge/index.html">铰链 ↗</a></h1></div>
-<div class="tabs"><a class="compareLink" href="baselines.html">四组基线 ↗</a><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button><button id="gpwm"><b>03</b>GPWM 对照</button><button id="xpbd"><b>04</b>XPBD 开关</button><button id="videos">▶ 视频库 · 18</button></div></header>
-<div class="hband"><div class="hmodels"><b>架构与回放</b><a href="h2.html" class=""><strong>H2</strong> <span>重力与惯性</span></a><a href="h3.html" class=""><strong>H3</strong> <span>碰撞预测</span></a><a href="h4.html" class=""><strong>H4</strong> <span>弹性参考态</span></a><a href="h5.html" class=""><strong>H5</strong> <span>本构 MoE</span></a></div><div class="hroutes"><a href="drop80.html?case=038&frame=50&right=H5">同步对比 ↗</a></div></div>
+<div class="tabs"><a class="compareLink" href="baselines.html">四组基线 ↗</a><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button><button id="gpwm"><b>03</b>GPWM 对照</button><button id="xpbd"><b>04</b>XPBD 开关</button><button id="h"><b>05</b>H2–H5 布料</button><button id="videos">▶ 视频库 · 18</button></div></header>
+<div class="hband" id="hintro"><div class="hmodels"><b>架构与回放</b><a href="h2.html" class=""><strong>H2</strong> <span>重力与惯性</span></a><a href="h3.html" class=""><strong>H3</strong> <span>碰撞预测</span></a><a href="h4.html" class=""><strong>H4</strong> <span>弹性参考态</span></a><a href="h5.html" class=""><strong>H5</strong> <span>本构 MoE</span></a></div><div class="hroutes"><a href="drop80.html?case=038&frame=50&right=H5">Drop80 对比 ↗</a></div></div>
 <section id="movies" hidden aria-label="实验视频库">
 <div class="row vintro"><p><a href="hinge/index.html">铰链 · 9 条开门视频 ↗</a>　<a href="drop80.html">Drop80 · 16 条碰撞与下落视频 ↗</a>　<a class="seriesLink" href="baselines.html">F1 / F5 / F6-soft / F7 结构与视频 ↗</a>　16 条四栏同步回放，另有 2 段上衣与短裤专题。GPWM 使用本地复现权重，已适配夹爪位姿。</p><label><input type="checkbox" id="autonext" checked>连续播放</label></div>
 <div class="movieGrid">
@@ -125,23 +154,24 @@ html.embed main>section.box:first-of-type{margin:0}
 <aside class="library"><div class="row"><h2>回放列表</h2><span id="total">18 条视频</span></div>
 <nav id="library" aria-label="选择视频"></nav></aside>
 </div></section>
-<div id="simulation"><div class="row introbar"><p id="desc"></p><div class="flex" id="pairs"><select id="pair" aria-label="选择对比模型"></select><button id="toMovie">查看视频 ↗</button></div></div>
+<div id="simulation"><div id="hcontrols" hidden class="hband"><div class="hmodels"><label>对照 <select id="hla" aria-label="左侧对照模型"></select></label><label>实验 <select id="hra" aria-label="右侧实验模型"></select></label><label id="hfollowtag" hidden><input type="checkbox" id="hfollow">各栏跟随</label></div><div class="hroutes"><a id="htoarch">架构 ↗</a><a id="htodrop">碰撞 ↗</a><button id="hshare">复制当前帧</button></div></div>
+<div class="row introbar"><p id="desc"></p><div class="flex" id="pairs"><select id="pair" aria-label="选择对比模型"></select><button id="toMovie">查看视频 ↗</button></div></div>
 <div class="bar"><div class="left"><select id="scene" aria-label="选择轨迹"></select><span id="meta"></span></div>
 <div class="flex"><select id="mode" aria-label="显示模式"><option value="0">网格表面</option><option value="1">逐点误差</option><option value="2">粒子</option></select>
 <label id="edgeLabel"><input id="edges" type="checkbox" checked>穿模边</label><label id="objLabel"><input id="solid" type="checkbox" checked>物体</label><label id="kinLabel"><input id="kin" type="checkbox">夹爪</label></div></div>
-<article><div id="headers"></div>
+<article id="hstage"><div id="hcanvas"><div id="headers"></div>
 <div id="view"><canvas id="world" aria-label="三组同步布料网格。拖动旋转，滚轮缩放。" tabindex="0"></canvas>
-<div id="notice" role="status"><strong id="loading">正在读取轨迹…</strong><button id="retry" hidden>重新加载</button></div></div>
+<div id="notice" role="status"><strong id="loading">正在读取轨迹…</strong><button id="retry" hidden>重新加载</button></div></div></div><div id="hside" hidden></div>
 <div id="note" class="row"><span id="help"></span><div class="flex tools"><span id="progress"></span><button id="againPart" hidden>重试</button><button id="up">俯视</button><button id="side">侧视</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="reset">复位</button></div></div>
 <div class="track"><div id="meter"></div></div><div class="ruler"><button id="play">▶ 播放</button><button id="prev" aria-label="上一帧">◀</button><button id="next" aria-label="下一帧">▶</button><strong id="frame"></strong>
 <input type="range" min="1" id="slide" aria-label="预测帧"><div id="quick" class="flex"></div>
-<select id="speed" aria-label="播放速度"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></div></article>
+<select id="speed" aria-label="播放速度"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></div></article><div id="htable" hidden></div>
 <div class="lower"><div class="plotbox"><div class="row"><select id="measure" aria-label="图表指标"></select><div id="legend" class="flex"></div></div>
 <canvas id="graph" aria-label="逐帧指标，点击可跳转到对应帧"></canvas><div class="micro" id="chartHelp"></div></div>
 <section id="summary" class="summary"></section></div>
 </div>
 <footer><div class="row"><details><summary>对照设置与读图说明</summary>
-<p>每个窗口输入 4 帧，预测 16 帧。回放使用 EMA、NFE 2、采样种子 0。标为“关”的一栏使用原始输出，标为“开”及其余回放使用 XPBD + SDF。三列使用相同的帧和相机，每个模型显示自己预测的物体。每个网格的坐标以 0.1 mm 精度存储，数值指标从量化前的坐标计算。</p>
+<p>每个窗口输入 4 帧，预测 16 帧。回放使用 EMA、NFE 2、采样种子 0。标为“关”的一栏使用原始输出，标为“开”及其余回放使用 XPBD + SDF。三列使用相同的帧和相机，每个模型显示自己预测的物体。每个网格的坐标以 0.1 mm 精度存储，数值指标从量化前的坐标计算。</p><p>H 系列评测为 80k EMA、NFE 2、GPU BF16。仅显示真值时，对照图列出独立评测的分段统计。所有布料预测从 4 帧已知状态之后开始计数。</p>
 <p>GPWM 是做过夹爪位姿适配的本地复现版，开启投影时使用与 V3、F1 相同的 XPBD + SDF。GPWM、XPBD 组的回放和汇总均来自 CPU FP32。拓扑组回放来自 CPU FP32，右侧汇总来自独立的 GPU 评测。拉伸组回放来自 GPU BF16 的普通续训与 F8-B，首帧从历史之后计数。汇总对三个推理种子取均值。后段 L2 和边长 MAE 对 16 条布料轨迹从第 61 帧起等权统计。</p>
 <p>穿模统计覆盖 4 条杯子和 2 条枕头轨迹。以每帧预测物体的闭合三角网格求交，布料边在实体内累计长于 0.1 mm 即记为穿模。红线显示整条涉事边，可透过物体看到。穿入总长仅累加边在实体内的部分。未计地面、自碰撞和两帧之间的扫掠。</p>
 </details><span>V3、XPBD + SDF · Qianrui　 /　F1、F8-B · 戴士博</span></div></footer>
@@ -197,7 +227,7 @@ function setupGL(){
  }
  return function(){
   if(!ds || !world.clientWidth)return;
-  const cols=ds.arr.length;
+  const cols=ds.gtOnly?1:ds.arr.length;
   let dpr=Math.min(2,window.devicePixelRatio||1), w=Math.round(world.clientWidth*dpr/cols),h=Math.round(world.clientHeight*dpr);
   if(world.width!==cols*w||world.height!==h){world.width=cols*w;world.height=h}
   g.disable(g.SCISSOR_TEST);g.clearColor(.938,.953,.948,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
@@ -288,12 +318,13 @@ const startId='e16l',introMeta='H4sIAAAAAAAA/1zdwVbrSt6n6VupdabOVRYgQP5mEbJsC5Dt
 let target=null,waiting=false,active=null;
 
 function payload(file,signal){
+ if(ds?.gtOnly)$('help').textContent='仅显示真值 · 拖动旋转，滚轮缩放';
 
  return (async()=>{
   let err;
   for(let n=0;n<2;n++){
    try{
-    const r=await fetch((file.startsWith('x/')?'':'t/')+file+'.bin?v=2'+(n?'&again=1':''),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    const r=await fetch(((file.startsWith('x/')||file.startsWith('hs/'))?'':'t/')+file+'.bin?v=2'+(n?'&again=1':''),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
     if(!r.ok)throw Error('HTTP '+r.status);
     return await unzip(await r.arrayBuffer());
    }catch(e){err=e;if(signal?.aborted)throw e}
@@ -383,7 +414,7 @@ async function decode(k,at,signal){
  const packet=started?unzip(un64(introFrame)):trackPacket(k,first,signal);
  const [meta,bytes]=await Promise.all([k.prefix===startId?unzip(un64(introMeta)):trackPacket(k,'m',signal),packet]);
  const sc=JSON.parse(new TextDecoder().decode(meta)), t=sc.frames,n=sc.count;
- function allocate(n){return Array.from({length:3},()=>new Int16Array(t*3*n))}
+ function allocate(n){return Array.from({length:3},()=>new (k.harms?Float32Array:Int16Array)(t*3*n))}
  let tri=new Uint16Array(un64(sc.tri).buffer),obj=null;
  if(sc.obj){
   const m=sc.obj.count;
@@ -392,6 +423,7 @@ async function decode(k,at,signal){
  const data={...k,tri,normal:new Float32Array(n*3),error:new Float32Array(n),kin:sc.grip?new Int16Array(un64(sc.grip).buffer):null,
  arr:allocate(n),obj,curves:sc.models,box:[],ready:new Uint8Array(t),done:new Set(),busy:new Set(),bad:new Set(),
  tones:[[.16,.52,.46],[.2,.55,.77],[.84,.43,.235]]};
+ if(k.harms){data.curves=k.harms.map(arm=>hmeta[k.name][arm]);data.hboxes=[]}else if(k.gtOnly)data.curves=[];
  if(started)patch(data,bytes,63,1,true);
  else{patch(data,bytes,first*k.chunk,Math.min(k.chunk,t-first*k.chunk));data.done.add(first)}
  if(!signal.aborted){
@@ -410,10 +442,11 @@ async function load(){
  $('progress').textContent='';$('againPart').hidden=true;$('meter').hidden=true;
  delete world.dataset.loaded;delete world.dataset.episode;
  const k=items.find(x=>x.stack===group&&x.name===desired);updateUrl();
+ if(group==='h')hsummary(k);
  $('notice').hidden=false;$('loading').textContent='正在读取 '+k.label+' · '+(k.bytes/1e6).toFixed(1)+' MB';$('retry').hidden=true;
  $('headers').innerHTML=['真值',...details[group].names].map((s,i)=>'<div class="head" id="x'+i+'"><div class="line"><div class="tit">'+s+'</div><div>'+(i?'<i>L2 </i>':'')+'<span id="v'+i+'">—</span><i>'+(i?' mm':' s')+'</i></div></div><div class="sub" id="sub'+i+'">　</div></div>').join('');
- $('meta').textContent=k.count.toLocaleString('en-US')+' 顶点  ·  '+(group==='loss'?'GPU BF16':'CPU FP32')+'  ·  seed 0';
- ds=null;
+ $('meta').textContent=k.count.toLocaleString('en-US')+' 顶点  ·  '+(group==='loss'||group==='h'?'GPU BF16':'CPU FP32')+'  ·  seed 0';
+ const keepCam=ds?.stack==='h'&&group==='h'&&ds.name===desired;ds=null;
  try{
   const data=await decode(k,norm(initial-1,0,k.frames-1),active.signal);
   if(v!==version)return;
@@ -424,12 +457,12 @@ async function load(){
   for(let t of (k.name==='clothsweep_038'?[1,20,44,64,117]:[1,Math.round(k.frames/2),k.frames])){
    const b=document.createElement('button');b.textContent=t===1?'起点':t===k.frames?'末帧':'第 '+t+' 帧';b.onclick=()=>jump(t);$('quick').append(b)
   }
-  $('notice').hidden=true;reset();help();go(initial);
+  $('notice').hidden=true;if(!keepCam)reset();help();go(initial);
   showProgress();pump(ds,waiting?target:pos);
  }catch(e){if(v===version)fail(e)}
 }
 function chart(){
- if(!ds)return;
+ if(!ds||ds.gtOnly)return;
  let can=$('graph'),w=can.clientWidth,h=can.clientHeight,res=Math.min(devicePixelRatio||1,2);
  if(!w)return;
  let c=can.getContext('2d');can.width=Math.round(w*res);can.height=Math.round(h*res);c.scale(res,res);
@@ -464,8 +497,9 @@ function go(t){
   $('v'+(i+1)).textContent=v.l2[pos].toFixed(1);
   $('sub'+(i+1)).innerHTML=v.depth?'穿模 '+v.links[pos].length/2+' 条 <br class="mb"> <span class="mid">· </span>穿入 '+v.depth[pos].toFixed(1)+' mm':'边长误差 '+v.edge[pos].toFixed(2)+' mm'
  });world.dataset.frame=pos+1;world.dataset.episode=ds.name;
+ if(group==='h'){if(!running)updateUrl();if(ds.gtOnly)$('phase').textContent=pos<16?'第 1–16 帧':pos<60?'第 17–60 帧':'第 61 帧起'}
 }
-function stop(){running=false;cancelAnimationFrame(tickId);$('play').textContent='▶ 播放'}
+function stop(){running=false;if(group==='h'&&ds)updateUrl();cancelAnimationFrame(tickId);$('play').textContent='▶ 播放'}
 function tick(t){
  if(!running||!ds||waiting)return;
  const at=offset+Math.floor((t-clock)/1000*Number($('speed').value)/ds.dt);
@@ -499,12 +533,57 @@ $('graph').onpointermove=e=>{if($('graph').hasPointerCapture(e.pointerId))seek(e
 window.onkeydown=e=>{if(!ds||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='ArrowLeft')jump(pos);else if(e.key==='ArrowRight')jump(pos+2)};
 window.addEventListener('resize',()=>{if(ds){render();chart()}});
 const baseN=items.length,extended={"e16t":{"nObj":1573,"hasOff":false,"extraBytes":778377},"e15t":{"nObj":1573,"hasOff":false,"extraBytes":739957},"e14t":{"nObj":496,"hasOff":false,"extraBytes":701772},"e13t":{"nObj":496,"hasOff":false,"extraBytes":655611},"e12t":{"nObj":0,"hasOff":false,"extraBytes":314545},"e11t":{"nObj":0,"hasOff":false,"extraBytes":322765},"e10t":{"nObj":496,"hasOff":false,"extraBytes":231625},"e09t":{"nObj":496,"hasOff":false,"extraBytes":219536},"e08t":{"nObj":0,"hasOff":true,"extraBytes":5337509},"e07t":{"nObj":0,"hasOff":false,"extraBytes":1316584},"e06t":{"nObj":0,"hasOff":false,"extraBytes":1272685},"e05t":{"nObj":0,"hasOff":false,"extraBytes":1237796},"e04t":{"nObj":0,"hasOff":false,"extraBytes":4036231},"e03t":{"nObj":0,"hasOff":false,"extraBytes":4001985},"e02t":{"nObj":0,"hasOff":false,"extraBytes":3782001},"e01t":{"nObj":0,"hasOff":true,"extraBytes":15836129}},groupStats={"gpwm":{"A":{"l2":"39.10 → 38.25","edge":"0.967 → 0.986"},"F1":{"l2":"38.88 → 38.25","edge":"0.758 → 0.986"}},"xpbd":{"A":{"l2":"41.25 → 39.89","edge":"6.436 → 1.040"},"F1":{"l2":"41.03 → 34.26","edge":"3.242 → 0.853"},"GPWM":{"l2":"40.37 → 37.31","edge":"9.080 → 1.327"}}};
-const tabs=['topo','loss','gpwm','xpbd','videos'],qs=new URLSearchParams(location.search);
+const tabs=['topo','loss','gpwm','xpbd','videos','h'],qs=new URLSearchParams(location.search);
 const baseItems=items.filter(k=>k.stack==='topo').sort((a,b)=>a.order-b.order);
 const pairNames={gpwm:{A:['V3 原版','GPWM'],F1:['F1 拓扑','GPWM']},xpbd:{GPWM:['GPWM 关','GPWM 开'],A:['V3 关','V3 开'],F1:['F1 关','F1 开']}};
 let chosen={gpwm:'A',xpbd:'GPWM'};
+const hreal={"F1":[{"clothsweep_023":[20.97892,1.8681,33.17049,37.54856,24.10074,30.77634,0.84864],"clothsweep_028":[42.30085,3.45923,74.64054,84.85554,60.69195,82.75022,1.21009],"clothsweep_033":[13.6249,2.23335,19.05199,26.7173,9.48164,29.62984,0.83236],"clothsweep_038":[40.65424,3.70778,59.88509,85.37259,31.11846,88.53169,1.34873],"clothsweep_003":[15.09231,13.06347,15.96421,18.09073,9.57722,17.3666,0.45507],"clothsweep_008":[17.26805,15.18513,17.69822,20.0552,7.40851,21.4895,0.52586],"clothsweep_013":[3.42747,1.09507,4.18682,4.18682,1.44973,4.41211,0.15025],"clothsweep_018":[3.89457,1.25887,4.58789,4.58789,1.4919,5.26648,0.161],"shirt_000122_C03":[36.07605,6.33286,43.72642,43.72642,20.45775,44.72241,1.02676],"shirt_000122_C08":[56.49292,5.22228,69.21428,69.21429,38.70942,68.85457,1.04836],"shirt_000489_C03":[38.76978,6.31259,46.59016,46.59016,22.42038,48.6122,0.995],"shirt_000489_C08":[38.35192,4.74494,46.36191,46.36192,19.10079,51.19892,1.01649],"shorts_000080_C03":[39.70007,11.59196,51.38743,51.38743,33.85897,49.80047,0.64952],"shorts_000080_C08":[34.26805,6.04608,46.44447,46.44447,28.76129,47.36909,0.65199],"shorts_000319_C03":[24.63559,8.92558,30.71872,30.71872,19.68412,31.61189,0.64448],"shorts_000319_C08":[19.97529,5.93402,25.74316,25.74316,14.40623,27.63856,0.68023]},{"clothsweep_023":[20.82633,1.88919,32.2864,36.49876,21.18141,32.2415,1.87295],"clothsweep_028":[49.8269,3.48131,88.54817,100.58301,68.15849,91.30986,5.33451],"clothsweep_033":[15.37072,2.26182,22.0773,30.9723,14.63113,31.07758,2.12747],"clothsweep_038":[45.77239,3.74337,69.60725,99.26899,27.65779,106.12341,4.88158],"clothsweep_003":[15.35666,13.13019,16.65794,18.82717,11.1292,17.34208,0.9568],"clothsweep_008":[17.53987,15.28076,18.43317,20.82456,9.5574,21.30185,1.15304],"clothsweep_013":[3.77136,1.09792,4.88955,4.88955,1.71639,5.10724,0.4372],"clothsweep_018":[4.3924,1.2635,5.52495,5.52495,2.8777,5.64756,0.4705],"shirt_000122_C03":[46.41142,6.47349,56.74605,56.74605,31.22602,55.33275,4.50564],"shirt_000122_C08":[61.42953,5.36924,75.41547,75.41547,45.6725,75.29007,4.46549],"shirt_000489_C03":[55.83933,6.48491,67.82219,67.82219,43.20438,60.30688,4.91442],"shirt_000489_C08":[47.98623,4.90618,58.33445,58.33446,28.9443,59.63647,4.6629],"shorts_000080_C03":[40.80783,11.63819,52.94047,52.94047,32.9133,53.31325,2.18217],"shorts_000080_C08":[34.69049,6.10952,47.01979,47.01979,27.81964,48.63421,2.26786],"shorts_000319_C03":[26.19162,8.98877,32.89408,32.89408,20.56612,33.47711,1.84338],"shorts_000319_C08":[20.33755,6.01155,26.22522,26.22522,13.05455,28.65517,2.1712]}],"H2":[{"clothsweep_023":[653.25451,2.75647,1287.83142,1464.2533,1443.26587,731.2959,44.71452],"clothsweep_028":[901.05528,3.42875,1783.38,2028.25525,1980.98096,1299.33667,67.00214],"clothsweep_033":[730.19981,4.30914,1429.05725,2032.74023,1973.89612,1955.51428,94.76937],"clothsweep_038":[830.01304,4.76766,1632.00244,2325.70215,2245.93335,2400.44385,108.6974],"clothsweep_003":[188.59735,34.33656,535.59454,608.36548,598.09436,217.03088,14.89861],"clothsweep_008":[148.18294,19.6789,443.98038,503.7482,493.54037,209.68855,14.49106],"clothsweep_013":[53.80599,1.41199,97.56857,97.56856,84.59053,61.90551,1.48659],"clothsweep_018":[49.33973,2.39951,89.03183,89.03182,74.50428,62.34417,1.45847],"shirt_000122_C03":[28974.4072,26.71443,36574.29688,36574.30078,34172.85156,21135.76562,922.94519],"shirt_000122_C08":[32948.90213,33.59987,41589.92969,41589.9375,38761.34766,21708.90234,1131.41418],"shirt_000489_C03":[35979.7287,28.89733,44803.41016,44803.40625,42006.28516,23732.53516,1109.77576],"shirt_000489_C08":[39470.84427,34.40148,49152.08203,49152.08594,45607.23047,28909.08398,1434.73376],"shorts_000080_C03":[7700.4714,31.432,11027.72168,11027.72168,10368.02832,5661.97998,342.8522],"shorts_000080_C08":[8897.24445,37.90633,12761.05664,12761.05566,11919.88672,6462.5791,357.92499],"shorts_000319_C03":[8384.5005,33.16829,11902.00098,11902.00195,11259.09863,6642.61865,371.77261],"shorts_000319_C08":[10196.57421,37.91127,14505.31348,14505.3125,13506.60938,7972.47852,440.92252]},{"clothsweep_023":[5186.23257,2.98176,10292.35547,11593.9375,11424.8291,3924.88013,568.83215],"clothsweep_028":[5656.05497,3.59529,11183.86035,12616.1123,12435.83594,4484.67871,633.26782],"clothsweep_033":[4454.38004,4.57112,8719.86621,11768.79199,11436.46289,5588.54492,740.63019],"clothsweep_038":[4525.73633,4.98179,8883.81738,12082.10547,11733.34473,5685.90479,701.71216],"clothsweep_003":[2527.99749,36.40396,8041.51904,9079.27246,8922.82812,4161.15869,460.61133],"clothsweep_008":[2245.63336,22.31923,7196.33887,8125.90869,7998.23438,3660.60425,379.74796],"clothsweep_013":[3046.17858,1.54904,6130.21875,6130.21826,6105.51416,1223.99402,181.84286],"clothsweep_018":[2959.06234,2.47206,5959.25977,5959.25977,5940.58252,1067.24634,172.89532],"shirt_000122_C03":[42648.52524,42.29182,53410.77344,53410.77344,52305.21484,21389.94336,6515.81152],"shirt_000122_C08":[43706.77567,52.8576,54708.42578,54708.42969,53416.02344,22058.73633,6260.59277],"shirt_000489_C03":[44191.13159,46.27173,54602.625,54602.625,53418.61719,22649.92383,6919.08447],"shirt_000489_C08":[49121.21201,54.25375,60731.96484,60731.96875,59184.92969,25509.65234,6870.12744],"shorts_000080_C03":[20433.38966,50.48007,28811.13672,28811.13867,28397.48633,10968.48633,3499.24609],"shorts_000080_C08":[19559.82018,57.58874,27559.27734,27559.27539,27118.79883,11035.90039,2816.6394],"shorts_000319_C03":[20382.53784,49.30854,28525.58789,28525.58594,27986.38086,12324.69336,2440.23462],"shorts_000319_C08":[20877.96402,57.75015,29207.58789,29207.58594,28733.22852,10835.90234,2750.38696]}],"H3":[{"clothsweep_023":[24.41666,3.06044,38.2831,43.42203,28.61582,34.16342,1.05302],"clothsweep_028":[44.93348,4.12218,78.14874,88.80533,62.50109,90.8092,1.39891],"clothsweep_033":[13.56118,2.95337,18.3295,25.41294,5.93977,27.71737,1.05495],"clothsweep_038":[42.09315,3.64534,62.89221,89.36664,28.18244,93.0742,2.03459],"clothsweep_003":[18.76741,15.32521,20.41058,23.14313,17.96679,18.54571,0.34592],"clothsweep_008":[21.55993,18.29063,22.41467,25.42577,14.1688,25.95298,0.44071],"clothsweep_013":[4.08458,1.12401,4.98856,4.98856,1.8316,5.45639,0.17418],"clothsweep_018":[4.09935,1.61315,4.58596,4.58596,1.13231,5.40223,0.19414],"shirt_000122_C03":[39.1968,6.94067,47.4659,47.4659,23.50965,48.76263,0.96884],"shirt_000122_C08":[55.80479,5.17499,68.36097,68.36098,34.12937,69.66171,1.00218],"shirt_000489_C03":[41.55259,7.2481,49.77334,49.77334,27.11129,49.66575,0.98372],"shirt_000489_C08":[41.34465,4.56075,50.11722,50.11722,19.88666,54.90457,1.01906],"shorts_000080_C03":[37.73352,11.92896,48.33277,48.33277,30.77022,48.69213,0.6217],"shorts_000080_C08":[35.56084,5.57451,48.54424,48.54424,27.63035,50.91052,0.63565],"shorts_000319_C03":[25.02025,9.60799,31.05441,31.0544,19.19372,31.87345,0.62695],"shorts_000319_C08":[19.0085,5.81475,24.44247,24.44247,13.90736,26.27349,0.65872]},{"clothsweep_023":[23.11265,3.07915,35.23453,39.92505,22.81425,36.28837,2.47669],"clothsweep_028":[57.45352,4.14152,102.37233,116.31232,75.87099,117.39545,7.10249],"clothsweep_033":[16.12122,2.97996,23.0358,32.03887,11.44853,35.70457,3.02812],"clothsweep_038":[51.49974,3.67766,81.41586,115.92606,24.0281,146.01384,8.5067],"clothsweep_003":[18.90136,15.35762,20.80459,23.55328,18.82195,18.08973,0.8177],"clothsweep_008":[21.77287,18.33776,23.05427,26.10648,15.81899,25.41404,1.04871],"clothsweep_013":[4.48258,1.12725,5.76441,5.76441,1.88813,6.36639,0.45068],"clothsweep_018":[4.65415,1.61613,5.61754,5.61754,2.39377,6.01731,0.50003],"shirt_000122_C03":[57.7292,7.00947,70.88137,70.88137,39.13099,91.75945,6.38916],"shirt_000122_C08":[68.91896,5.26898,84.92001,84.92002,48.15588,107.85235,6.39784],"shirt_000489_C03":[60.28204,7.33475,73.1047,73.10469,39.75621,84.13056,6.62678],"shirt_000489_C08":[55.45937,4.66381,67.70117,67.70117,27.93435,84.48601,6.26232],"shorts_000080_C03":[37.51373,11.97603,47.9629,47.9629,28.10047,50.37292,2.69784],"shorts_000080_C08":[35.80756,5.644,48.89241,48.89241,25.52577,52.87073,2.64916],"shorts_000319_C03":[26.22907,9.65223,32.75003,32.75002,17.73074,34.54149,2.38039],"shorts_000319_C08":[20.35388,5.89677,26.36039,26.36039,12.20212,29.54213,2.51029]}],"H4":[{"clothsweep_023":[22.8039,2.22288,35.69089,40.46785,26.52048,33.31006,1.01712],"clothsweep_028":[46.23458,3.63047,81.56789,92.71705,67.47448,82.9642,1.78837],"clothsweep_033":[12.5487,2.607,17.01284,23.77996,4.99606,27.31404,0.95612],"clothsweep_038":[41.50774,3.4432,61.80553,88.05759,35.23222,89.40627,1.71886],"clothsweep_003":[15.5315,13.57305,16.57746,18.81399,14.02001,15.16852,0.35344],"clothsweep_008":[18.77176,17.00425,19.55897,22.14316,13.60059,20.09727,0.46983],"clothsweep_013":[3.34426,0.76753,4.34247,4.34247,0.89258,5.12715,0.16778],"clothsweep_018":[5.35676,1.54087,6.25262,6.25263,4.51705,5.1077,0.17698],"shirt_000122_C03":[40.44715,6.73913,49.10912,49.10912,22.90751,51.53193,0.993],"shirt_000122_C08":[54.21687,5.04245,66.52236,66.52237,36.43843,64.12294,0.98469],"shirt_000489_C03":[36.59243,6.60875,43.78461,43.78462,19.76459,44.93711,0.99115],"shirt_000489_C08":[41.61442,4.71309,50.44134,50.44134,21.13723,54.68966,1.03296],"shorts_000080_C03":[39.68427,12.33855,50.98329,50.98329,31.84495,51.10101,0.61267],"shorts_000080_C08":[36.29979,5.91497,49.3362,49.33621,28.6796,51.55302,0.6228],"shorts_000319_C03":[23.80094,9.76104,29.29489,29.29489,18.01296,31.23061,0.65091],"shorts_000319_C08":[19.51256,6.22933,24.90496,24.90495,13.7158,27.15397,0.68752]},{"clothsweep_023":[22.0526,2.24239,33.59053,38.02087,20.12267,35.3026,2.11782],"clothsweep_028":[56.58659,3.65362,101.44807,115.25149,79.8729,102.46667,7.6964],"clothsweep_033":[17.14001,2.6262,25.31119,35.51603,8.39531,49.36429,4.33982],"clothsweep_038":[47.95237,3.47743,73.91645,105.33369,21.48542,116.50337,6.86296],"clothsweep_003":[15.66724,13.62292,16.90721,19.13675,14.55749,14.9855,0.93707],"clothsweep_008":[19.14265,17.06786,20.62314,23.3268,15.46046,20.00984,1.17285],"clothsweep_013":[3.97334,0.77127,5.50338,5.50338,2.28474,5.70425,0.45066],"clothsweep_018":[6.19339,1.54523,7.7447,7.7447,5.96891,5.75968,0.49331],"shirt_000122_C03":[45.61917,6.76212,55.64812,55.64813,21.95984,59.49786,4.46923],"shirt_000122_C08":[58.67267,5.11741,72.13087,72.13089,39.42824,73.02397,5.35705],"shirt_000489_C03":[43.90673,6.64352,52.90478,52.90478,23.35181,57.0383,4.87625],"shirt_000489_C08":[48.79135,4.79061,59.38107,59.38107,26.61386,63.99915,4.49869],"shorts_000080_C03":[41.81279,12.3618,54.04128,54.04127,33.4085,55.11388,2.1816],"shorts_000080_C08":[36.47633,5.97151,49.62026,49.62026,28.74375,51.85985,2.35217],"shorts_000319_C03":[25.36763,9.78719,31.52284,31.52284,19.37905,33.23897,1.93256],"shorts_000319_C08":[19.98682,6.30022,25.60681,25.60681,12.47883,28.74691,2.22493]}],"H5":[{"clothsweep_023":[29.04907,2.49882,48.16967,54.69262,40.28271,39.80024,1.06654],"clothsweep_028":[43.77284,3.14289,77.52182,88.13654,59.43566,87.76797,1.35017],"clothsweep_033":[14.97294,2.78777,20.91134,29.23829,6.88407,33.69756,0.87747],"clothsweep_038":[39.83416,3.40281,59.1739,84.07101,35.11011,84.65399,1.02722],"clothsweep_003":[23.68736,18.902,25.87809,29.3125,25.26484,18.99707,0.39874],"clothsweep_008":[20.47211,17.1829,22.10688,25.02273,17.65396,21.23844,0.43907],"clothsweep_013":[4.01699,0.8464,5.48447,5.48447,0.94863,5.83154,0.15066],"clothsweep_018":[4.61113,1.27154,6.00814,6.00814,1.13668,6.40545,0.1867],"shirt_000122_C03":[38.0076,6.48772,46.06999,46.07,20.27619,47.71698,0.98645],"shirt_000122_C08":[58.3621,4.88886,71.6056,71.6056,41.36106,67.71837,0.99521],"shirt_000489_C03":[36.11463,6.63442,43.17113,43.17113,21.73717,43.37916,0.95851],"shirt_000489_C08":[37.72641,4.53425,45.60851,45.60851,17.57549,49.14366,1.0205],"shorts_000080_C03":[39.82148,11.92393,51.37386,51.37386,32.86972,52.05161,0.65033],"shorts_000080_C08":[36.36603,5.92336,49.4649,49.4649,30.06421,50.941,0.64057],"shorts_000319_C03":[24.23481,9.80019,29.79543,29.79542,19.34982,30.48837,0.63567],"shorts_000319_C08":[20.2997,6.11717,26.1098,26.1098,14.79622,28.29776,0.64973]},{"clothsweep_023":[28.93348,2.51593,47.53329,53.91986,38.6674,41.18219,1.87523],"clothsweep_028":[46.57953,3.16146,82.57623,93.81308,58.01865,91.91948,5.10719],"clothsweep_033":[17.32866,2.81725,24.92643,34.95281,12.69479,37.48459,2.04417],"clothsweep_038":[45.69936,3.43382,70.6496,100.5453,32.09872,107.81022,4.98729],"clothsweep_003":[24.0058,18.92323,26.74536,30.27582,26.43513,18.83254,0.88707],"clothsweep_008":[21.06848,17.22616,23.85536,26.97997,20.53061,21.1127,1.0946],"clothsweep_013":[4.47159,0.85073,6.3247,6.3247,1.38535,6.48465,0.44684],"clothsweep_018":[4.79649,1.27612,6.33155,6.33155,2.28059,6.57268,0.49326],"shirt_000122_C03":[45.89088,6.58303,56.01171,56.01172,26.2829,56.08686,4.1374],"shirt_000122_C08":[65.29302,5.0212,80.33675,80.33674,50.90068,77.88386,4.91506],"shirt_000489_C03":[47.27888,6.7406,57.06502,57.06502,34.63062,54.36412,4.57013],"shirt_000489_C08":[46.64615,4.71707,56.68476,56.68476,29.71202,58.97572,4.97636],"shorts_000080_C03":[40.54007,11.94763,52.37625,52.37625,33.07961,53.28796,2.10217],"shorts_000080_C08":[36.29626,5.98014,49.34467,49.34467,28.48591,51.39341,2.38372],"shorts_000319_C03":[25.51018,9.82686,31.58694,31.58694,20.88767,31.40653,1.67796],"shorts_000319_C08":[20.94487,6.17776,27.01052,27.01052,14.74949,28.58352,2.07938]}]};const hmeta=null;
+const hlabels={F1:'F1 · 拓扑',H2:'H2 · 重力与惯性',H3:'H3 · 碰撞预测',H4:'H4 · 弹性参考态',H5:'H5 · 本构 MoE'};
+const hmetrics=['全程位置','前 16 帧位置','第 61 帧起位置','后段布料位置','后段布料质心','后段去质心形状','后段边长 MAE'];
+let hpick=['left','right'].map((p,i)=>Object.hasOwn(hlabels,qs.get(p))?qs.get(p):i?'H5':'F1'),hmetric=norm(parseInt(qs.get('metric'))||0,0,6),hmode=qs.get('eval')==='raw'?1:0;
+if(hpick[0]===hpick[1])hpick[1]=hpick[0]==='F1'?'H5':'F1';
+function hvalue(k,m=hmetric,mode=hmode){return hpick.map(a=>hreal[a][mode][k.name][m])}
+['hla','hra'].forEach((id,i)=>{
+ for(let a of Object.keys(hlabels))$(id).add(new Option(hlabels[a],a));
+ $(id).onchange=()=>{let x=$(id).value;if(x===hpick[1-i])hpick[1-i]=hpick[i];hpick[i]=x;initial=ds?pos+1:initial;selectGroup('h')}
+});
+$('hshare').onclick=async()=>{updateUrl();try{await navigator.clipboard.writeText(location.href);$('hshare').textContent='已复制';setTimeout(()=>$('hshare').textContent='复制当前帧',1000)}catch{prompt('复制链接',location.href)}};
+$('hfollow').onchange=()=>render?.();
+function hprep(){
+ $('hla').value=hpick[0];$('hra').value=hpick[1];$('hfollowtag').hidden=!hmeta;
+ const a=hpick[1]==='F1'?hpick[0]:hpick[1];
+ $('htoarch').href=a.toLowerCase()+'.html#architecture';$('htoarch').textContent=a+' 架构 ↗';
+ $('htodrop').href='drop80.html?case=038&frame=50&left='+hpick[0]+'&right='+hpick[1];
+ if(!hmeta&&mode===1){mode=0;$('mode').value=0}
+ const names=hpick.map(x=>hlabels[x]);
+ details.h={names,intro:hmeta?'80k EMA · XPBD + SDF。逐帧数值只统计布料。勾选「各栏跟随」可在大幅漂移后看清形状。':'16 条布料测试轨迹。播放器仅展示真值，H 系列预测坐标尚未导出。图表来自 80k EMA 独立评测。',
+ cap:'同条件评测 · XPBD · mm',stats:['ClothSweep · 8 条',hmean(1),'SIM1 · 8 条',hmean(0)],note:'按轨迹等权平均，统计所有动态粒子。上方逐帧读数只统计布料。',basis:'GPU BF16 · NFE 2 · seed 0'};
+ function hmean(kind){return hpick.map(a=>(baseItems.filter(k=>+k.name.startsWith('clothsweep')===kind).reduce((tot,k)=>tot+hreal[a][0][k.name][0],0)/8).toFixed(2)).join(' → ')}
+ for(const k of baseItems)items.push({...k,stack:'h',gtOnly:!hmeta,harms:hmeta?[...hpick]:null,file:k.file+'-cloth-'+(hmeta?hpick.join('-'):'gt'),bytes:k.bytes+(hmeta?hpick.reduce((t,a)=>t+hmeta[k.name][a].bytes,0):0)})
+}
+function hsummary(k){
+ const labels=hpick.map(a=>hlabels[a]),pair=(v)=>'<div class="hvals"><span>'+v[0].toFixed(2)+'</span><span>'+v[1].toFixed(2)+'</span></div>';
+ const values=(i)=>hvalue(k,i),scale=Math.max(.001,...values(1),...values(2));
+ const paint=(v,m)=>'<div class="hbars">'+v.map((x,i)=>'<div><i style="width:'+Math.min(100,100*x/m)+'%"></i></div>').join('')+'</div>';
+ if(!hmeta)$('hside').innerHTML='<div class="hshead"><strong>分段位置误差 · mm</strong><span>'+(hmode?'原始输出':'XPBD + SDF')+'</span></div><div class="hsline"><b>全部动态粒子</b><div class="hvals"><span>'+hpick[0]+'</span><span>'+hpick[1]+'</span></div></div>'+
+ [1,2].map(i=>'<div class="hsline"><span>'+hmetrics[i]+'</span>'+pair(values(i))+'</div>'+paint(values(i),scale)).join('')+
+ '<div class="hsline hslate"><b>布料 · 第 61 帧起</b><div class="hvals"><span>'+hpick[0]+'</span><span>'+hpick[1]+'</span></div></div>'+
+ [3,4,5,6].map(i=>'<div class="hsline"><span>'+hmetrics[i].replace('后段','')+'</span>'+pair(values(i))+'</div>').join('')+'<div class="hsnote">图表为区间均值，不随播放帧变化。<br>当前真值位于 <span id="phase"></span></div>';
+ const pre='<div class="hshead"><strong>逐条对比 · mm</strong><div class="flex"><select id="heval" aria-label="评测物理投影"><option value="0">XPBD + SDF</option><option value="1">原始输出</option></select><select id="hmetric" aria-label="逐条对比指标">'+hmetrics.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')+'</select></div></div>';
+ const cards=[1,0].map((kind,j)=>{
+  const rows=baseItems.filter(r=>+r.name.startsWith('clothsweep')===kind),mx=Math.max(.001,...rows.flatMap(r=>hvalue(r))),pairavg=[0,1].map(i=>rows.reduce((s,r)=>s+hvalue(r)[i],0)/rows.length),wins=rows.filter(r=>hvalue(r)[1]<hvalue(r)[0]).length;
+  return '<div><div class="hsline"><strong>'+['ClothSweep','SIM1'][j]+'</strong><div class="hvals"><span>'+hpick[0]+'</span><span>'+hpick[1]+'</span></div></div><div class="hsline"><span>'+hpick[1]+' 更低 '+wins+' / 8</span>'+pair(pairavg)+'</div>'+rows.map(r=>{
+   const label=r.label+' '+r.name.replace(/^clothsweep_/,'').replace(/^(shirt|shorts)_0*/,'');
+   return '<button class="hsline" data-hscene="'+r.name+'" aria-pressed="'+(r.name===k.name)+'"><span>'+label+'</span>'+paint(hvalue(r),mx)+pair(hvalue(r))+'</button>'}).join('')+'</div>'}).join('');
+ $('htable').innerHTML=pre+'<div class="hsnote">点击轨迹切换场景。两类场景分别按本组最大值定标。位置统计所有动态粒子，后段从第 61 帧开始。形状误差为去质心后的 RMSE。'+(hmeta?'回放固定开启 XPBD，表格可独立切换。':'')+'</div><div class="hgrid">'+cards+'</div>';
+ $('heval').value=hmode;$('hmetric').value=hmetric;
+ for(const id of ['heval','hmetric'])$(id).onchange=()=>{hmode=+$('heval').value;hmetric=+$('hmetric').value;hsummary(k);updateUrl();if(ds&&ds.gtOnly)go(pos+1)};
+ for(const b of $('htable').querySelectorAll('button'))b.onclick=()=>{$('scene').value=b.dataset.hscene;$('scene').onchange({target:$('scene')});$('hcontrols').scrollIntoView({block:'start'})};
+}
+
 function markTabs(g){
  for(const n of tabs){$(n).classList.toggle('on',g===n);$(n).setAttribute('aria-pressed',String(g===n))}
+ $('hintro').hidden=g==='h';$('hcontrols').hidden=$('htable').hidden=g!=='h';$('hside').hidden=g!=='h'||!!hmeta; $('simulation').classList.toggle('hgtonly',g==='h'&&!hmeta);world.setAttribute('aria-label',g==='h'&&!hmeta?'布料真值网格':'三组同步布料网格');
 }
 function updateUrl(){
  const compareLinks=document.querySelectorAll('.seriesLink,.compareLink');
@@ -515,15 +594,17 @@ function updateUrl(){
  const args=new URLSearchParams();args.set('tab',group);
  if(group==='videos')args.set('clip',clips[now].id);
  else{args.set('scene',desired);if(pairNames[group])args.set('model',chosen[group])}
+ if(group==='h'){args.set('left',hpick[0]);args.set('right',hpick[1]);args.set('frame',ds?.name===desired&&ds?.stack==='h'?pos+1:initial);if(hmode)args.set('eval','raw');args.set('metric',hmetric)}
  try{history.replaceState(null,'',location.pathname+'?'+args)}catch{}
 }
 function prepareGroup(g){
  markTabs(g);
  $('simulation').hidden=false;$('movies').hidden=true;
  if(movie.hasAttribute('src')){movie.pause();movie.removeAttribute('src');movie.load()}
- $('pairs').hidden=g==='loss';$('pair').hidden=!pairNames[g];
+ $('pairs').hidden=g==='loss'||g==='h';$('pair').hidden=!pairNames[g];
  $('toMovie').textContent=g==='xpbd'?'播放专题':'播放四栏视频';
  items.splice(baseN);
+ $('mode').options[1].disabled=g==='h'&&!hmeta;if(g==='h'){hprep();return}
  if(!pairNames[g])return;
  const pick=chosen[g],xp=g==='xpbd',names=pairNames[g][pick],scores=groupStats[g][pick];
  $('pair').replaceChildren();
@@ -544,6 +625,7 @@ function prepareGroup(g){
 }
 async function trackPacket(k,part,signal){
  const f=k.prefix+'-'+part;
+ if(k.harms&&part!=='m')return Promise.all([payload(f,signal),...k.harms.map(a=>payload('hs/'+a+'-'+f,signal))]);
  if(!k.compare)return payload(f,signal);
  const [orig,extra]=await Promise.all([payload(f,signal),payload('x/'+f,signal)]);
  const xp=k.compare==='xpbd',arm=k.model;
@@ -632,6 +714,7 @@ function initView(){
  if(!tabs.includes(g))g='loss';
  if(pairNames[g]&&Object.hasOwn(pairNames[g],qs.get('model')))chosen[g]=qs.get('model');
  if(baseItems.some(k=>k.name===qs.get('scene')))desired=qs.get('scene');
+ if(g==='h'){if(!qs.has('scene')&&hpick.includes('H5'))desired='clothsweep_023';initial=Math.max(1,Number(qs.get('frame'))||64);}
  selectGroup(g);
 }
 initView();
