@@ -85,9 +85,34 @@ details{max-width:970px}summary{font-weight:bold;color:var(--ink);cursor:pointer
 @media(max-width:1050px){.tabs{width:100%;justify-content:space-between}.tabs button,.compareLink{padding:10px 7px}}
 @media(max-width:815px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs #topo{grid-column:auto}.compareLink,.tabs button,.tabs #videos{padding:9px 0;text-align:center;font-size:13px;white-space:nowrap}.tabs b{display:none}}
 @media(max-width:370px){.tabs button,.tabs #videos,.compareLink{font-size:12px}}
-h1 .dropLink{font:700 14px/1.5 var(--mo);display:inline-block;vertical-align:middle;letter-spacing:0;margin-left:12px;background:#e0eee9;border:1px solid #bcd7ce;color:#0a6356;text-decoration:none;padding:4px 9px;border-radius:7px}h1 .dropLink:hover{background:#cce9df}@media(max-width:360px){h1 .dropLink{font-size:12px;margin-left:6px;padding:4px 6px}}@media(max-width:400px){h1 .dropLink{padding:4px 6px;margin-left:6px;font-size:12px}}@media(max-width:330px){h1 .dropLink{padding:3px 4px;margin-left:4px;font-size:11px}}</style></head><body><main>
+h1 .dropLink{font:700 14px/1.5 var(--mo);display:inline-block;vertical-align:middle;letter-spacing:0;margin-left:12px;background:#e0eee9;border:1px solid #bcd7ce;color:#0a6356;text-decoration:none;padding:4px 9px;border-radius:7px}h1 .dropLink:hover{background:#cce9df}@media(max-width:360px){h1 .dropLink{font-size:12px;margin-left:6px;padding:4px 6px}}@media(max-width:400px){h1 .dropLink{padding:4px 6px;margin-left:6px;font-size:12px}}@media(max-width:330px){h1 .dropLink{padding:3px 4px;margin-left:4px;font-size:11px}}
+.hband,.hmodels,.hroutes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hband{justify-content:space-between;margin:10px 0 14px;padding:8px 12px;border-radius:10px;border:1px solid #ccdedb;background:#eef4f1;font:600 14px/1.5 system-ui,"Microsoft YaHei UI",sans-serif}
+.hmodels>b{color:#536e70;padding:0 8px 0 2px}
+.hband .hmodels a,.hband .hmodels button,.hroutes a{font:inherit;text-decoration:none;border-radius:6px;background:transparent;color:#16514b;border:1px solid transparent;padding:5px 9px;white-space:nowrap;min-height:0;cursor:pointer;height:auto;margin:0}
+.hband .hmodels a:hover,.hband .hmodels button:hover,.hroutes a:hover{background:#dce9e5;color:#153139}
+.hband .hmodels .current,.hband .hmodels [aria-pressed=true]{background:#126b5b;color:#fff}
+.hmodels strong{font-family:ui-monospace,monospace}
+.hroutes a{font-size:14px;background:#fff;border:1px solid #c9dcd5}
+.hpreview iframe{display:block;width:100%;border:none;height:clamp(280px,41vw,660px);background:#fff}
+.hpreview h2 span{color:#4c696d;font-size:.81em}
+.hpreview p{margin:6px 0 10px}
+html.embed,html.embed body{background:white;margin:0;padding:0;overflow:hidden}
+html.embed body>main{max-width:none;width:100%;padding:0;margin:0;display:block}
+html.embed main>*:not(section.box:first-of-type){display:none!important}
+html.embed main>section.box:first-of-type{margin:0}
+@media(max-width:700px){
+.hband{padding:6px;gap:4px;font-size:12px}
+.hmodels{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:2px}
+.hband .hmodels a,.hband .hmodels button{padding:6px 4px;text-align:center}
+.hmodels>b{display:none}.hroutes{width:100%;gap:3px}.hroutes a{flex:1;padding:5px;font-size:12px;text-align:center}
+}
+
+.hband .hmodels a.current strong,.hband .hmodels button[aria-pressed=true] strong{color:#fff}.hband .hmodels a.current:hover{color:#fff;background:#0d5b4d}
+</style></head><body><main>
 <header><div><div class="kicker">CONPHYS V3　/　GPWM　/　NFE 2</div><h1>布料长程回放<a class="dropLink" href="drop80.html">Drop80 ↗</a><a class="dropLink" href="hinge/index.html">铰链 ↗</a></h1></div>
 <div class="tabs"><a class="compareLink" href="baselines.html">四组基线 ↗</a><button id="topo"><b>01</b>拓扑交叉注意力</button><button id="loss"><b>02</b>拉伸损失</button><button id="gpwm"><b>03</b>GPWM 对照</button><button id="xpbd"><b>04</b>XPBD 开关</button><button id="videos">▶ 视频库 · 18</button></div></header>
+<div class="hband"><div class="hmodels"><b>架构与回放</b><a href="h2.html" class=""><strong>H2</strong> <span>重力与惯性</span></a><a href="h3.html" class=""><strong>H3</strong> <span>碰撞预测</span></a><a href="h4.html" class=""><strong>H4</strong> <span>弹性参考态</span></a><a href="h5.html" class=""><strong>H5</strong> <span>本构 MoE</span></a></div><div class="hroutes"><a href="drop80.html?case=038&frame=50&right=H5">同步对比 ↗</a></div></div>
 <section id="movies" hidden aria-label="实验视频库">
 <div class="row vintro"><p><a href="hinge/index.html">铰链 · 9 条开门视频 ↗</a>　<a href="drop80.html">Drop80 · 16 条碰撞与下落视频 ↗</a>　<a class="seriesLink" href="baselines.html">F1 / F5 / F6-soft / F7 结构与视频 ↗</a>　16 条四栏同步回放，另有 2 段上衣与短裤专题。GPWM 使用本地复现权重，已适配夹爪位姿。</p><label><input type="checkbox" id="autonext" checked>连续播放</label></div>
 <div class="movieGrid">
