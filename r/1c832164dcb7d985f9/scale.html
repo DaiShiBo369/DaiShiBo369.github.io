@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>V3 长训对照 · 回弹与穿模</title>
+<style>
+*{box-sizing:border-box}body{color:#172f35;background:#f5f6f3;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;margin:0}main{max-width:1740px;margin:auto;padding:24px 3vw 48px}header,.row,nav,.ctrl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #ccd8d5;padding-bottom:16px}h1{font-size:clamp(25px,2.4vw,38px);letter-spacing:-.04em;margin:2px 0}h2{font-size:18px;margin:0}small,.meta,summary{color:#506b70;font-size:13px}b,strong{font-weight:700}.tag{font:bold 12px ui-monospace,monospace;letter-spacing:2px;color:#107568}button,select,a{font:inherit;font-weight:600;background:white;color:inherit;border-radius:7px;border:1px solid #ccd9d8;padding:6px 13px;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#0c7365}button.on,#play{background:#0b685e;color:white;border-color:#0b685e}nav{gap:6px;margin:18px 0}nav span{margin-left:14px;color:#54686b;font-size:13px}nav span:first-child{margin:0}
+#note{background:#e6efea;padding:11px 16px;border-left:4px solid #0e7569;margin:0 0 16px;border-radius:3px}
+.box{border:1px solid #cedcd8;border-radius:12px;background:white;overflow:hidden;margin:0 0 16px}.panels{display:grid;grid-template-columns:repeat(5,1fr)}article{min-width:0;border-right:1px solid #dce5e1}article:last-child{border:0}.head{padding:12px 14px 9px}.head strong{font-size:clamp(14px,1.32vw,22px)}.head small,.cell small{display:block}.scene{width:100%;height:auto;display:block;background:#edf3f1}.cell{padding:9px 14px;border-top:1px solid #e3eae7;font-size:14px}.cell b{font:700 17px ui-monospace,monospace}#time{font:600 14px monospace;min-width:124px}input{accent-color:#087568}.ctrl{border-top:1px solid #d8e3df;padding:14px 15px;gap:8px}.ctrl input[type=range]{min-width:120px;flex:1}.ctrl button{min-width:36px}#play{min-width:82px}.pad{padding:15px 18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chart{width:100%;height:175px;cursor:crosshair;display:block}.name{display:flex;align-items:center;gap:7px}.key{width:11px;height:11px;display:inline-block;border-radius:50%}.keys{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;margin:10px 0 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #e0e9e5}th{font-size:13px;color:#527074}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:bold}p{margin:9px 0}#msg{padding:20px}#marks{color:#ad223a}#total{margin:4px 0 14px}#total b{color:#146e62}
+@media(max-width:900px){.panels{grid-template-columns:repeat(5,minmax(180px,1fr));overflow:auto}.pair{grid-template-columns:1fr}.ctrl{gap:5px}.ctrl input[type=range]{order:8;flex-basis:100%}main{padding:16px 12px}.head{padding:8px}.cell{padding:6px 8px}nav span{display:none}button,select,a{padding:6px 9px;font-size:14px}.pad{padding:11px}.keys{gap:7px}#time{min-width:auto}}
+</style></head><body><main>
+<header><div><div class="tag">CONPHYS  /  SCALE STUDY &nbsp; 01</div><h1>V3 长训对照 · 回弹与穿模</h1><div class="meta">旧版 ConPhys 200 测试集　·　6 条同场景回放　·　EMA + XPBD　·　CPU FP32　·　30 Hz</div></div>
+<div class="row"><a href="index.html">布料回放</a><a href="drop80.html">Drop80</a><button id="copy">复制当前帧链接</button></div></header>
+<nav id="tabs"></nav><section id="note"></section><div id="msg">正在读取同一轨迹的五组网格…</div>
+<div class="box" id="viewer" hidden><div class="panels" id="panels"></div>
+<div class="ctrl"><button id="play">▶ 播放</button><button id="prev" aria-label="上一张">‹</button><button id="next" aria-label="下一张">›</button><span id="time"></span>
+<input aria-label="回放时间" type="range" min="0" id="bar"><select aria-label="回放速度" id="speed"><option value=".25">¼ 倍速</option><option selected value=".5">½ 倍速</option><option value="1">原速</option></select>
+<label id="marks"><input id="cross" type="checkbox" checked> 穿边交点</label><button id="keyframe">关键帧</button></div></div>
+<div class="box pad"><div class="row"><h2>逐帧诊断</h2><small>曲线保留全部采样点，点击可跳至最近渲染帧。浅灰色区为输入。</small></div>
+<div class="keys" id="keys"></div><div class="pair"><div><h4 id="c0"></h4><canvas class="chart" id="a"></canvas></div><div><h4 id="c1"></h4><canvas class="chart" id="b"></canvas></div></div></div>
+<div class="box pad"><h2>本条轨迹汇总</h2><div class="scroll"><table id="table"></table></div><div class="meta" id="def"></div></div>
+<div class="box pad"><h2>六条轨迹的平均逐点 L2 · mm</h2><p id="total">新数据 V3 从 80k 到 160k，六条位置误差均下降。<b>弹性方块触地更近，拖布过枕头仍未完成。</b></p><div class="scroll"><table id="summary"></table></div>
+<details><summary>权重、采样与比较范围</summary><p>旧数据两组均用旧版 ConPhys 200 的 158 条训练轨迹，GPWM 为带连杆位姿的本地复现。新数据两组均用 31,503 条轨迹，80k 和 160k 分别取各自训练调度的终点。四组权重均为 EMA。这里没有使用新数据 GPWM。</p>
+<p>全部输入相同的前 4 帧、相同控制，按旧版 30 Hz 直接回放。NFE 2，步幅 16，seed 0，统一使用旧版 XPBD 的刚体拟合、地面与物体间接触、布料和弹性约束。使用各模型原有位移归一化，新模型对应 body_drop 和 cloth_pull。新训练集自由落体为 120 Hz、拖布为 30 Hz。这里考察跨数据迁移，数据规模、场景和时间步长都有变化。</p>
+<p>网格使用仿真器原三角面，五列共享相机与比例，无额外平滑。帧号从 0 开始。渲染在碰撞附近加密，曲线和汇总使用逐帧原坐标。L2 只统计第 4 帧起全场景的预测。CPU 使用等价的 PyTorch 最远点采样替代 GPU 专用内核，随机数和精度与 GPU 有差异。此页独立于新版 7,779 条 GPU 评测。</p></details></div>
+</main><script>
+const $=id=>document.getElementById(id),names=['GT','GPWM 80k','V3 80k','V3 80k','V3 160k'],sub=['仿真真值','旧数据 · 本地复现','旧数据 · 158 条','新数据 · 31,503 条','新数据 · 31,503 条'],colors=['#102f36','#94642a','#3967b6','#8555b2','#047a6b'];
+const sets=[{"title": "方块 #013", "frame": 7, "id": "drop80_013", "path": "replay-drop80_013-5841af6a.bin", "note": "<b>撞击后 67 ms</b>　看第 5 帧到第 7 帧。真值向上弹起 25.1 mm。新 V3 160k 在第 5 帧离地仅 0.83 mm，但中心还在下降，随后回升也很弱。", "avg": [0.0, 65.897, 66.498, 86.744, 78.024]}, {"title": "方块 #018", "frame": 8, "id": "drop80_018", "path": "replay-drop80_018-c8f7fbf8.bin", "note": "<b>换一条自由落体</b>　新 V3 160k 首次回升 6.6 mm，接近真值 7.9 mm。末段中心却比真值高约 28 mm，静止位置仍不对。", "avg": [0.0, 37.1, 27.476, 33.264, 28.862]}, {"title": "方块与杯 #038", "frame": 48, "id": "drop80_038", "path": "replay-drop80_038-b6e77d23.bin", "note": "<b>碰撞后的分离</b>　全场景 L2 包含杯子和方块，下方两张曲线只跟踪弹性方块。注意杯子的姿态和两物体之间的间距。", "avg": [0.0, 56.872, 44.217, 64.884, 48.469]}, {"title": "拖布过枕头 #038", "frame": 100, "id": "clothsweep_038", "path": "replay-clothsweep_038-9de404cc.bin", "note": "<b>零穿边的反例</b>　真值布料中心最终移动 391 mm，新 V3 160k 仅移动约 4 mm。旧模型跟上了拖拽，红色交点显示布边穿过了枕头。", "avg": [0.0, 41.015, 37.85, 193.034, 192.918]}, {"title": "拖布过杯 #023", "frame": 120, "id": "clothsweep_023", "path": "replay-clothsweep_023-91e2f948.bin", "note": "<b>动作幅度有所恢复</b>　新 V3 80k → 160k 的布料中心位移从 7 增至 194 mm，仍低于真值 613 mm。160k 也发生了穿边。", "avg": [0.0, 23.441, 25.833, 325.064, 269.652]}, {"title": "拖布过枕头 #033", "frame": 98, "id": "clothsweep_033", "path": "replay-clothsweep_033-a324283e.bin", "note": "<b>另一条枕头轨迹</b>　旧 GPWM 和旧 V3 都跟随了拖拽，但与枕头相交。两组新 V3 的中心移动都不到 10 mm。", "avg": [0.0, 15.749, 16.593, 188.175, 186.852]}];
+let data,buf,scene=-1,j=0,timer=null,token=0,cloth=false,series,fields;
+const names2=['真值','旧 GPWM 80k','旧 V3 80k','新 V3 80k','新 V3 160k'],fmt=x=>x.toFixed(1),lab=i=>'<span class="name"><i class="key" style="background:'+colors[i]+'"></i>'+names2[i]+'</span>';
+$('tabs').innerHTML=sets.map((s,i)=>(i===0?'<span>Drop80</span>':i===3?'<span>ClothSweep</span>':'')+'<button data-i="'+i+'">'+s.title+'</button>').join('');
+$('keys').innerHTML=names.map((_,i)=>lab(i)).join('');
+function row(a,head=false){const e=head?'th':'td';return '<tr>'+a.map(x=>'<'+e+'>'+x+'</'+e+'>').join('')+'</tr>'}
+$('summary').innerHTML=row(['场景',...names2.slice(1),'新 160k − 新 80k'],true)+sets.map((s,i)=>row(['<button data-i="'+i+'">'+s.title+'</button>',...s.avg.slice(1).map(x=>x.toFixed(2)),(s.avg[4]-s.avg[3]).toFixed(2)])).join('');
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openCase(+b.dataset.i));
+function pause(){clearTimeout(timer);timer=null;$('play').textContent='▶ 播放'}
+function closest(f){return data.frames.reduce((b,x,i)=>Math.abs(x-f)<Math.abs(data.frames[b]-f)?i:b,0)}
+async function openCase(i,frame){
+ pause();const ticket=++token,s=sets[i];scene=i;data=null;$('viewer').hidden=true;$('msg').hidden=false;
+ $('note').innerHTML=s.note;document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ try{let res=await fetch(s.path);if(!res.ok)throw Error(res.status);
+ const raw=new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+ if(ticket!==token)return;let end=raw.indexOf(10);data=JSON.parse(new TextDecoder().decode(raw.subarray(0,end)));buf=raw.subarray(end+1);
+ if(buf.length!==5*data.w*data.h*data.frames.length)throw Error('帧数异常');
+ series=data.series;cloth=i>=3;fields=cloth?['shift','cross']:['height','gap'];
+ $('panels').innerHTML=names.map((n,k)=>'<article><div class="head"><strong style="color:'+colors[k]+'">'+n+'</strong><small>'+sub[k]+'</small></div><canvas class="scene" id="p'+k+'" width="'+data.w+'" height="'+data.h+'"></canvas><div class="cell" id="v'+k+'"></div></article>').join('');
+ $('marks').hidden=!cloth;$('bar').max=data.frames.length-1;$('msg').hidden=true;$('viewer').hidden=false;
+ $('c0').textContent=cloth?'布料中心相对初始位置的距离 · mm':'方块中心高度 · mm';$('c1').textContent=cloth?'与障碍物相交的布料边数 · 条':'方块最低点离地间隙 · mm';
+ $('table').innerHTML=row(['模型','平均 L2 / mm',...(cloth?['末帧中心位移 / mm','穿边帧数 / 117','单帧最多穿边','累计边次']:['第 5 帧离地 / mm','首次回升 / mm','上行比动能 / J·kg⁻¹','末 10 帧中心高 / mm'])],true)+series.map((z,m)=>row([lab(m),m?z.avg.toFixed(2):'—',...(cloth?[fmt(z.shift.at(-1)),z.affected,z.peak,z.total.toLocaleString()]:[z.gap[5].toFixed(2),z.climb.toFixed(2),z.energy.toFixed(4),fmt(z.late)])])).join('');
+ $('def').textContent=cloth?'逐帧检测 10,561 条唯一布料网格边与当帧障碍物三角面的相交。每条边每帧至多计一次，红色标出首个交点，包含被遮挡处。中心取布料顶点均值。':'取弹性方块顶点均值作中心。每组在第 4–8 帧找最低中心高度，统计随后 4 帧内最大回升和最大向上速度的平方乘 ½。未触地时回升不代表撞地反弹。';
+ j=closest(frame??s.frame);show()
+ }catch(e){$('msg').textContent='读取失败，请刷新后重试。'+e;console.error(e)}
+}
+
+function panel(k){
+ const {w,h,frames,scale,origin,cam}=data,f=frames[j],z=series[k],ctx=$('p'+k).getContext('2d');
+ ctx.fillStyle='#eff4f2';ctx.fillRect(0,0,w,h);
+ const pt=(x,y,r)=>[(x*cam[0][0]+r*cam[2][0]-origin[0])*scale+w/2,(x*cam[0][1]+y*cam[1][1]+r*cam[2][1]-origin[1])*scale+h/2];
+ ctx.strokeStyle='#d8e4df';ctx.lineWidth=.75;ctx.beginPath();let step=cloth?.1:scene===2?.05:.02;
+ for(let n=-20;n<=20;n++){let b=step*n;ctx.moveTo(...pt(b,0,-2));ctx.lineTo(...pt(b,0,2));ctx.moveTo(...pt(-2,0,b));ctx.lineTo(...pt(2,0,b))}ctx.stroke();
+ if(!cloth){const [u,v]=z.floor[j];ctx.fillStyle='#264e493b';ctx.beginPath();ctx.ellipse(u,v,scale*.037,scale*.007,0,0,Math.PI*2);ctx.fill()}
+ let img=ctx.getImageData(0,0,w,h),p=img.data,base=(k*frames.length+j)*w*h;
+ for(let r=0;r<w*h;r++){let id=buf[base+r];if(!id)continue;let l=4*r;if((id&32)&&$('cross').checked){p[l]=248;p[l+1]=35;p[l+2]=65;continue}
+ let b=id&31;if(!b)continue;let a=((b-1)%12)/11;
+ const warm=b>12;p[l]=warm?102+147*a:12+60*a;p[l+1]=warm?53+129*a:68+120*a;p[l+2]=warm?14+80*a:77+99*a}
+ ctx.putImageData(img,0,0);
+ if(!cloth){let B=pt(0,0,0)[1];ctx.fillStyle='#66837b';ctx.fillRect(12,h-14,.02*scale,1.5);ctx.font='11px sans-serif';ctx.fillText('20 mm',12,h-19)}
+ $('v'+k).innerHTML=(cloth?'中心位移 <b>'+fmt(z.shift[f])+'</b> mm<small>穿边 '+z.cross[f]+' 条':'中心高 <b>'+fmt(z.height[f])+'</b> mm<small>离地 '+fmt(z.gap[f])+' mm')+(k?'　L2 '+fmt(z.mm[f]):'')+'</small>';
+}
+function chart(i){
+ const c=$(i?'b':'a'),key=fields[i],w=c.clientWidth,h=c.clientHeight,ctx=c.getContext('2d'),r=devicePixelRatio||1;
+ c.width=w*r;c.height=h*r;ctx.scale(r,r);let hi=Math.max(1,...series.flatMap(z=>z[key])),max=hi<10?Math.ceil(hi):Math.ceil(hi/10)*10;
+ let end=series[0].mm.length-1,x=t=>43+(w-62)*t/end,y=v=>h-27-(h-38)*v/max;
+ ctx.fillStyle='#f1f3f1';ctx.fillRect(x(0),9,x(3)-x(0),h-36);ctx.font='12px sans-serif';ctx.textAlign='right';
+ for(let a=0;a<=4;a++){const val=max*a/4;ctx.strokeStyle='#dfe7e4';ctx.beginPath();ctx.moveTo(43,y(val));ctx.lineTo(w-19,y(val));ctx.stroke();ctx.fillStyle='#516567';ctx.fillText(+val.toFixed(1),37,y(val)+4)}
+ ctx.textAlign='center';for(let t=0;t<=end;t+=end/4)ctx.fillText((t/30).toFixed(1)+'s',x(t),h-7)
+ series.forEach((z,k)=>{ctx.strokeStyle=colors[k];ctx.lineWidth=k==0||k==4?2.2:1.7;ctx.beginPath();z[key].forEach((v,t)=>ctx.lineTo(x(t),y(v)));ctx.stroke()});
+ let f=data.frames[j];ctx.lineWidth=1;ctx.strokeStyle='#153538';ctx.beginPath();ctx.moveTo(x(f),9);ctx.lineTo(x(f),h-27);ctx.stroke();
+ series.forEach((z,k)=>{ctx.fillStyle=colors[k];ctx.beginPath();ctx.arc(x(f),y(z[key][f]),3,0,Math.PI*2);ctx.fill()})
+ c.onclick=e=>{pause();j=closest(end*(e.offsetX-43)/(w-62));show()}
+}
+function show(){if(!data)return;let f=data.frames[j];$('bar').value=j;$('time').textContent='f '+f+' / '+data.frames.at(-1)+' · '+(f/30).toFixed(2)+' s';for(let k=0;k<5;k++)panel(k);chart(0);chart(1)}
+function tick(){if(j===data.frames.length-1){pause();return}timer=setTimeout(()=>{j++;show();tick()},1000*(data.frames[j+1]-data.frames[j])/30/+$('speed').value)}
+$('play').onclick=()=>{if(timer)return pause();if(j===data.frames.length-1){j=0;show()}$('play').textContent='Ⅱ 暂停';tick()};
+$('bar').oninput=e=>{pause();j=+e.target.value;show()};$('prev').onclick=()=>{pause();j=Math.max(0,j-1);show()};$('next').onclick=()=>{pause();j=Math.min(data.frames.length-1,j+1);show()};$('keyframe').onclick=()=>{pause();j=closest(sets[scene].frame);show()};$('cross').onchange=show;
+$('copy').onclick=async()=>{if(!data)return;let url=location.href.split('#')[0]+'#'+sets[scene].id+'-'+data.frames[j];try{await navigator.clipboard.writeText(url);$('copy').textContent='已复制';setTimeout(()=>$('copy').textContent='复制当前帧链接',1500)}catch(e){prompt('复制当前帧链接',url)}};
+addEventListener('resize',()=>{if(data){chart(0);chart(1)}});
+function route(){const [id,n]=location.hash.slice(1).split('-');openCase(Math.max(0,sets.findIndex(x=>x.id===id)),n?+n:undefined)}
+addEventListener('hashchange',route);route();
+</script></body></html>
