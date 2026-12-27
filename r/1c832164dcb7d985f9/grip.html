@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>拖布控制 · 从抓点到整块布</title>
+<style>
+*{box-sizing:border-box}body{color:#172f35;background:#f5f6f3;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;margin:0}main{max-width:1740px;margin:auto;padding:24px 3vw 48px}header,.row,nav,.ctrl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #ccd8d5;padding-bottom:16px}h1{font-size:clamp(25px,2.4vw,38px);letter-spacing:-.04em;margin:2px 0}h2{font-size:18px;margin:0}small,.meta,summary{color:#506b70;font-size:13px}b,strong{font-weight:700}.tag{font:bold 12px ui-monospace,monospace;letter-spacing:2px;color:#107568}button,select,a{font:inherit;font-weight:600;background:white;color:inherit;border-radius:7px;border:1px solid #ccd9d8;padding:6px 13px;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#0c7365}button.on,#play{background:#0b685e;color:white;border-color:#0b685e}nav{gap:6px;margin:18px 0}nav span{margin-left:14px;color:#54686b;font-size:13px}nav span:first-child{margin:0}
+#note{background:#e6efea;padding:11px 16px;border-left:4px solid #0e7569;margin:0 0 16px;border-radius:3px}
+.box{border:1px solid #cedcd8;border-radius:12px;background:white;overflow:hidden;margin:0 0 16px}.panels{display:grid;grid-template-columns:repeat(5,1fr)}article{min-width:0;border-right:1px solid #dce5e1}article:last-child{border:0}.head{padding:12px 14px 9px}.head strong{font-size:clamp(14px,1.32vw,22px)}.head small,.cell small{display:block}.scene{width:100%;height:auto;display:block;background:#edf3f1}.cell{padding:9px 14px;border-top:1px solid #e3eae7;font-size:14px}.cell b{font:700 17px ui-monospace,monospace}#time{font:600 14px monospace;min-width:124px}input{accent-color:#087568}.ctrl{border-top:1px solid #d8e3df;padding:14px 15px;gap:8px}.ctrl input[type=range]{min-width:120px;flex:1}.ctrl button{min-width:36px}#play{min-width:82px}.pad{padding:15px 18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chart{width:100%;height:175px;cursor:crosshair;display:block}.name{display:flex;align-items:center;gap:7px}.key{width:11px;height:11px;display:inline-block;border-radius:50%}.keys{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;margin:10px 0 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #e0e9e5}th{font-size:13px;color:#527074}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:bold}p{margin:9px 0}#msg{padding:20px}#marks{color:#ad223a}#total{margin:4px 0 14px}#total b{color:#146e62}
+@media(max-width:900px){.panels{grid-template-columns:repeat(5,minmax(180px,1fr));overflow:auto}.pair{grid-template-columns:1fr}.ctrl{gap:5px}.ctrl input[type=range]{order:8;flex-basis:100%}main{padding:16px 12px}.head{padding:8px}.cell{padding:6px 8px}nav span{display:none}button,select,a{padding:6px 9px;font-size:14px}.pad{padding:11px}.keys{gap:7px}#time{min-width:auto}}
+</style></head><body><main>
+<header><div><div class="tag">CONPHYS  /  SCALE STUDY &nbsp; 02</div><h1>拖布控制 · 从抓点到整块布</h1><div class="meta">四条补充轨迹与两组诊断　·　EMA + XPBD　·　CPU FP32　·　30 Hz</div></div>
+<div class="row"><a href="scale.html">长训对照</a><a href="index.html">布料回放</a><button id="copy">复制当前帧链接</button></div></header>
+<nav id="tabs"></nav><section id="note"></section><div id="msg">正在读取同一轨迹的五组网格…</div>
+<div class="box" id="viewer" hidden><div class="panels" id="panels"></div>
+<div class="ctrl"><button id="play">▶ 播放</button><button id="prev" aria-label="上一张">‹</button><button id="next" aria-label="下一张">›</button><span id="time"></span>
+<input aria-label="回放时间" type="range" min="0" id="bar"><select aria-label="回放速度" id="speed"><option value=".25">¼ 倍速</option><option selected value=".5">½ 倍速</option><option value="1">原速</option></select>
+<label><input id="grip" type="checkbox" checked> 抓点</label><label id="marks"><input id="cross" type="checkbox" checked> 穿边交点</label><button id="keyframe">关键帧</button></div><div class="meta" style="padding:0 16px 10px">黑白圆点为当前抓点，黄色圆环为真值抓点。红色标出布边与障碍物的交点。中心位移按布料顶点均值计算。</div></div>
+<div class="box pad"><div class="row"><h2>逐帧诊断</h2><small>曲线保留全部采样点，点击可跳至最近渲染帧。浅灰色区为输入。</small></div>
+<div class="keys" id="keys"></div><div class="pair"><div><h4 id="c0"></h4><canvas class="chart" id="a"></canvas></div><div><h4 id="c1"></h4><canvas class="chart" id="b"></canvas></div></div></div>
+<div class="box pad"><h2>本条轨迹汇总</h2><div class="scroll"><table id="table"></table></div><div class="meta" id="def"></div></div>
+<div class="box pad"><h2>怎样看这几组回放</h2><p>前两组固定旧版 #038 的几何和控制，使用新版 SDF 接触处理。重启组第 16–19 帧使用真值作历史，前 20 帧以真值占位，所有列统一从第 20 帧开始计分。重启会同时重置噪声序列与接触历史。换槽组仅对调两个物体的对象嵌入，物体位置不变。</p><p>其余四组沿用上页旧版 XPBD，统一比较旧数据 GPWM 和 V3、新数据 V3 两个终点。P21、P42 是新版留出，#018、#028 是旧版留出。四组都从第 4 帧开始计分。旧 GPWM 为本地复现，新数据 GPWM 未列入。旧版 #018 没有障碍物。</p>
+<p>五列共用同一相机和真实三角面，画面每隔约 4 帧取样，曲线保留所有帧。末帧中心位移表示从初始中心到当前中心的直线距离。邻边倍率取抓点相邻三角网格边的长度与初始长度之比，再取最大值。全部结果用 4 帧历史、16 帧预测、NFE 2。CPU 回放与正式 GPU 测试分别统计。</p></div>
+</main><script>
+const $=id=>document.getElementById(id),colors=['#102f36','#94642a','#3967b6','#8555b2','#047a6b'];
+const sets=[{"title": "启动与重启", "frame": 100, "id": "restart", "path": "grip-restart-0747bf7c.bin", "note": "<b>同一块布，从哪里开始预测？</b>　第 100 帧，新 V3 从头预测只移动 3.4 mm。给它第 16–19 帧的真实运动后，中心移动 356.4 mm。仅强制抓住一个点，邻边最长被拉到原长的 23 倍。"}, {"title": "种子与物体槽位", "frame": 100, "id": "repeat", "path": "grip-repeat-56b049d5.bin", "note": "<b>换噪声也没有完成动作。</b>　第 100 帧中心位移为 3.4、51.6、32.4 mm。互换物体的槽位嵌入后是 75.7 mm，仍远低于真值 391.9 mm。"}, {"title": "平地拖布 #018", "frame": 120, "id": "clothsweep_018", "path": "grip-clothsweep_018-ae3867fe.bin", "note": "<b>没有障碍物。</b>　新版 V3 能启动。160k 末帧中心位移 346.1 mm，超过真值 263.7 mm。检查布料是否继续滑动。"}, {"title": "越杯 #028", "frame": 120, "id": "clothsweep_028", "path": "grip-clothsweep_028-880f9016.bin", "note": "<b>换一只杯子。</b>　新 V3 从 80k 到 160k，末帧中心位移从 19.7 增至 186.6 mm，真值为 603.5 mm。"}, {"title": "P21 · 越障", "frame": 126, "id": "P21_v0_o0_R04", "path": "grip-P21_v0_o0_R04-e10554a8.bin", "note": "<b>换到新数据，旧模型也会停住。</b>　旧 V3 末帧中心位移仅 1.4 mm。新 V3 80k 为 209.0 mm，160k 为 298.7 mm，真值为 198.9 mm。"}, {"title": "P42 · 通道", "frame": 110, "id": "P42_v0_o1_R05", "path": "grip-P42_v0_o1_R05-e1f5ae8d.bin", "note": "<b>穿过通道。</b>　末帧中心位移为真值 364.5 mm、旧 V3 11.1 mm、新 V3 80k 208.0 mm、新 V3 160k 225.8 mm。"}];
+let data,buf,scene=-1,j=0,timer=null,token=0,cloth=true,series,fields,names,sub,names2;
+const fmt=x=>x.toFixed(1),lab=i=>'<span class="name"><i class="key" style="background:'+colors[i]+'"></i>'+names2[i]+'</span>';
+$('tabs').innerHTML=sets.map((s,i)=>(i===0?'<span>#038 诊断</span>':i===2?'<span>旧测试集</span>':i===4?'<span>新测试集</span>':'')+'<button data-i="'+i+'">'+s.title+'</button>').join('');
+function row(a,head=false){const e=head?'th':'td';return '<tr>'+a.map(x=>'<'+e+'>'+x+'</'+e+'>').join('')+'</tr>'}
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openCase(+b.dataset.i));
+function pause(){clearTimeout(timer);timer=null;$('play').textContent='▶ 播放'}
+function closest(f){return data.frames.reduce((b,x,i)=>Math.abs(x-f)<Math.abs(data.frames[b]-f)?i:b,0)}
+async function openCase(i,frame){
+ pause();const ticket=++token,s=sets[i];scene=i;data=null;$('viewer').hidden=true;$('msg').hidden=false;
+ $('note').innerHTML=s.note;document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ try{let res=await fetch(s.path);if(!res.ok)throw Error(res.status);
+ const raw=new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+ if(ticket!==token)return;let end=raw.indexOf(10);data=JSON.parse(new TextDecoder().decode(raw.subarray(0,end)));buf=raw.subarray(end+1);
+ if(buf.length!==5*data.w*data.h*data.frames.length)throw Error('帧数异常');
+ series=data.series;fields=['shift','grip'];
+ names=i==0?['GT','旧 V3 80k','新 V3 160k','拖动后重启','强制抓点']:i==1?['GT','种子 0','种子 1','种子 2','交换物体槽位']:['GT','GPWM 80k','V3 80k','V3 80k','V3 160k'];
+ sub=i==0?['仿真真值','从头预测','从头预测','新 160k · 帧 20 起','新 160k · 仅抓点']:i==1?['仿真真值','新 160k','新 160k','新 160k','新 160k · 种子 0']:['仿真真值','旧数据 · 本地复现','旧数据 · 158 条','新数据 · 31,503 条','新数据 · 31,503 条'];
+ names2=i<2?names:['真值','旧 GPWM 80k','旧 V3 80k','新 V3 80k','新 V3 160k'];
+ $('keys').innerHTML=names.map((_,i)=>lab(i)).join('');
+ $('panels').innerHTML=names.map((n,k)=>'<article><div class="head"><strong style="color:'+colors[k]+'">'+n+'</strong><small>'+sub[k]+'</small></div><canvas class="scene" id="p'+k+'" width="'+data.w+'" height="'+data.h+'"></canvas><div class="cell" id="v'+k+'"></div></article>').join('');
+ $('marks').hidden=!cloth;$('bar').max=data.frames.length-1;$('msg').hidden=true;$('viewer').hidden=false;
+ 
+ $('c0').textContent='布料中心位移 · mm';$('c1').textContent='抓点位移 · mm';
+ $('table').innerHTML=row(['模型','平均 L2 / mm','末帧中心位移 / mm','末帧抓点位移 / mm','抓点邻边最大倍率','相交帧数','最多相交边数'],true)+series.map((z,m)=>row([lab(m),m?z.avg.toFixed(2):'—',fmt(z.shift.at(-1)),fmt(z.grip.at(-1)),z.maxratio.toFixed(2)+' ×',i===2?'—':z.affected,i===2?'—':z.peak])).join('');
+ $('def').textContent='从帧 '+(i==0?20:4)+' 开始计分。L2 为全场景逐点平均。'+(i==0?'重启列前 20 帧使用真值。':'')+' 布料共 '+series[0].edges.toLocaleString()+' 条网格边。';
+ j=closest(frame??s.frame);show()
+ }catch(e){$('msg').textContent='读取失败，请刷新后重试。'+e;console.error(e)}
+}
+
+function panel(k){
+ const {w,h,frames,scale,origin,cam}=data,f=frames[j],z=series[k],ctx=$('p'+k).getContext('2d');
+ ctx.fillStyle='#eff4f2';ctx.fillRect(0,0,w,h);
+ const pt=(x,y,r)=>[(x*cam[0][0]+r*cam[2][0]-origin[0])*scale+w/2,(x*cam[0][1]+y*cam[1][1]+r*cam[2][1]-origin[1])*scale+h/2];
+ ctx.strokeStyle='#d8e4df';ctx.lineWidth=.75;ctx.beginPath();let step=cloth?.1:scene===2?.05:.02;
+ for(let n=-20;n<=20;n++){let b=step*n;ctx.moveTo(...pt(b,0,-2));ctx.lineTo(...pt(b,0,2));ctx.moveTo(...pt(-2,0,b));ctx.lineTo(...pt(2,0,b))}ctx.stroke();
+ if(!cloth){const [u,v]=z.floor[j];ctx.fillStyle='#264e493b';ctx.beginPath();ctx.ellipse(u,v,scale*.037,scale*.007,0,0,Math.PI*2);ctx.fill()}
+ let img=ctx.getImageData(0,0,w,h),p=img.data,base=(k*frames.length+j)*w*h;
+ for(let r=0;r<w*h;r++){let id=buf[base+r];if(!id)continue;let l=4*r;if((id&32)&&$('cross').checked){p[l]=248;p[l+1]=35;p[l+2]=65;continue}
+ let b=id&31;if(!b)continue;let a=((b-1)%12)/11;
+ const warm=b>12;p[l]=warm?102+147*a:12+60*a;p[l+1]=warm?53+129*a:68+120*a;p[l+2]=warm?14+80*a:77+99*a}
+ ctx.putImageData(img,0,0);
+ if($('grip').checked){
+ let [x,y]=series[0].pt[j],[u,v]=z.pt[j];ctx.strokeStyle='#c27e00';ctx.lineWidth=1.25;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.setLineDash([]);
+ for(let [a,b,r,color] of [[x,y,6,'#594513'],[x,y,5,'#ffda40'],[u,v,3.2,'#fff']]){ctx.beginPath();ctx.arc(a,b,r,0,2*Math.PI);ctx.lineWidth=1.7;ctx.strokeStyle=color;if(r<4){ctx.fillStyle='#192937';ctx.fill()}ctx.stroke()}
+ }
+ if(!cloth){let B=pt(0,0,0)[1];ctx.fillStyle='#66837b';ctx.fillRect(12,h-14,.02*scale,1.5);ctx.font='11px sans-serif';ctx.fillText('20 mm',12,h-19)}
+ $('v'+k).innerHTML=(cloth?'中心位移 <b>'+fmt(z.shift[f])+'</b> mm<small>穿边 '+z.cross[f]+' 条':'中心高 <b>'+fmt(z.height[f])+'</b> mm<small>离地 '+fmt(z.gap[f])+' mm')+(k?'　L2 '+fmt(z.mm[f]):'')+'</small>';
+}
+function chart(i){
+ const c=$(i?'b':'a'),key=fields[i],w=c.clientWidth,h=c.clientHeight,ctx=c.getContext('2d'),r=devicePixelRatio||1;
+ c.width=w*r;c.height=h*r;ctx.scale(r,r);let hi=Math.max(1,...series.flatMap(z=>z[key])),max=hi<10?Math.ceil(hi):Math.ceil(hi/10)*10;
+ let end=series[0].mm.length-1,x=t=>43+(w-62)*t/end,y=v=>h-27-(h-38)*v/max;
+ ctx.fillStyle='#f1f3f1';ctx.fillRect(x(0),9,x(scene===0?19:3)-x(0),h-36);ctx.font='12px sans-serif';ctx.textAlign='right';
+ for(let a=0;a<=4;a++){const val=max*a/4;ctx.strokeStyle='#dfe7e4';ctx.beginPath();ctx.moveTo(43,y(val));ctx.lineTo(w-19,y(val));ctx.stroke();ctx.fillStyle='#516567';ctx.fillText(+val.toFixed(1),37,y(val)+4)}
+ ctx.textAlign='center';for(let t=0;t<=end;t+=end/4)ctx.fillText((t/30).toFixed(1)+'s',x(t),h-7)
+ series.forEach((z,k)=>{ctx.strokeStyle=colors[k];ctx.lineWidth=k==0||k==4?2.2:1.7;ctx.beginPath();z[key].forEach((v,t)=>ctx.lineTo(x(t),y(v)));ctx.stroke()});
+ let f=data.frames[j];ctx.lineWidth=1;ctx.strokeStyle='#153538';ctx.beginPath();ctx.moveTo(x(f),9);ctx.lineTo(x(f),h-27);ctx.stroke();
+ series.forEach((z,k)=>{ctx.fillStyle=colors[k];ctx.beginPath();ctx.arc(x(f),y(z[key][f]),3,0,Math.PI*2);ctx.fill()})
+ c.onclick=e=>{pause();j=closest(end*(e.offsetX-43)/(w-62));show()}
+}
+function show(){if(!data)return;let f=data.frames[j];$('bar').value=j;$('time').textContent='f '+f+' / '+data.frames.at(-1)+' · '+(f/30).toFixed(2)+' s';for(let k=0;k<5;k++)panel(k);chart(0);chart(1)}
+function tick(){if(j===data.frames.length-1){pause();return}timer=setTimeout(()=>{j++;show();tick()},1000*(data.frames[j+1]-data.frames[j])/30/+$('speed').value)}
+$('play').onclick=()=>{if(timer)return pause();if(j===data.frames.length-1){j=0;show()}$('play').textContent='Ⅱ 暂停';tick()};
+$('bar').oninput=e=>{pause();j=+e.target.value;show()};$('prev').onclick=()=>{pause();j=Math.max(0,j-1);show()};$('next').onclick=()=>{pause();j=Math.min(data.frames.length-1,j+1);show()};$('keyframe').onclick=()=>{pause();j=closest(sets[scene].frame);show()};$('cross').onchange=show;$('grip').onchange=show;
+$('copy').onclick=async()=>{if(!data)return;let url=location.href.split('#')[0]+'#'+sets[scene].id+'-'+data.frames[j];try{await navigator.clipboard.writeText(url);$('copy').textContent='已复制';setTimeout(()=>$('copy').textContent='复制当前帧链接',1500)}catch(e){prompt('复制当前帧链接',url)}};
+addEventListener('resize',()=>{if(data){chart(0);chart(1)}});
+function route(){const [id,n]=location.hash.slice(1).split('-');openCase(Math.max(0,sets.findIndex(x=>x.id===id)),n?+n:undefined)}
+addEventListener('hashchange',route);route();
+</script></body></html>
