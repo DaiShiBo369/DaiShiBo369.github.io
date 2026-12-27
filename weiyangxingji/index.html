@@ -7,10 +7,19 @@
 <meta name="description" content="和未小羊一起探索清华园，挑战十二个专业方向的八学期课程卡牌战斗。">
 <script>
 if(location.pathname==='/weiyangxingji'){let base=document.createElement('base');base.href=location.pathname+'/';document.head.appendChild(base)}
-document.documentElement.classList.toggle('phone19',matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&Math.min(innerWidth,innerHeight)<=900&&(!matchMedia('(pointer:fine)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)))
+// Touch capability and short laptop windows do not imply phone controls.
+(()=>{
+ const ua=navigator.userAgent, platform=navigator.userAgentData?.platform||navigator.platform||''
+ const windows=/Windows NT|Win64|WOW64/i.test(ua)||(/^Win/i.test(platform) && !/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua))
+ const ipad=/iPad/.test(ua)||(/^Mac/.test(platform)&&navigator.maxTouchPoints>1&&!windows)
+ const handheld=/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua)||navigator.userAgentData?.mobile===true
+ const desktop=windows||/^Mac|^Linux (x86|i686)|CrOS/i.test(platform)
+ const touch=matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0
+ document.documentElement.classList.toggle('phone19',!windows&&(handheld||ipad||(!desktop&&touch)))
+})()
 </script>
 <link rel="preload" href="v19/desktop20.js" as="script">
-<title>未央行纪 · 八学期的星环试炼　19.1</title>
+<title>未央行纪 · 八学期的星环试炼　19.2</title>
 <style>:root{--u20:1px;--step20:1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#14374b;color:#fff9e8;overflow:hidden;user-select:none;font:calc(15 * var(--u20)) "Microsoft YaHei","PingFang SC",sans-serif;width:100%;height:100%;--g:#ffdf94;--ink:#112739;--ser:"STKaiti","KaiTi","Songti SC",serif;--edge:clamp(calc(18 * var(--u20)),3.1vw,calc(56 * var(--u20)))}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0;display:flex;align-items:center;justify-content:center;gap:calc(8 * var(--u20));transition:background .2s,transform .2s;color:#fff9eb}button:hover{color:var(--g)}button:active{transform:scale(.93)}button:focus-visible{outline:2px solid var(--g);outline-offset:calc(4 * var(--u20))}
@@ -75,8 +84,8 @@ h2,h3,p{margin:0}h2,h3{font:calc(30 * var(--u20)) var(--ser);letter-spacing:.13e
 #specials{margin:calc(18 * var(--u20)) 0}.footer{font-size:calc(12 * var(--u20));letter-spacing:1px;color:#b9c9c9;margin-top:calc(26 * var(--u20))}
 #touch{display:none}#stick{position:absolute;left:calc(32 * var(--u20));bottom:calc(118 * var(--u20));width:calc(106 * var(--u20));height:calc(106 * var(--u20));border-radius:100%;border:1px solid #fffa;background:#10223848;pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:calc(30 * var(--u20));top:calc(30 * var(--u20));width:calc(44 * var(--u20));height:calc(44 * var(--u20));border:1px solid white;background:#ffc974aa;border-radius:100%}
-#pad{position:absolute;bottom:calc(127 * var(--u20));right:calc(24 * var(--u20));display:grid;gap:calc(9 * var(--u20))}#pad button{touch-action:none}.tap #touch{display:block}
-@media(pointer:coarse){#touch{display:block}#keys,#wing kbd{display:none}}
+#pad{position:absolute;bottom:calc(127 * var(--u20));right:calc(24 * var(--u20));display:grid;gap:calc(9 * var(--u20))}#pad button{touch-action:none}.phone19 .tap #touch{display:block}
+.phone19 #touch{display:block}.phone19 #keys,.phone19 #wing kbd{display:none}
 @media(max-width:1030px){#keys{display:none}#brand{gap:calc(7 * var(--u20))}#brand svg{width:calc(42 * var(--u20));height:calc(48 * var(--u20))}#tools{gap:calc(8 * var(--u20))}.round{width:calc(37 * var(--u20));height:calc(37 * var(--u20))}.round svg{width:calc(20 * var(--u20))}#compass{width:calc(265 * var(--u20));height:calc(46 * var(--u20))}#wingIcon{width:calc(60 * var(--u20));height:calc(60 * var(--u20))}#placeTitle{font-size:calc(22 * var(--u20))}}
 @media(max-width:700px){#compass{display:none}#atlas{display:flex;flex-direction:column;gap:calc(14 * var(--u20))}#chart{max-width:calc(370 * var(--u20))}#mapinfo{gap:calc(12 * var(--u20));padding:0}#brand{top:3%}#tools{top:3.6%;gap:calc(6 * var(--u20))}#tools .round{width:calc(34 * var(--u20));height:calc(34 * var(--u20))}#brand svg{width:calc(35 * var(--u20))}#name{font-size:calc(20 * var(--u20))}#res{font-size:calc(10 * var(--u20));gap:calc(5 * var(--u20))}#pips{gap:calc(5 * var(--u20))}#pips i{width:calc(6 * var(--u20));height:calc(6 * var(--u20))}#wingLabel{font-size:calc(14 * var(--u20))}#wing{gap:calc(8 * var(--u20))}#keys{display:none}.controls{grid-template-columns:1fr;gap:calc(9 * var(--u20))}#close{right:calc(12 * var(--u20));top:calc(12 * var(--u20))}#notify{padding:calc(12 * var(--u20)) calc(22 * var(--u20))}#notify strong{font-size:calc(20 * var(--u20))}#place,#wing{bottom:4%}#targetLabel{font-size:calc(12 * var(--u20))}#placeTitle{font-size:calc(20 * var(--u20))}.pin i{width:calc(25 * var(--u20));height:calc(25 * var(--u20));font-size:calc(14 * var(--u20))}.pin{font-size:calc(12 * var(--u20))}}
 @media(max-height:530px){#brand svg{height:calc(41 * var(--u20))}#placeTitle{font-size:calc(20 * var(--u20))}#stick{bottom:calc(83 * var(--u20));left:calc(24 * var(--u20));width:calc(90 * var(--u20));height:calc(90 * var(--u20))}#knob{left:calc(22 * var(--u20));top:calc(22 * var(--u20))}#pad{bottom:calc(94 * var(--u20));right:calc(22 * var(--u20))}#notify{top:22%}#keys{display:none}#wingIcon{width:calc(50 * var(--u20));height:calc(50 * var(--u20))}#wingIcon svg{width:calc(32 * var(--u20))}#targetLabel{margin-top:calc(5 * var(--u20))}}
@@ -1409,7 +1418,7 @@ html,body{--ser:Georgia,WyInk,WyKai,KaiTi,serif;--sans:WyKai,"Microsoft YaHei UI
  #hud #airStatus10 b{font-size:calc(14 * var(--u20))}
  #hud #airStatus10 span{font-size:calc(12 * var(--u20))}
 }
-@media(pointer:coarse){#hud #airNav10{right:20%}#hud #airStatus10{right:20%}}
+.phone19 #hud #airNav10,.phone19 #hud #airStatus10{right:20%}
 
 body.pilot10 #hud :is(#campusTools,#quest,#huntBtn,#teaBtn,#questBook,#travelBtns6,#targetLabel){display:none!important}
 #encounter #bars .foeTab .break10{color:#b9daee;margin-top:calc(7 * var(--u20));border-top:1px solid #f1cc993b;padding-top:calc(6 * var(--u20));text-align:left;font:400 clamp(calc(13 * var(--u20)),1vw,calc(17 * var(--u20)))/1.1 var(--sans)}
