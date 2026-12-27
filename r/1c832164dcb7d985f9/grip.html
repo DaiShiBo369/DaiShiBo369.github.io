@@ -8,7 +8,7 @@
 @media(max-width:900px){.panels{grid-template-columns:repeat(5,minmax(180px,1fr));overflow:auto}.pair{grid-template-columns:1fr}.ctrl{gap:5px}.ctrl input[type=range]{order:8;flex-basis:100%}main{padding:16px 12px}.head{padding:8px}.cell{padding:6px 8px}nav span{display:none}button,select,a{padding:6px 9px;font-size:14px}.pad{padding:11px}.keys{gap:7px}#time{min-width:auto}}
 </style></head><body><main>
 <header><div><div class="tag">CONPHYS  /  SCALE STUDY &nbsp; 02</div><h1>拖布控制 · 从抓点到整块布</h1><div class="meta">四条补充轨迹与两组诊断　·　EMA + XPBD　·　CPU FP32　·　30 Hz</div></div>
-<div class="row"><a href="scale.html">长训对照</a><a href="index.html">布料回放</a><button id="copy">复制当前帧链接</button></div></header>
+<div class="row"><a href="scale.html">长训对照</a><a href="index.html">布料回放</a><button id="copy">复制当前帧链接</button></div></header><p class="meta"><a href="kin.html">夹爪复验 ↗</a>　旧版有 64 个移动夹爪点，新版没有。这里的跨数据集结果包含输入差异，不能直接给模型排名。</p>
 <nav id="tabs"></nav><section id="note"></section><div id="msg">正在读取同一轨迹的五组网格…</div>
 <div class="box" id="viewer" hidden><div class="panels" id="panels"></div>
 <div class="ctrl"><button id="play">▶ 播放</button><button id="prev" aria-label="上一张">‹</button><button id="next" aria-label="下一张">›</button><span id="time"></span>
