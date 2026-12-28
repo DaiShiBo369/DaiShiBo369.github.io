@@ -18,8 +18,27 @@ if(location.pathname==='/weiyangxingji'){let base=document.createElement('base')
  document.documentElement.classList.toggle('phone19',!windows&&(handheld||ipad||(!desktop&&touch)))
 })()
 </script>
-<link rel="preload" href="v19/desktop20.js" as="script">
-<title>未央行纪 · 八学期的星环试炼　19.2</title>
+<link rel="preload" href="v19/play22.js" as="script">
+<script>
+// Start the terrain transfer alongside the JS preload. Older WebViews keep the original path.
+window.landFetch22=(async()=>{
+ async function get(url,compressed){
+  const r=await fetch(url,{priority:'high'})
+  if(!r.ok)throw Error('terrain')
+  if(!compressed)return r.arrayBuffer()
+  const data=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  if(data.byteLength!==2362405)throw Error('height data')
+  window.xy22=true
+  return data
+ }
+ if(typeof DecompressionStream==='function'){
+  try{return await get('v19/relief22.bin',true)}catch{}
+ }
+ return get('v19/relief7.bin',false)
+})()
+window.landFetch22.catch(()=>{})
+</script>
+<title>未央行纪 · 八学期的星环试炼　19.3</title>
 <style>:root{--u20:1px;--step20:1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#14374b;color:#fff9e8;overflow:hidden;user-select:none;font:calc(15 * var(--u20)) "Microsoft YaHei","PingFang SC",sans-serif;width:100%;height:100%;--g:#ffdf94;--ink:#112739;--ser:"STKaiti","KaiTi","Songti SC",serif;--edge:clamp(calc(18 * var(--u20)),3.1vw,calc(56 * var(--u20)))}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0;display:flex;align-items:center;justify-content:center;gap:calc(8 * var(--u20));transition:background .2s,transform .2s;color:#fff9eb}button:hover{color:var(--g)}button:active{transform:scale(.93)}button:focus-visible{outline:2px solid var(--g);outline-offset:calc(4 * var(--u20))}
@@ -2218,8 +2237,15 @@ body.panel #talk16,body.clean #talk16,body:has(#modal:not([hidden])) #talk16{dis
 }
 
 
+</style><style>
+#map #inkSum {white-space:nowrap;flex-shrink:0}
+@media(max-width:1710px){#map #inkSum{display:none}}
+#map #layers6 button:nth-child(3){color:#a6f0cc}
+#map #layers6 button:nth-child(3).chosen{color:#ffe2a3}
+#map .poi6.peak22 b{background:linear-gradient(145deg,#145258,#102235);color:#bdf9eb;border-color:#a9ede4}
+#map .poi6.peak22.poiSel b{background:#ffdb91;color:#203242}
 </style></head>
-<body><img id="cloud7" hidden alt="" src="v19/cloud7.webp"><img id="atlas7" hidden alt="" src="v19/contours7.webp">
+<body><img id="cloud7" hidden alt="" src="v19/cloud7.webp"><img id="atlas7" fetchpriority="low" decoding="async" hidden alt="" src="v19/contours7.webp">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="sigil" viewBox="0 0 64 72">
  <path d="M25 11a26 26 0 1 0 14 0M29 5l3-4 3 4-3 5zM16 46l16-30 16 30-12-10-4-8-4 8zM8 48l11-9M56 48l-11-9M19 51l13 5 13-5M32 41v8M32 62v8"/>
@@ -2365,10 +2391,10 @@ body.panel #talk16,body.clean #talk16,body:has(#modal:not([hidden])) #talk16{dis
  function failed(){if(!screen.hidden)retry('清华园加载中断，请检查网络或换用系统浏览器')}
  window.addEventListener('error',failed)
  document.getElementById('world').addEventListener('webglcontextlost',e=>{e.preventDefault();retry('画面已暂停，请重新加载以继续')})
- fetch('v19/relief7.bin').then(r=>{if(!r.ok)throw Error('terrain');return r.arrayBuffer()}).then(buf=>{
-  window.land19=new Uint8Array(buf);message.textContent='正在绘制清华园'
+ window.landFetch22.then(buf=>{
+  window.land19=new Uint8Array(buf);delete window.landFetch22;message.textContent='正在绘制清华园'
   const script=document.createElement('script')
-  script.src='v19/desktop20.js';script.onerror=failed;document.body.appendChild(script)
+  script.src='v19/play22.js';script.onerror=failed;document.body.appendChild(script)
  }).catch(failed)
 })()
 </script>
