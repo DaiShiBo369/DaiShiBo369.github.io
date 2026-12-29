@@ -251,7 +251,7 @@ async function choose(id,fr){
  $('loading').textContent='载入 '+item.k+' …';$('case').value=item.id
  try{
   if(!d||d.id!==item.id){
-   let r=await fetch(item.id+'.bin');if(!r.ok)throw Error('HTTP '+r.status)
+   let r=await fetch(item.id+'.bin?v=4a6e2ca2');if(!r.ok)throw Error('HTTP '+r.status)
    let b=await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()
    if(num!==epoch)return
    d=parse(new Uint8Array(b));if(edgelines[d.id])d.counts=edgelines[d.id];expand();reset()
