@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc"><title id="title">Unified Topo</title><desc id="desc">先预测每个物体的整体运动，再让粒子头和拓扑分支补充局部形变。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",Arial,sans-serif}text.en{font-family:"Segoe UI",Arial,"Microsoft YaHei","PingFang SC",sans-serif}.wire{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF" stroke="none" stroke-width="2" rx="0" stroke-dasharray="none"/>
+<text x="49" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#007966" letter-spacing="1.4" class="en">GPWM   /   CONPHYS     •     GRIP64     /     80K EMA</text>
+<text x="46" y="92" text-anchor="start" font-size="48" font-weight="700" fill="#12283C" letter-spacing="0" class="en">Unified Topo</text>
+<text x="49" y="134" text-anchor="start" font-size="24" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">先预测每个物体的整体运动，再让粒子头和拓扑分支补充局部形变。</text>
+<text x="1870" y="40" text-anchor="end" font-size="23" font-weight="700" fill="#40586D" letter-spacing="2" class="en">02    /    03</text>
+<text x="1870" y="94" text-anchor="end" font-size="42" font-weight="700" fill="#007966" letter-spacing="0" class="en">65,727,661</text>
+<text x="1870" y="133" text-anchor="end" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">较 V3 新增 353,149 个参数（+0.54%）</text>
+<path d="M48 157 L1872 157" fill="none" stroke="#D5E0E8" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<rect x="48" y="431" width="230" height="212" fill="#FFFFFF" stroke="#CBD8E2" stroke-width="2.2" rx="16" stroke-dasharray="none"/>
+<g transform="translate(163.0 481) scale(0.97)">
+<path d="M-53 -18 L-40 -13.187 L-33 -0.703199 L-46 -3.30577 L-53 -18" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-46 -3.30577 L-33 -0.703199 L-26 9.99588 L-39 10.5535 L-46 -3.30577" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-39 10.5535 L-26 9.99588 L-19 18.9782 L-32 22.9317 L-39 10.5535" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-32 22.9317 L-19 18.9782 L-12 26.6998 L-25 33.5172 L-32 22.9317" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-40 -13.187 L-27 -13.5322 L-20 -4.45228 L-33 -0.703199 L-40 -13.187" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-33 -0.703199 L-20 -4.45228 L-13 3.32862 L-26 9.99588 L-33 -0.703199" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-26 9.99588 L-13 3.32862 L-6 10.538 L-19 18.9782 L-26 9.99588" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-19 18.9782 L-6 10.538 L1 18.0327 L-12 26.6998 L-19 18.9782" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-27 -13.5322 L-14 -20.0449 L-7 -12.8244 L-20 -4.45228 L-27 -13.5322" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-20 -4.45228 L-7 -12.8244 L0 -5.37249 L-13 3.32862 L-20 -4.45228" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-13 3.32862 L0 -5.37249 L7 3.11289 L-6 10.538 L-13 3.32862" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-6 10.538 L7 3.11289 L14 13.2 L1 18.0327 L-6 10.538" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-14 -20.0449 L-1 -28.7735 L6 -20.3726 L-7 -12.8244 L-14 -20.0449" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-7 -12.8244 L6 -20.3726 L13 -10.3958 L0 -5.37249 L-7 -12.8244" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M0 -5.37249 L13 -10.3958 L20 1.38813 L7 3.11289 L0 -5.37249" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M7 3.11289 L20 1.38813 L27 14.802 L14 13.2 L7 3.11289" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M-1 -28.7735 L12 -33.9844 L19 -22.3125 L6 -20.3726 L-1 -28.7735" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M6 -20.3726 L19 -22.3125 L26 -8.98784 L13 -10.3958 L6 -20.3726" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M13 -10.3958 L26 -8.98784 L33 5.46411 L20 1.38813 L13 -10.3958" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M20 1.38813 L33 5.46411 L40 20.2632 L27 14.802 L20 1.38813" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M12 -33.9844 L25 -32.7732 L32 -18.3707 L19 -22.3125 L12 -33.9844" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M19 -22.3125 L32 -18.3707 L39 -3.56799 L26 -8.98784 L19 -22.3125" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M26 -8.98784 L39 -3.56799 L46 10.7755 L33 5.46411 L26 -8.98784" fill="#FFFFFF" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<path d="M33 5.46411 L46 10.7755 L53 23.904 L40 20.2632 L33 5.46411" fill="#F2F6F9" stroke="#40586D" stroke-width="1.35" class="wire" stroke-dasharray="none"/>
+<circle cx="-53" cy="-18.0" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-46" cy="-3.3057665956681372" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-39" cy="10.553532546407986" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-32" cy="22.93166678553349" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-25" cy="33.517163789482595" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-40" cy="-13.187040472929784" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-33" cy="-0.7031991918891976" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-26" cy="9.995884918917044" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-19" cy="18.978221906079504" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-12" cy="26.699824098740354" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-27" cy="-13.532229735368688" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-20" cy="-4.45228165544699" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-13" cy="3.328623713736427" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-6" cy="10.538034446854013" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="1" cy="18.032662209537886" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-14" cy="-20.04485226193288" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-7" cy="-12.824438114131038" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="-5.37249054993875" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="7" cy="3.1128863096271777" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="14" cy="13.200022828898256" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-1" cy="-28.773528376554296" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="6" cy="-20.372606179308704" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="13" cy="-10.395804182618273" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="20" cy="1.388130752269161" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="27" cy="14.802021369647656" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="12" cy="-33.98443551007104" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="19" cy="-22.312483724063252" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="26" cy="-8.987836362229483" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="33" cy="5.464112666160361" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="40" cy="20.263187828075942" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="25" cy="-32.77320537804947" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="32" cy="-18.370696351026872" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="39" cy="-3.5679919682398165" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="46" cy="10.775457965462891" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="53" cy="23.90399981419791" r="2.1" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-26" cy="9.995884918917044" r="4.7" fill="#BA4B10" stroke="#FFFFFF" stroke-width="1.3"/>
+<path d="M-26 5.99588 L-20.1384 -11.5889" fill="none" stroke="#BA4B10" stroke-width="2.6" class="wire" stroke-dasharray="none"/>
+<path d="M-17.6529 -8.23052 L-19 -15.0041 L-24.1419 -10.3935 L-17.6529 -8.23052" fill="#BA4B10" stroke="#BA4B10" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="26" cy="-8.987836362229483" r="4.7" fill="#BA4B10" stroke="#FFFFFF" stroke-width="1.3"/>
+<path d="M26 -12.9878 L31.8616 -30.5726" fill="none" stroke="#BA4B10" stroke-width="2.6" class="wire" stroke-dasharray="none"/>
+<path d="M34.3471 -27.2142 L33 -33.9878 L27.8581 -29.3772 L34.3471 -27.2142" fill="#BA4B10" stroke="#BA4B10" stroke-width="1" class="wire" stroke-dasharray="none"/>
+</g>
+<text x="163.0" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#12283C" letter-spacing="0" class="zh">状态与控制</text>
+<text x="163.0" y="590" text-anchor="middle" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">4 帧历史 + 带噪位移</text>
+<text x="163.0" y="621" text-anchor="middle" font-size="20" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">材料、控制、接触距离</text>
+<path d="M278 537 L320.8 537" fill="none" stroke="#40586D" stroke-width="3.5" class="wire" stroke-dasharray="none"/>
+<path d="M316 543.84 L328 537 L316 530.16 L316 543.84" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="331" y="431" width="250" height="212" fill="#FFFFFF" stroke="#CBD8E2" stroke-width="2.2" rx="16" stroke-dasharray="none"/>
+<g transform="translate(456.0 481) scale(0.97)">
+<rect x="-58" y="-20" width="34" height="36" fill="#F2F6F9" stroke="#40586D" stroke-width="1.7" rx="5" stroke-dasharray="none"/>
+<circle cx="-52" cy="-13" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-52" cy="-6" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-52" cy="1" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-52" cy="8" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-45" cy="-13" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-45" cy="-6" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-45" cy="1" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-45" cy="8" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-38" cy="-13" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-38" cy="-6" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-38" cy="1" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-38" cy="8" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-31" cy="-13" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-31" cy="-6" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-31" cy="1" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-31" cy="8" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<rect x="-22" y="-14" width="34" height="36" fill="#F2F6F9" stroke="#40586D" stroke-width="1.7" rx="5" stroke-dasharray="none"/>
+<circle cx="-16" cy="-7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="0" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="14" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-9" cy="-7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-9" cy="0" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-9" cy="7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-9" cy="14" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-2" cy="-7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-2" cy="0" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-2" cy="7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="-2" cy="14" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="5" cy="-7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="5" cy="0" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="5" cy="7" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<circle cx="5" cy="14" r="2.2" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M22 1 L36.4 1" fill="none" stroke="#40586D" stroke-width="2" class="wire" stroke-dasharray="none"/>
+<path d="M34 4.42 L40 1 L34 -2.42 L34 4.42" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="46" y="-19" width="8" height="40" fill="#40586D" stroke="none" stroke-width="2" rx="2" stroke-dasharray="none"/>
+<rect x="57" y="-19" width="8" height="40" fill="#40586D" stroke="none" stroke-width="2" rx="2" stroke-dasharray="none"/>
+</g>
+<text x="456.0" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#12283C" letter-spacing="0" class="zh">BallTree 编码</text>
+<text x="456.0" y="590" text-anchor="middle" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">动态粒子按物体分组</text>
+<text x="456.0" y="621" text-anchor="middle" font-size="20" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">16 点一组，另加寄存器</text>
+<path d="M581 537 L630 537" fill="none" stroke="#007966" stroke-width="3" class="wire" stroke-dasharray="none"/>
+<path d="M620 537 L632.6 537" fill="none" stroke="#007966" stroke-width="3" class="wire" stroke-dasharray="none"/>
+<path d="M629 542.13 L638 537 L629 531.87 L629 542.13" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="608" cy="537" r="14" fill="#FFFFFF" stroke="#007966" stroke-width="2.7"/>
+<path d="M601 537 L615 537" fill="none" stroke="#007966" stroke-width="2.7" class="wire" stroke-dasharray="none"/>
+<path d="M608 530 L608 544" fill="none" stroke="#007966" stroke-width="2.7" class="wire" stroke-dasharray="none"/>
+<rect x="640" y="431" width="298" height="212" fill="#FFFFFF" stroke="#CBD8E2" stroke-width="2.2" rx="16" stroke-dasharray="none"/>
+<g transform="translate(789.0 481) scale(0.97)">
+<rect x="-53" y="-14" width="78" height="43" fill="#F2F6F9" stroke="#40586D" stroke-width="2.4" rx="6" stroke-dasharray="none"/>
+<rect x="-40" y="-21" width="78" height="43" fill="#FFFFFF" stroke="#40586D" stroke-width="2.4" rx="6" stroke-dasharray="none"/>
+<rect x="-27" y="-28" width="78" height="43" fill="#F2F6F9" stroke="#40586D" stroke-width="2.4" rx="6" stroke-dasharray="none"/>
+<rect x="-19" y="-21" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="-19" y="-10" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="-19" y="1" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="-8" y="-21" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="-8" y="-10" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="-8" y="1" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="3" y="-21" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="3" y="-10" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="3" y="1" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="14" y="-21" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="14" y="-10" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="14" y="1" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="25" y="-21" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="25" y="-10" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="25" y="1" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="36" y="-21" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="36" y="-10" width="7.6" height="7.6" fill="#40586D" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+<rect x="36" y="1" width="7.6" height="7.6" fill="#CBD8E2" stroke="none" stroke-width="2" rx="1.8" stroke-dasharray="none"/>
+</g>
+<text x="789.0" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#12283C" letter-spacing="0" class="zh">时空 Transformer</text>
+<text x="789.0" y="590" text-anchor="middle" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">时间注意力 → 空间注意力</text>
+<text x="789.0" y="621" text-anchor="middle" font-size="20" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">12 层 · 384 维 · 6 头</text>
+<path d="M938 537 L983.8 537" fill="none" stroke="#40586D" stroke-width="3.5" class="wire" stroke-dasharray="none"/>
+<path d="M979 543.84 L991 537 L979 530.16 L979 543.84" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="994" y="431" width="242" height="212" fill="#FFFFFF" stroke="#CBD8E2" stroke-width="2.2" rx="16" stroke-dasharray="none"/>
+<g transform="translate(1115.0 481) scale(0.97)">
+<rect x="-59" y="-22" width="15" height="45" fill="#40586D" stroke="none" stroke-width="2" rx="3" stroke-dasharray="none"/>
+<path d="M-41 0 L-12 -21" fill="none" stroke="#40586D" stroke-width="1.7" class="wire" stroke-dasharray="none"/>
+<circle cx="-8" cy="-20" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M-8 -20 L-1.19315 -23.0253" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M-1.72925 -20.292 L1 -24 L-3.58124 -24.4589 L-1.72925 -20.292" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="10" cy="-20" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M10 -20 L16.6111 -20.6366" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M15.237 -18.2138 L19 -20.8667 L14.7999 -22.7528 L15.237 -18.2138" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="28" cy="-20" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M28 -20 L34.6002 -20.0767" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M33.0268 -17.7783 L37 -20.1046 L32.9738 -22.338 L33.0268 -17.7783" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="46" cy="-20" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M46 -20 L52.6741 -21.6986" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M51.6859 -19.0944 L55 -22.2905 L50.5612 -23.5135 L51.6859 -19.0944" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M-41 0 L-12 -7" fill="none" stroke="#40586D" stroke-width="1.7" class="wire" stroke-dasharray="none"/>
+<circle cx="-8" cy="-6" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M-8 -6 L-1.38895 -6.63664" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M-2.76303 -4.21377 L1 -6.86669 L-3.20013 -8.75277 L-2.76303 -4.21377" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="10" cy="-6" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M10 -6 L16.6002 -6.07672" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M15.0268 -3.77827 L19 -6.10461 L14.9738 -8.33797 L15.0268 -3.77827" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="28" cy="-6" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M28 -6 L34.6741 -7.69855" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M33.6859 -5.09437 L37 -8.29048 L32.5612 -9.5135 L33.6859 -5.09437" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="46" cy="-6" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M46 -6 L52.9796 -10.4747" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M52.8632 -7.69179 L55 -11.7701 L50.4021 -11.5306 L52.8632 -7.69179" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M-41 0 L-12 7" fill="none" stroke="#40586D" stroke-width="1.7" class="wire" stroke-dasharray="none"/>
+<circle cx="-8" cy="8" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M-8 8 L-1.39984 7.92328" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M-2.97323 10.2217 L1 7.89539 L-3.02623 5.66203 L-2.97323 10.2217" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="10" cy="8" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M10 8 L16.6741 6.30145" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M15.6859 8.90563 L19 5.70952 L14.5612 4.4865 L15.6859 8.90563" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="28" cy="8" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M28 8 L34.9796 3.52525" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M34.8632 6.30821 L37 2.22992 L32.4021 2.46941 L34.8632 6.30821" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="46" cy="8" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M46 8 L53.1973 1.67427" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M53.5007 4.44309 L55 0.0898795 L50.4903 1.01797 L53.5007 4.44309" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M-41 0 L-12 21" fill="none" stroke="#40586D" stroke-width="1.7" class="wire" stroke-dasharray="none"/>
+<circle cx="-8" cy="22" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M-8 22 L-1.32586 20.3014" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M-2.3141 22.9056 L1 19.7095 L-3.43876 18.4865 L-2.3141 22.9056" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="10" cy="22" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M10 22 L16.9796 17.5253" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M16.8632 20.3082 L19 16.2299 L14.4021 16.4694 L16.8632 20.3082" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="28" cy="22" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M28 22 L35.1973 15.6743" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M35.5007 18.4431 L37 14.0899 L32.4903 15.018 L35.5007 18.4431" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="46" cy="22" r="2.4" fill="#40586D" stroke="none" stroke-width="1.5"/>
+<path d="M46 22 L53.1148 16.3943" fill="none" stroke="#40586D" stroke-width="1.5" class="wire" stroke-dasharray="none"/>
+<path d="M53.2691 19.1754 L55 14.9089 L50.447 15.5936 L53.2691 19.1754" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+</g>
+<text x="1115.0" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#12283C" letter-spacing="0" class="zh">V3 逐粒子头</text>
+<text x="1115.0" y="590" text-anchor="middle" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">线性层 384 → 16 × 3</text>
+<text x="1115.0" y="621" text-anchor="middle" font-size="20" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">逆排序得到位移 z</text>
+<path d="M1236 537 L1279.8 537" fill="none" stroke="#40586D" stroke-width="3.5" class="wire" stroke-dasharray="none"/>
+<path d="M1275 543.84 L1287 537 L1275 530.16 L1275 543.84" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="1290" y="431" width="249" height="212" fill="#E5F6F0" stroke="#79C8B7" stroke-width="2.2" rx="16" stroke-dasharray="none"/>
+<g transform="translate(1414.5 481) scale(0.97)">
+<path d="M-54 -25 L-34 -25 L-19.9698 -10.9698" fill="none" stroke="#007966" stroke-width="2.6" class="wire" stroke-dasharray="none"/>
+<path d="M-24.7711 -10.1284 L-17 -8 L-19.1284 -15.7711 L-24.7711 -10.1284" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M-54 0 L-34 0 L-21.2 0" fill="none" stroke="#007966" stroke-width="2.6" class="wire" stroke-dasharray="none"/>
+<path d="M-24 3.99 L-17 0 L-24 -3.99 L-24 3.99" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M-54 25 L-34 25 L-19.9698 10.9698" fill="none" stroke="#007966" stroke-width="2.6" class="wire" stroke-dasharray="none"/>
+<path d="M-19.1284 15.7711 L-17 8 L-24.7711 10.1284 L-19.1284 15.7711" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<circle cx="0" cy="0" r="16" fill="#E5F6F0" stroke="#007966" stroke-width="2"/>
+<path d="M-8 0 L8 0" fill="none" stroke="#007966" stroke-width="3" class="wire" stroke-dasharray="none"/>
+<path d="M0 -8 L0 8" fill="none" stroke="#007966" stroke-width="3" class="wire" stroke-dasharray="none"/>
+<path d="M21 0 L48 0" fill="none" stroke="#007966" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M44 5.7 L54 0 L44 -5.7 L44 5.7" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+</g>
+<text x="1414.5" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#007966" letter-spacing="0" class="zh">位移合成</text>
+<text x="1414.5" y="590" text-anchor="middle" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">整体 + 局部 + 拓扑</text>
+<text x="1414.5" y="621" text-anchor="middle" font-size="20" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">用 g、m 调节局部项</text>
+<path d="M1539 537 L1585.8 537" fill="none" stroke="#40586D" stroke-width="3.5" class="wire" stroke-dasharray="none"/>
+<path d="M1581 543.84 L1593 537 L1581 530.16 L1581 543.84" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="1596" y="431" width="276" height="212" fill="#FFFFFF" stroke="#CBD8E2" stroke-width="2.2" rx="16" stroke-dasharray="none"/>
+<g transform="translate(1734.0 481) scale(0.97)">
+<path d="M-61 21 L61 21" fill="none" stroke="#40586D" stroke-width="2.2" class="wire" stroke-dasharray="none"/>
+<path d="M-53 -25 Q-31 -23 -17 13 Q3 -27 24 13 Q37 -7 48 13" fill="none" stroke="#40586D" stroke-width="2.4" class="wire" stroke-dasharray="4 4"/>
+<circle cx="-53" cy="-25" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="-34" cy="-16" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="-17" cy="13" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="3" cy="-7" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="24" cy="13" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="37" cy="3" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="48" cy="13" r="5" fill="#40586D" stroke="#FFFFFF" stroke-width="1"/>
+</g>
+<text x="1734.0" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#12283C" letter-spacing="0" class="zh">积分与 XPBD</text>
+<text x="1734.0" y="590" text-anchor="middle" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">NFE 2 后累加位移</text>
+<text x="1734.0" y="621" text-anchor="middle" font-size="20" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">约束投影后更新历史</text>
+<path d="M1814 644 L1814 913 L89 913 L89 653" fill="none" stroke="#40586D" stroke-width="2.5" class="wire" stroke-dasharray="8 7"/>
+<path d="M94.7 657 L89 647 L83.3 657 L94.7 657" fill="#40586D" stroke="#40586D" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="665" y="889" width="590" height="44" fill="#FFFFFF" stroke="none" stroke-width="2" rx="4" stroke-dasharray="none"/>
+<text x="960" y="920" text-anchor="middle" font-size="22" font-weight="600" fill="#40586D" letter-spacing="0" class="zh">下一窗口读取投影后的历史状态，继续预测</text>
+<text x="231" y="215" text-anchor="middle" font-size="23" font-weight="700" fill="#007966" letter-spacing="0" class="zh">物体路径</text>
+<text x="231" y="249" text-anchor="middle" font-size="19" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">所有动态物体</text>
+<path d="M138 431 L138 275 L315.8 275" fill="none" stroke="#007966" stroke-width="3.2" class="wire" stroke-dasharray="none"/>
+<path d="M311 281.84 L323 275 L311 268.16 L311 281.84" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<text x="231" y="725" text-anchor="middle" font-size="23" font-weight="700" fill="#7045AA" letter-spacing="0" class="zh">拓扑路径</text>
+<text x="231" y="759" text-anchor="middle" font-size="19" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">布料与弹性体</text>
+<path d="M138 643 L138 785 L315.8 785" fill="none" stroke="#7045AA" stroke-width="3.2" class="wire" stroke-dasharray="none"/>
+<path d="M311 791.84 L323 785 L311 778.16 L311 791.84" fill="#7045AA" stroke="#7045AA" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<rect x="331" y="195" width="349" height="157" fill="#E5F6F0" stroke="#79C8B7" stroke-width="2" rx="15" stroke-dasharray="none"/>
+<g transform="translate(395 274) scale(0.94)">
+<rect x="-44" y="-22" width="29" height="25" fill="#E5F6F0" stroke="#007966" stroke-width="2.5" rx="5" stroke-dasharray="none"/>
+<rect x="15" y="2" width="29" height="25" fill="#E5F6F0" stroke="#007966" stroke-width="2.5" rx="5" stroke-dasharray="none"/>
+<path d="M-11 -12 L28 -12 L28 -3.6" fill="none" stroke="#007966" stroke-width="2" class="wire" stroke-dasharray="none"/>
+<path d="M24.58 -6 L28 0 L31.42 -6 L24.58 -6" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M9 16 L-30 16 L-30 9.6" fill="none" stroke="#007966" stroke-width="2" class="wire" stroke-dasharray="none"/>
+<path d="M-26.58 12 L-30 6 L-33.42 12 L-26.58 12" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+</g>
+<text x="558.0" y="243" text-anchor="middle" font-size="25" font-weight="700" fill="#007966" letter-spacing="0" class="zh">物体交互与递推</text>
+<text x="558.0" y="281" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">参考态、历史与控制</text>
+<text x="558.0" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">递推两次，每次 8 帧</text>
+<rect x="745" y="195" width="352" height="157" fill="#E5F6F0" stroke="#79C8B7" stroke-width="2" rx="15" stroke-dasharray="none"/>
+<g transform="translate(809 274) scale(0.94)">
+<path d="M-41 -10 L-8 -10 L-8 23 L-41 23 L-41 -10" fill="none" stroke="#007966" stroke-width="2" class="wire" stroke-dasharray="3 4"/>
+<path d="M-19 5 L-0.383256 -1.76972" fill="none" stroke="#007966" stroke-width="2" class="wire" stroke-dasharray="none"/>
+<path d="M-1.47 2.26455 L3 -3 L-3.80752 -4.16364 L-1.47 2.26455" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M15 -23 L50 -15 L38 16 L2 9 L15 -23" fill="#E5F6F0" stroke="#007966" stroke-width="2.2" class="wire" stroke-dasharray="none"/>
+<circle cx="15" cy="-23" r="3.2" fill="#007966" stroke="none" stroke-width="1.5"/>
+<circle cx="50" cy="-15" r="3.2" fill="#007966" stroke="none" stroke-width="1.5"/>
+<circle cx="38" cy="16" r="3.2" fill="#007966" stroke="none" stroke-width="1.5"/>
+<circle cx="2" cy="9" r="3.2" fill="#007966" stroke="none" stroke-width="1.5"/>
+</g>
+<text x="973.5" y="243" text-anchor="middle" font-size="25" font-weight="700" fill="#007966" letter-spacing="0" class="zh">每帧 12 个系数</text>
+<text x="973.5" y="281" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">3 个平移 + 9 个一阶项</text>
+<text x="973.5" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">转动、缩放和剪切</text>
+<rect x="1161" y="195" width="378" height="157" fill="#E5F6F0" stroke="#79C8B7" stroke-width="2" rx="15" stroke-dasharray="none"/>
+<g transform="translate(1225 274) scale(0.94)">
+<circle cx="-33" cy="-18.0" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-33 -18 L-27 -27" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-20" cy="-21.365883939231587" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-20 -21.3659 L-14 -30.3659" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-7" cy="-21.637189707302728" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-7 -21.6372 L-1 -30.6372" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="6" cy="-18.56448003223947" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M6 -18.5645 L12 -27.5645" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="19" cy="-14.972790018768286" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M19 -14.9728 L25 -23.9728" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="32" cy="-14.164302901347446" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M32 -14.1643 L38 -23.1643" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-30" cy="-9.365883939231587" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-30 -9.36588 L-24 -18.3659" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-17" cy="-9.637189707302728" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-17 -9.63719 L-11 -18.6372" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-4" cy="-6.5644800322394685" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-4 -6.56448 L2 -15.5645" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="9" cy="-2.972790018768287" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M9 -2.97279 L15 -11.9728" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="22" cy="-2.164302901347446" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M22 -2.1643 L28 -11.1643" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="35" cy="-4.882338007204297" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M35 -4.88234 L41 -13.8823" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-27" cy="2.362810292697273" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-27 2.36281 L-21 -6.63719" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-14" cy="5.4355199677605315" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-14 5.43552 L-8 -3.56448" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-1" cy="9.027209981231714" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-1 9.02721 L5 0.02721" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="12" cy="9.835697098652554" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M12 9.8357 L18 0.835697" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="25" cy="7.117661992795703" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M25 7.11766 L31 -1.88234" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="38" cy="3.3720536051248438" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M38 3.37205 L44 -5.62795" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-24" cy="17.43551996776053" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-24 17.4355 L-18 8.43552" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="-11" cy="21.027209981231714" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M-11 21.0272 L-5 12.0272" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="2" cy="21.835697098652552" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M2 21.8357 L8 12.8357" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="15" cy="19.117661992795703" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M15 19.1177 L21 10.1177" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="28" cy="15.372053605124844" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M28 15.3721 L34 6.37205" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+<circle cx="41" cy="14.042567013506472" r="2.8" fill="#007966" stroke="none" stroke-width="1.5"/>
+<path d="M41 14.0426 L47 5.04257" fill="none" stroke="#007966" stroke-width="1.6" class="wire" stroke-dasharray="none"/>
+</g>
+<text x="1402.5" y="243" text-anchor="middle" font-size="25" font-weight="700" fill="#007966" letter-spacing="0" class="zh">还原整体位移 a</text>
+<text x="1402.5" y="281" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">按物体的参考坐标展开</text>
+<text x="1402.5" y="314" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">每个粒子都有对应位移</text>
+<path d="M681 275 L732.8 275" fill="none" stroke="#007966" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M728 281.84 L740 275 L728 268.16 L728 281.84" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M1098 275 L1148.8 275" fill="none" stroke="#007966" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M1144 281.84 L1156 275 L1144 268.16 L1144 281.84" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M1414 353 L1414 417.8" fill="none" stroke="#007966" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M1407.16 413 L1414 425 L1420.84 413 L1407.16 413" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M839 353 L839 383 L608 383" fill="none" stroke="#007966" stroke-width="3.2" class="wire" stroke-dasharray="none"/>
+<path d="M608 383 L608 512" fill="none" stroke="#007966" stroke-width="3.2" class="wire" stroke-dasharray="none"/>
+<path d="M602.3 508 L608 518 L613.7 508 L602.3 508" fill="#007966" stroke="#007966" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<text x="854" y="391" text-anchor="start" font-size="20" font-weight="700" fill="#007966" letter-spacing="0" class="zh">编码至 384 维，加入未来 Patch 和物体寄存器</text>
+<text x="1587" y="238" text-anchor="start" font-size="25" font-weight="700" fill="#007966" letter-spacing="0" class="en">每窗先算一次</text>
+<text x="1587" y="281" text-anchor="start" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">预测同时用于主干输入</text>
+<text x="1587" y="316" text-anchor="start" font-size="21" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">和输出端的整体位移。</text>
+<rect x="331" y="706" width="349" height="157" fill="#F3EDFC" stroke="#B9A1DF" stroke-width="2" rx="15" stroke-dasharray="none"/>
+<g transform="translate(395 785) scale(0.94)">
+<path d="M-33 0 L-11 -23" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M-11 -23 L15 -13" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M15 -13 L31 8" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M31 8 L-4 24" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M-4 24 L-33 0" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M-33 0 L-1 1" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M-11 -23 L-1 1" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M15 -13 L-1 1" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M31 8 L-1 1" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<path d="M-4 24 L-1 1" fill="none" stroke="#7045AA" stroke-width="2.3" class="wire" stroke-dasharray="none"/>
+<circle cx="-33" cy="0" r="5" fill="#FFFFFF" stroke="#7045AA" stroke-width="2.2"/>
+<circle cx="-11" cy="-23" r="5" fill="#FFFFFF" stroke="#7045AA" stroke-width="2.2"/>
+<circle cx="15" cy="-13" r="5" fill="#FFFFFF" stroke="#7045AA" stroke-width="2.2"/>
+<circle cx="31" cy="8" r="5" fill="#FFFFFF" stroke="#7045AA" stroke-width="2.2"/>
+<circle cx="-4" cy="24" r="5" fill="#FFFFFF" stroke="#7045AA" stroke-width="2.2"/>
+<circle cx="-1" cy="1" r="7" fill="#7045AA" stroke="#7045AA" stroke-width="2.2"/>
+</g>
+<text x="558.0" y="754" text-anchor="middle" font-size="25" font-weight="700" fill="#7045AA" letter-spacing="0" class="zh">参考拓扑编码</text>
+<text x="558.0" y="792" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">布料网格边或四面体边</text>
+<text x="558.0" y="825" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">两轮图消息传递</text>
+<rect x="745" y="706" width="352" height="157" fill="#F3EDFC" stroke="#B9A1DF" stroke-width="2" rx="15" stroke-dasharray="none"/>
+<g transform="translate(809 785) scale(0.94)">
+<path d="M-29 -22 L30 -22" fill="none" stroke="#B9A1DF" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 -22 L30 0" fill="none" stroke="#B9A1DF" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 -22 L30 22" fill="none" stroke="#B9A1DF" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 0 L30 -22" fill="none" stroke="#7045AA" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 0 L30 0" fill="none" stroke="#7045AA" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 0 L30 22" fill="none" stroke="#7045AA" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 22 L30 -22" fill="none" stroke="#B9A1DF" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 22 L30 0" fill="none" stroke="#B9A1DF" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<path d="M-29 22 L30 22" fill="none" stroke="#B9A1DF" stroke-width="1.8" class="wire" stroke-dasharray="none"/>
+<circle cx="-29" cy="-22" r="6" fill="#7045AA" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="-28" width="17" height="13" fill="#FFFFFF" stroke="#7045AA" stroke-width="2" rx="2" stroke-dasharray="none"/>
+<circle cx="-29" cy="0" r="6" fill="#7045AA" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="-6" width="17" height="13" fill="#FFFFFF" stroke="#7045AA" stroke-width="2" rx="2" stroke-dasharray="none"/>
+<circle cx="-29" cy="22" r="6" fill="#7045AA" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="16" width="17" height="13" fill="#FFFFFF" stroke="#7045AA" stroke-width="2" rx="2" stroke-dasharray="none"/>
+</g>
+<text x="973.5" y="754" text-anchor="middle" font-size="25" font-weight="700" fill="#7045AA" letter-spacing="0" class="zh">F1 交叉注意力</text>
+<text x="973.5" y="792" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">Q  顶点拓扑与运动特征</text>
+<text x="973.5" y="825" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">K/V  全部动态 Patch</text>
+<rect x="1161" y="706" width="378" height="157" fill="#F3EDFC" stroke="#B9A1DF" stroke-width="2" rx="15" stroke-dasharray="none"/>
+<g transform="translate(1225 785) scale(0.94)">
+<path d="M-42 0 L42 0" fill="none" stroke="#7045AA" stroke-width="1.5" class="wire" stroke-dasharray="3 5"/>
+<path d="M-40 10 C-27 32 -21 -32 -9 -11 S5 26 17 0 S31 -24 41 10" fill="none" stroke="#7045AA" stroke-width="3" class="wire" stroke-dasharray="none"/>
+</g>
+<text x="1402.5" y="754" text-anchor="middle" font-size="25" font-weight="700" fill="#7045AA" letter-spacing="0" class="zh">局部拓扑修正</text>
+<text x="1402.5" y="792" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">去掉平移与一阶分量</text>
+<text x="1402.5" y="825" text-anchor="middle" font-size="20" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">保留拓扑残差 R(t)</text>
+<path d="M681 785 L731.8 785" fill="none" stroke="#7045AA" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M727 791.84 L739 785 L727 778.16 L727 791.84" fill="#7045AA" stroke="#7045AA" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M1098 785 L1148.8 785" fill="none" stroke="#7045AA" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M1144 791.84 L1156 785 L1144 778.16 L1144 791.84" fill="#7045AA" stroke="#7045AA" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<path d="M801 643 L801 693.8" fill="none" stroke="#7045AA" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M794.16 689 L801 701 L807.84 689 L794.16 689" fill="#7045AA" stroke="#7045AA" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<text x="819" y="689" text-anchor="start" font-size="19" font-weight="700" fill="#7045AA" letter-spacing="0" class="en">K / V</text>
+<path d="M1414 705 L1414 656.2" fill="none" stroke="#7045AA" stroke-width="3.3" class="wire" stroke-dasharray="none"/>
+<path d="M1420.84 661 L1414 649 L1407.16 661 L1420.84 661" fill="#7045AA" stroke="#7045AA" stroke-width="1" class="wire" stroke-dasharray="none"/>
+<text x="1566" y="747" text-anchor="start" font-size="23" font-weight="700" fill="#7045AA" letter-spacing="0" class="en">仅修正局部</text>
+<text x="1566" y="789" text-anchor="start" font-size="19" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">刚体没有这条支路，</text>
+<text x="1566" y="821" text-anchor="start" font-size="19" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">仍参与主干交互。</text>
+<rect x="48" y="950" width="1824" height="100" fill="#F0F6F5" stroke="none" stroke-width="2" rx="14" stroke-dasharray="none"/>
+<text x="76" y="1012" text-anchor="start" font-size="32" font-weight="700" fill="#12283C" letter-spacing="0" class="en">u = a + g R(z) + m R(x) + R(t)</text>
+<path d="M617 970 L617 1030" fill="none" stroke="#79C8B7" stroke-width="2" class="wire" stroke-dasharray="none"/>
+<text x="650" y="990" text-anchor="start" font-size="22" font-weight="400" fill="#12283C" letter-spacing="0" class="zh">R 去掉每个物体的平移与一阶项。z 是 V3 粒子头输出，x 是观测末帧位置，t 是拓扑分支输出。</text>
+<text x="650" y="1026" text-anchor="start" font-size="22" font-weight="400" fill="#40586D" letter-spacing="0" class="zh">物体寄存器与运动编码共同预测 g、m，分别调节当前粒子残差和观测末帧的局部形状。</text>
+</svg>
